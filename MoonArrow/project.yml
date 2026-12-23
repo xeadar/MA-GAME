@@ -1,0 +1,48 @@
+name: MoonArrow
+options:
+  bundleIdPrefix: com.magame
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hant
+packages:
+  MoonArrowEngine:
+    path: ../Packages/MoonArrowEngine
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+targets:
+  MoonArrow:
+    type: application
+    platform: iOS
+    sources:
+      - path: ../App/MoonArrow
+        excludes:
+          - Assets.xcassets
+          - Assets.xcassets/**
+    dependencies:
+      - package: MoonArrowEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.magame.MoonArrow
+        PRODUCT_NAME: MoonArrow
+        INFOPLIST_KEY_CFBundleDisplayName: 月矢
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.adventure-games
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        GENERATE_INFOPLIST_FILE: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    postCompileScripts:
+      - name: Copy GameData
+        script: |
+          SRC="${SRCROOT}/../Packages/MoonArrowEngine/Sources/MoonArrowEngine/Resources"
+          APP="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
+          rm -rf "$APP/GameData" "$APP/Resources"
+          mkdir -p "$APP/GameData"
+          cp -R "$SRC/." "$APP/GameData/"
+        basedOnDependencyAnalysis: false
+    scheme:
+      testTargets: []

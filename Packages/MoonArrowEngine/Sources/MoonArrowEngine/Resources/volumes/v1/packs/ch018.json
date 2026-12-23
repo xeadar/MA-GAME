@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch018",
+  "chapterId": "v1.ch018",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch018.indexed",
+      "arcId": "v1.arc.03",
+      "displayName": "火光",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch018.outline.1",
+      "summary": "初遇拾荒者夫婦。"
+    },
+    {
+      "id": "v1.ch018.outline.2",
+      "summary": "確認新世曆1798年。"
+    }
+  ]
+}

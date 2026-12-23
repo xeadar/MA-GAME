@@ -1,0 +1,18 @@
+{
+  "id": "v1.ch068",
+  "volumeId": "v1",
+  "index": 68,
+  "arcId": "v1.arc.05",
+  "gameSectionId": null,
+  "titleFromOutline": "塔影",
+  "outlineRecordStatus": "綱要規劃",
+  "contentStatus": "outline",
+  "bodyAccess": "outlineOnly",
+  "playableState": "outlineSlot",
+  "sourceRef": "第一卷_總綱",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [],
+  "notes": "僅綱要槽。不寫成可玩劇本。"
+}

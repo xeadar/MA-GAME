@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch015",
+  "chapterId": "v1.ch015",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch015.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "裂痕關",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch015.outline.1",
+      "summary": "說出讀取記錄需要「地方」與「東西」。"
+    },
+    {
+      "id": "v1.ch015.outline.2",
+      "summary": "抵達裂痕關坍塌巨門。"
+    }
+  ]
+}

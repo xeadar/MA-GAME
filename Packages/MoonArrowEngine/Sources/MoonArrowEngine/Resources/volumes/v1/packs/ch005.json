@@ -1,0 +1,32 @@
+{
+  "id": "v1.pack.ch005",
+  "chapterId": "v1.ch005",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch005.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "遠方的燈火",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch005.outline.1",
+      "summary": "月蝕短暫緩解飢餓。"
+    },
+    {
+      "id": "v1.ch005.outline.2",
+      "summary": "發現月亮位置不變。"
+    },
+    {
+      "id": "v1.ch005.outline.3",
+      "summary": "發現巨型機械生命殘骸。"
+    }
+  ]
+}

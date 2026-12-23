@@ -1,0 +1,287 @@
+import Foundation
+
+public struct SessionSnapshot: Sendable, Equatable {
+    public var save: SaveGame
+    public var chapter: ChapterRecord
+    public var scene: SceneDefinition?
+    public var narration: [String]
+    public var visibleHotspots: [HotspotDefinition]
+    public var visibleActions: [SceneAction]
+    public var lastMessage: String
+    public var journal: [JournalEntry]
+    public var erosionSummary: String
+    public var viewpointLabel: String
+}
+
+public final class GameSession: @unchecked Sendable {
+    public private(set) var content: LoadedContent
+    public private(set) var save: SaveGame
+    public private(set) var lastMessage: String
+
+    private let knowledge = KnowledgeBoundary()
+    private let reader = PlaceAnchorReader()
+    private let erosion = ErosionTracker()
+    public let combat: any CombatModuleProtocol
+    public let audio: any AudioPresentationProtocol
+    public let scenePresenter: any ScenePresentationProtocol
+
+    public init(
+        content: LoadedContent,
+        save: SaveGame = .newGame(),
+        combat: any CombatModuleProtocol = ReservedCombatModule(),
+        audio: any AudioPresentationProtocol = SilentAudioPresentation(),
+        scenePresenter: any ScenePresentationProtocol = TextScenePresenter()
+    ) {
+        self.content = content
+        self.save = save
+        self.lastMessage = ""
+        self.combat = combat
+        self.audio = audio
+        self.scenePresenter = scenePresenter
+    }
+
+    public func startNewGame() {
+        save = .newGame()
+        lastMessage = "新的旅程開始。"
+        enterCurrentChapterIfPlayable()
+    }
+
+    public func restore(_ loaded: SaveGame) {
+        save = loaded
+        lastMessage = "已讀取存檔。"
+    }
+
+    public func snapshot() -> SessionSnapshot {
+        let chapter = content.chapter(id: save.chapterId) ?? content.catalog.chapters[0]
+        let scene = currentScene()
+        return SessionSnapshot(
+            save: save,
+            chapter: chapter,
+            scene: scene,
+            narration: scene?.narration ?? [statusNarration(for: chapter)],
+            visibleHotspots: visibleHotspots(in: scene),
+            visibleActions: visibleActions(in: scene),
+            lastMessage: lastMessage,
+            journal: knowledge.visibleJournal(save.records),
+            erosionSummary: erosion.visibleSummary(save.erosionState),
+            viewpointLabel: viewpointLabel()
+        )
+    }
+
+    public func inspect(hotspotId: String) {
+        guard let scene = currentScene(),
+              let hotspot = visibleHotspots(in: scene).first(where: { $0.id == hotspotId }) else {
+            lastMessage = "此處目前無法調查。"
+            return
+        }
+        if let required = hotspot.requiresItem, !save.inventory.contains(required) {
+            lastMessage = "缺少對應之物，無法繼續。"
+            return
+        }
+        lastMessage = hotspot.inspectText
+        markExperienced(hotspot.id)
+        applyFlags(hotspot.setsFlags)
+        for item in hotspot.grantsItems where !save.inventory.contains(item) {
+            save.inventory.append(item)
+        }
+        if let event = hotspot.erosionEvent {
+            save.erosionState = erosion.apply(event: event, to: save.erosionState)
+        }
+        if let title = hotspot.journalTitle, let body = hotspot.journalBody {
+            appendJournal(id: "journal.\(hotspot.id)", title: title, body: body)
+        }
+        if let next = hotspot.nextSceneId {
+            move(to: next)
+        }
+        audio.playCue("inspect")
+    }
+
+    public func perform(actionId: String) {
+        guard let scene = currentScene(),
+              let action = visibleActions(in: scene).first(where: { $0.id == actionId }) else {
+            lastMessage = "此行動目前無法執行。"
+            return
+        }
+        lastMessage = action.resultText
+        applyFlags(action.setsFlags)
+        if let event = action.erosionEvent {
+            save.erosionState = erosion.apply(event: event, to: save.erosionState)
+        }
+        appendJournal(
+            id: "journal.action.\(action.id)",
+            title: action.title,
+            body: action.resultText
+        )
+        if let next = action.nextSceneId {
+            move(to: next)
+        }
+        if action.completesChapter {
+            completeCurrentChapter()
+        }
+    }
+
+    public func attemptRecordRead(recordId: String) -> RecordReadResult {
+        let definition = allRecords().first { $0.id == recordId }
+        guard let definition else {
+            lastMessage = "沒有對應的記錄。"
+            return RecordReadResult(
+                status: .interrupted,
+                recordId: recordId,
+                displayedFragments: ["……"],
+                interruptionReason: "沒有對應的記錄。"
+            )
+        }
+        let result = reader.read(
+            definition: definition,
+            currentPlaceId: save.currentPlaceId,
+            inventory: save.inventory,
+            moonStonePresent: save.inventory.contains("item.moonStone")
+        )
+        if result.status == .interrupted {
+            lastMessage = result.interruptionReason
+            appendJournal(
+                id: "journal.read.\(recordId).interrupted",
+                title: "讀取中斷",
+                body: result.displayedFragments.joined(separator: "\n")
+            )
+        } else {
+            lastMessage = "月之石留下可回看的殘缺記錄。"
+            appendJournal(
+                id: "journal.read.\(recordId)",
+                title: "記錄殘句",
+                body: result.displayedFragments.joined(separator: "\n")
+            )
+        }
+        return result
+    }
+
+    public func visibleCodexFacts() -> [Fact] {
+        let experienced = Set(save.records.map(\.id) + save.experiencedHotspotIds)
+        return knowledge.visibleFacts(
+            from: content.bible.facts,
+            flags: save.flags,
+            experiencedFactIds: experienced
+        )
+    }
+
+    public func chapterOverview() -> [ChapterRecord] {
+        content.catalog.chapters
+    }
+
+    private func enterCurrentChapterIfPlayable() {
+        guard let chapter = content.chapter(id: save.chapterId),
+              let script = content.script(for: chapter) else {
+            return
+        }
+        save.sceneId = script.startSceneId
+        if let scene = script.scenes.first(where: { $0.id == script.startSceneId }) {
+            save.currentPlaceId = scene.locationId
+        }
+    }
+
+    private func currentScene() -> SceneDefinition? {
+        guard let chapter = content.chapter(id: save.chapterId),
+              let script = content.script(for: chapter) else {
+            return nil
+        }
+        return script.scenes.first { $0.id == save.sceneId }
+    }
+
+    private func visibleHotspots(in scene: SceneDefinition?) -> [HotspotDefinition] {
+        guard let scene else { return [] }
+        return scene.hotspots.filter { hotspot in
+            hotspot.requiresFlags.allSatisfy { save.flags[$0] == true }
+                && hotspot.hiddenIfFlags.allSatisfy { save.flags[$0] != true }
+        }
+    }
+
+    private func visibleActions(in scene: SceneDefinition?) -> [SceneAction] {
+        guard let scene else { return [] }
+        return scene.actions.filter { action in
+            action.requiresFlags.allSatisfy { save.flags[$0] == true }
+                && action.hiddenIfFlags.allSatisfy { save.flags[$0] != true }
+        }
+    }
+
+    private func applyFlags(_ flags: [String]) {
+        for flag in flags {
+            save.flags[flag] = true
+        }
+    }
+
+    private func markExperienced(_ id: String) {
+        if !save.experiencedHotspotIds.contains(id) {
+            save.experiencedHotspotIds.append(id)
+        }
+    }
+
+    private func appendJournal(id: String, title: String, body: String) {
+        if save.records.contains(where: { $0.id == id }) {
+            return
+        }
+        save.records.append(
+            JournalEntry(
+                id: id,
+                chapterId: save.chapterId,
+                title: title,
+                body: body,
+                experienced: true
+            )
+        )
+    }
+
+    private func move(to sceneId: String) {
+        save.sceneId = sceneId
+        if let scene = currentScene() {
+            save.currentPlaceId = scene.locationId
+        }
+    }
+
+    private func completeCurrentChapter() {
+        if !save.completedChapterIds.contains(save.chapterId) {
+            save.completedChapterIds.append(save.chapterId)
+        }
+        if save.chapterId == "v1.ch000" {
+            save.chapterId = "v1.ch001"
+            save.flags["ch000.completed"] = true
+            enterCurrentChapterIfPlayable()
+            lastMessage = "楔子已讀。進入〈甦醒〉。"
+        } else if save.chapterId == "v1.ch001" {
+            save.flags["ch001.completed"] = true
+            lastMessage = "〈甦醒〉暫告一段。其後章節已掛索引，互動尚未接入。"
+        }
+    }
+
+    private func statusNarration(for chapter: ChapterRecord) -> String {
+        switch chapter.playableState {
+        case .playable:
+            return chapter.titleFromOutline
+        case .indexedNotInteractive:
+            return "本章資料包已掛載，互動尚未接入。不提供替代對白。"
+        case .bodyUnavailable:
+            return "正文未接入。"
+        case .outlineSlot:
+            return "本章僅有綱要槽，不是可玩劇本。"
+        case .reservedSlot:
+            return "卷末保留，內容尚未定稿。"
+        }
+    }
+
+    private func viewpointLabel() -> String {
+        if save.flags["ch03.rememberedName"] == true {
+            return "視角：希拉達"
+        }
+        return "視角：無名旅者"
+    }
+
+    private func allRecords() -> [RecordDefinition] {
+        var records: [RecordDefinition] = []
+        for script in content.scripts.values {
+            records.append(contentsOf: script.records)
+        }
+        for pack in content.dataPacks.values {
+            records.append(contentsOf: pack.records)
+        }
+        return records
+    }
+}

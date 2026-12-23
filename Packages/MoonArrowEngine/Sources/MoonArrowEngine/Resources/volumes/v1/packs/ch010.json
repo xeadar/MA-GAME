@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch010",
+  "chapterId": "v1.ch010",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch010.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "機械共鳴",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch010.outline.1",
+      "summary": "發現隱藏的巡檢待命室。"
+    },
+    {
+      "id": "v1.ch010.outline.2",
+      "summary": "右手與待命艙、赤紅核心同步。"
+    }
+  ]
+}

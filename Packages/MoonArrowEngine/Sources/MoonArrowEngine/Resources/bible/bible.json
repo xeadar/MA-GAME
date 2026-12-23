@@ -1,0 +1,110 @@
+{
+  "facts": [
+    {
+      "id": "fact.author.eighthPillarIsRift",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "第八石柱就是輪迴裂隙本身。"
+    },
+    {
+      "id": "fact.author.luluDeceased",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "露露納德已死，本人不知情。"
+    },
+    {
+      "id": "fact.author.jessicaIsMentor",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "傑西卡即露露的導師。"
+    },
+    {
+      "id": "fact.author.moonCoreTianYin",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "第二個月亮核心為天音。"
+    },
+    {
+      "id": "fact.author.eggUnknown",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "蛋形物物種與來源尚未確認。"
+    },
+    {
+      "id": "fact.player.gameTitle",
+      "layer": "player",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "月矢"
+    },
+    {
+      "id": "fact.character.noMemory",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "名字、來處、醒來以前的事，全是空白。"
+    },
+    {
+      "id": "fact.character.azureEyes",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": "ch02.luluSawEyes",
+      "text": "那雙眼睛是蒼藍色。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char.shirada",
+      "names": [
+        "希拉達・奧克托",
+        "希拉達"
+      ],
+      "roleKnown": {
+        "memory": "失憶",
+        "handedness": "左撇子",
+        "eyes": "蒼藍色瞳孔"
+      },
+      "authorOnly": {
+        "title": "最後的旅者、弒月者；正文早期不直接使用。"
+      }
+    },
+    {
+      "id": "char.lulunarde",
+      "names": [
+        "露露納德",
+        "露露"
+      ],
+      "roleKnown": {
+        "appearance": "棕色長髮、翠綠眼、貓耳與尾巴",
+        "item": "攜帶月之石及灰白色蛋形物"
+      },
+      "authorOnly": {
+        "life": "本人不知道自己已死"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ]
+}
