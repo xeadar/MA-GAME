@@ -66,4 +66,26 @@ struct KnowledgeBoundaryTests {
         )
         #expect(shown.count == 1)
     }
+
+    @Test func inspectingHandsRevealsCharacterMemoryFact() throws {
+        let content = try BundleContentLoader().loadCatalog()
+        let session = GameSession(content: content)
+        session.startNewGame()
+        session.perform(actionId: "action.ch000.toFront")
+        session.perform(actionId: "action.ch000.finish")
+        session.perform(actionId: "action.ch001.wake")
+
+        let before = session.visibleCodexFacts()
+        #expect(before.contains(where: { $0.id == "fact.character.noMemory" }) == false)
+        #expect(before.contains(where: { $0.layer == .author }) == false)
+
+        session.inspect(hotspotId: "hotspot.ch001.hands")
+        let after = session.visibleCodexFacts()
+        #expect(after.contains(where: { $0.id == "fact.character.noMemory" }))
+        #expect(after.contains(where: { $0.text.contains("名字、來處、醒來以前的事，全是空白。") }))
+        #expect(after.contains(where: { $0.layer == .author }) == false)
+        #expect(after.contains(where: { $0.id == "fact.character.azureEyes" }) == false)
+        #expect(after.contains(where: { $0.text.contains("天音") }) == false)
+        #expect(session.save.experiencedFactIds.contains("fact.character.noMemory"))
+    }
 }

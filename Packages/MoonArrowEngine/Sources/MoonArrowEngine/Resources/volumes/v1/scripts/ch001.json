@@ -58,7 +58,8 @@
           "grantsItems": [],
           "nextSceneId": null,
           "erosionEvent": null,
-          "requiresItem": null
+          "requiresItem": null,
+          "revealsFactIds": ["fact.character.noMemory"]
         }
       ],
       "actions": [
@@ -114,7 +115,8 @@
           "grantsItems": [],
           "nextSceneId": null,
           "erosionEvent": null,
-          "requiresItem": null
+          "requiresItem": null,
+          "revealsFactIds": ["fact.character.noMemory"]
         },
         {
           "id": "hotspot.ch001.metalScraps",

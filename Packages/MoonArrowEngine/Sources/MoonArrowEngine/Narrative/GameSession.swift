@@ -48,6 +48,7 @@ public final class GameSession: @unchecked Sendable {
 
     public func restore(_ loaded: SaveGame) {
         save = loaded
+        ChapterProgress.normalize(&save, content: content)
         lastMessage = "已讀取存檔。"
     }
 
@@ -80,6 +81,7 @@ public final class GameSession: @unchecked Sendable {
         }
         lastMessage = hotspot.inspectText
         markExperienced(hotspot.id)
+        revealFacts(hotspot.revealsFactIds)
         applyFlags(hotspot.setsFlags)
         for item in hotspot.grantsItems where !save.inventory.contains(item) {
             save.inventory.append(item)
@@ -103,6 +105,7 @@ public final class GameSession: @unchecked Sendable {
             return
         }
         lastMessage = action.resultText
+        revealFacts(action.revealsFactIds)
         applyFlags(action.setsFlags)
         if let event = action.erosionEvent {
             save.erosionState = erosion.apply(event: event, to: save.erosionState)
@@ -156,11 +159,10 @@ public final class GameSession: @unchecked Sendable {
     }
 
     public func visibleCodexFacts() -> [Fact] {
-        let experienced = Set(save.records.map(\.id) + save.experiencedHotspotIds)
         return knowledge.visibleFacts(
             from: content.bible.facts,
             flags: save.flags,
-            experiencedFactIds: experienced
+            experiencedFactIds: experiencedFactIdsForCodex()
         )
     }
 
@@ -213,6 +215,36 @@ public final class GameSession: @unchecked Sendable {
         if !save.experiencedHotspotIds.contains(id) {
             save.experiencedHotspotIds.append(id)
         }
+    }
+
+    private func revealFacts(_ ids: [String]) {
+        let authorIds = Set(content.bible.facts.filter { $0.layer == .author }.map(\.id))
+        for id in ids where !authorIds.contains(id) {
+            if !save.experiencedFactIds.contains(id) {
+                save.experiencedFactIds.append(id)
+            }
+        }
+    }
+
+    /// 圖鑑只認 fact.*。已親歷熱點／行動所揭示的事實一併納入，作者層仍排除。
+    private func experiencedFactIdsForCodex() -> Set<String> {
+        var ids = Set(save.experiencedFactIds)
+        let experiencedHotspots = Set(save.experiencedHotspotIds)
+        let journalIds = Set(save.records.map(\.id))
+        for script in content.scripts.values {
+            for scene in script.scenes {
+                for hotspot in scene.hotspots {
+                    if experiencedHotspots.contains(hotspot.id) || journalIds.contains("journal.\(hotspot.id)") {
+                        ids.formUnion(hotspot.revealsFactIds)
+                    }
+                }
+                for action in scene.actions where journalIds.contains("journal.action.\(action.id)") {
+                    ids.formUnion(action.revealsFactIds)
+                }
+            }
+        }
+        let authorIds = Set(content.bible.facts.filter { $0.layer == .author }.map(\.id))
+        return ids.subtracting(authorIds)
     }
 
     private func appendJournal(id: String, title: String, body: String) {

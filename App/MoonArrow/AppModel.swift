@@ -82,11 +82,11 @@ final class AppModel {
 
     func attemptSampleRead(placeOverride: String?, inventoryOverride: [String]?) {
         guard let session else { return }
-        if let placeOverride {
-            session.restore(modifiedPlace(session.save, place: placeOverride, inventory: inventoryOverride))
-        }
-        lastReadResult = session.attemptRecordRead(recordId: "record.ch002.moonStone.sample")
-        persistIfPossible()
+        lastReadResult = RecordReadSample.evaluate(
+            content: session.content,
+            placeId: placeOverride ?? "",
+            inventory: inventoryOverride ?? []
+        )
         refresh()
     }
 
@@ -123,14 +123,5 @@ final class AppModel {
         guard let session, let store else { return }
         try? store.save(session.save)
         hasSave = true
-    }
-
-    private func modifiedPlace(_ save: SaveGame, place: String, inventory: [String]?) -> SaveGame {
-        var next = save
-        next.currentPlaceId = place
-        if let inventory {
-            next.inventory = inventory
-        }
-        return next
     }
 }

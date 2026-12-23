@@ -54,7 +54,42 @@ public struct SaveMigrator: SaveMigrating {
         save.inventory = v0.inventory
         save.legacy["migratedFrom"] = "0"
         save.legacy["v0.chapter"] = String(v0.chapter)
+        ChapterProgress.applyDefaultEntry(to: &save)
         return save
+    }
+}
+
+/// 章節進度入口。遷移或還原時，場景與地點必須屬於目前章節。
+public enum ChapterProgress {
+    public static func applyDefaultEntry(to save: inout SaveGame) {
+        switch save.chapterId {
+        case "v1.ch000":
+            save.sceneId = "scene.ch000.wedge"
+            save.currentPlaceId = "place.ch000.wedge"
+            save.beatId = "v1.ch000.beat.wedge"
+        case "v1.ch001":
+            save.sceneId = "scene.ch001.cocoon"
+            save.currentPlaceId = "place.ch001.void"
+            save.beatId = "v1.ch001.beat.start"
+        default:
+            if save.sceneId.hasPrefix("scene.ch000") || (save.currentPlaceId?.hasPrefix("place.ch000") ?? false) {
+                save.sceneId = ""
+                save.currentPlaceId = nil
+                save.beatId = nil
+            }
+        }
+    }
+
+    public static func normalize(_ save: inout SaveGame, content: LoadedContent) {
+        guard let chapter = content.chapter(id: save.chapterId) else { return }
+        guard let script = content.script(for: chapter) else { return }
+        let sceneExists = script.scenes.contains { $0.id == save.sceneId }
+        if !sceneExists {
+            save.sceneId = script.startSceneId
+        }
+        if let scene = script.scenes.first(where: { $0.id == save.sceneId }) {
+            save.currentPlaceId = scene.locationId
+        }
     }
 }
 
