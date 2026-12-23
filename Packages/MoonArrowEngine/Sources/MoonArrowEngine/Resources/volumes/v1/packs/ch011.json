@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch011",
+  "chapterId": "v1.ch011",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch011.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "逃亡",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch011.outline.1",
+      "summary": "巡檢員因維修流程未完成開始追擊。"
+    },
+    {
+      "id": "v1.ch011.outline.2",
+      "summary": "逃出觀測塔。"
+    }
+  ]
+}

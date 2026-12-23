@@ -1,0 +1,18 @@
+{
+  "id": "v1.ch100",
+  "volumeId": "v1",
+  "index": 100,
+  "arcId": "v1.arc.06",
+  "gameSectionId": null,
+  "titleFromOutline": "神殿之前",
+  "outlineRecordStatus": "綱要規劃",
+  "contentStatus": "outline",
+  "bodyAccess": "outlineOnly",
+  "playableState": "outlineSlot",
+  "sourceRef": "第一卷_總綱",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [],
+  "notes": "僅綱要槽。不寫成可玩劇本。"
+}

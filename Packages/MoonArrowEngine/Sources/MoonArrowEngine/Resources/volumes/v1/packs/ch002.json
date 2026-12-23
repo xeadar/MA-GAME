@@ -1,0 +1,67 @@
+{
+  "id": "v1.pack.ch002",
+  "chapterId": "v1.ch002",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch002.crystalCave",
+      "arcId": "v1.arc.01",
+      "displayName": "鏡壁後的晶窟",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "淡藍色晶石吊墜",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch002.moonStone.sample",
+      "placeId": "place.ch002.crystalCave",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "月之石…",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "後半句缺失"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch002.outline.1",
+      "summary": "深入鏡壁。"
+    },
+    {
+      "id": "v1.ch002.outline.2",
+      "summary": "發現晶柱中的少女。"
+    },
+    {
+      "id": "v1.ch002.outline.3",
+      "summary": "救援嘗試失敗。"
+    },
+    {
+      "id": "v1.ch002.outline.4",
+      "summary": "月之石解開晶柱。"
+    },
+    {
+      "id": "v1.ch002.outline.5",
+      "summary": "兩名失憶者決定同行。"
+    }
+  ]
+}

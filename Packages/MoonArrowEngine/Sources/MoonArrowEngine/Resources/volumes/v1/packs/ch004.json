@@ -1,0 +1,36 @@
+{
+  "id": "v1.pack.ch004",
+  "chapterId": "v1.ch004",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch004.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "藍色果實",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch004.outline.1",
+      "summary": "離開鏡壁洞窟。"
+    },
+    {
+      "id": "v1.ch004.outline.2",
+      "summary": "荒原生態異常加深。"
+    },
+    {
+      "id": "v1.ch004.outline.3",
+      "summary": "想起傑西卡之名。"
+    },
+    {
+      "id": "v1.ch004.outline.4",
+      "summary": "發現鋼鐵中生長的藍果。"
+    }
+  ]
+}

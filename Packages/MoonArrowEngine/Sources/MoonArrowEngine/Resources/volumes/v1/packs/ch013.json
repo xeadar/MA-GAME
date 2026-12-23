@@ -1,0 +1,35 @@
+{
+  "id": "v1.pack.ch013",
+  "chapterId": "v1.ch013",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch013.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "登高",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch013.outline.1",
+      "summary": "發現灰白色蛋形物。"
+    },
+    {
+      "id": "v1.ch013.outline.2",
+      "summary": "抵達裂痕關下方的高位平台。"
+    }
+  ]
+}

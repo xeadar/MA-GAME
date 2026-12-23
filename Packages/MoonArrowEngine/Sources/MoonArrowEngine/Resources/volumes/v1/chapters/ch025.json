@@ -1,0 +1,21 @@
+{
+  "id": "v1.ch025",
+  "volumeId": "v1",
+  "index": 25,
+  "arcId": "v1.arc.03",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "雷狼",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "indexedNotInteractive",
+  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [
+    "訪客登記。",
+    "章末仍是待考察訪客。"
+  ],
+  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+}

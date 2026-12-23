@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch014",
+  "chapterId": "v1.ch014",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch014.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "記錄者",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch014.outline.1",
+      "summary": "月之石記錄石板上的方向與線條。"
+    },
+    {
+      "id": "v1.ch014.outline.2",
+      "summary": "「記錄者」概念首次浮出。"
+    }
+  ]
+}
