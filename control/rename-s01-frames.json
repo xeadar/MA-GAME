@@ -1,8 +1,0 @@
-{
-  "request_id": "rename-s01-frames-004",
-  "dataset_title": "H3_PV_妹が二日酔い",
-  "rename": {
-    "IMG_0994.HEIC": "S01_FIRST_FRAME.HEIC",
-    "IMG_0993.HEIC": "S01_LAST_FRAME.HEIC"
-  }
-}
