@@ -1,0 +1,517 @@
+{
+  "id": "v1.script.ch002",
+  "chapterId": "v1.ch002",
+  "startSceneId": "scene.ch002.dust",
+  "locations": [
+    {
+      "id": "place.ch002.crystalCave",
+      "arcId": "v1.arc.01",
+      "displayName": "鏡壁後的晶窟",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch002.caveMouth",
+      "arcId": "v1.arc.01",
+      "displayName": "鏡壁洞窟出口",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "淡藍色晶石吊墜"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch002.moonStone.sample",
+      "placeId": "place.ch002.crystalCave",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "月之石…",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "後半句缺失"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch002.dust",
+      "title": "崩塌之後",
+      "locationId": "place.ch002.crystalCave",
+      "narration": [
+        "漫天煙塵久久未散。",
+        "原本矗立在眼前的那些鏡面，此時已經崩塌了大半。無數銀白色碎片散落滿地，在塵埃中反射著微光。",
+        "寒意再度從右手食指處炸開。銀白色關節的縫隙間，幾縷赤紅微光正隨著心跳忽明忽暗。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.finger",
+          "name": "右手食指",
+          "inspectText": "銀白色關節依次收攏，動作沒有半分遲滯。它不像套在手指外側的異物，可那份滲入骨髓的冰冷，又與血肉毫無相似。",
+          "journalTitle": "右手食指",
+          "journalBody": "崩塌之後，右手食指仍是銀白結構。關節縫隙裡有赤紅微光。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.checkedFinger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch002.cry",
+          "name": "求救聲",
+          "inspectText": "崩塌的鏡壁深處，再度傳來微弱的求救聲。「嗚嗚…救命…！」聲音很輕，帶著被掩埋在碎石之下的沉悶。",
+          "journalTitle": "鏡壁深處的求救聲",
+          "journalBody": "鏡壁崩塌後，深處再度傳來求救聲。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.heardCry"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.enterCave",
+          "title": "循聲深入",
+          "resultText": "循著那縷細微的聲線，一步步向鏡面塌陷後的深處走去。內部裸露出大量半透明的巨大結晶體。淡藍色的微光在晶體內部如水波般緩緩流轉。",
+          "requiresFlags": [
+            "ch002.heardCry"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.enteredCave"
+          ],
+          "nextSceneId": "scene.ch002.cave",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch002.cave",
+      "title": "晶窟",
+      "locationId": "place.ch002.crystalCave",
+      "narration": [
+        "越往深處前進，那道呼喊便越發清晰。",
+        "「救命啊喵…還有人活著喵…？」",
+        "洞窟中央，一根數丈高的巨型晶柱向一側斜立著。淡藍色晶光深處，困著一道嬌小的身影。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.girl",
+          "name": "晶柱中的少女",
+          "inspectText": "那是一名長著棕色貓耳的少女。她幾乎把整張臉貼在內壁上，雙手攏在嘴邊。一條毛茸茸的尾巴正焦躁地拍打著身後的晶面。翠綠色眼眸亮起：「活人…真的有活人啊喵…！太好了…快救我出去…！」",
+          "journalTitle": "晶柱中的少女",
+          "journalBody": "晶柱裡困著一名長著棕色貓耳的少女。她呼喊求救。姓名此時尚未得知。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.sawGirl"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.girlInCrystal"
+          ]
+        },
+        {
+          "id": "hotspot.ch002.pillar",
+          "name": "巨型晶柱",
+          "inspectText": "蒼藍的眼眸先從少女身上移向晶柱底部，又沿著晶面一路掃到洞頂。沒有鎖鏈，沒有門，也找不到可以開啟的缺口。",
+          "journalTitle": "晶柱",
+          "journalBody": "晶柱沒有鎖鏈，沒有門，也找不到可以開啟的缺口。",
+          "requiresFlags": [
+            "ch002.sawGirl"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.checkedPillar"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.askHow",
+          "title": "詢問怎麼救",
+          "resultText": "「怎麼救？」少女說：「你問我喵…？被關在裡面的可是我！總之…總之你先把這層水晶打碎。」",
+          "requiresFlags": [
+            "ch002.checkedPillar"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.askedHow"
+          ],
+          "nextSceneId": "scene.ch002.rescue",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch002.moonStone.sample"
+      ]
+    },
+    {
+      "id": "scene.ch002.rescue",
+      "title": "救援",
+      "locationId": "place.ch002.crystalCave",
+      "narration": [
+        "走近晶柱，以左手敲過幾處晶面。回聲沉悶而一致，傾斜的底部也看不出接合留下的縫隙。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.pendantHint",
+          "name": "晶柱底部的砂石",
+          "inspectText": "左手掌心已被砂礫磨出數道血痕。幾片鋒利碎晶被推向一旁時，一截沾滿灰土的細鏈忽然纏住了指節。",
+          "journalTitle": "細鏈",
+          "journalBody": "晶柱底部的砂石裡，露出一截沾滿灰土的細鏈。",
+          "requiresFlags": [
+            "ch002.dugAround"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.foundChain"
+          ],
+          "grantsItems": [],
+          "nextSceneId": "scene.ch002.pendant",
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.smash",
+          "title": "以岩石砸向晶柱",
+          "resultText": "岩石撞上晶面，當場碎裂成數瓣。晶柱連一道白痕都沒有留下。少女小聲嘀咕：「你…你是不是有點笨啊喵…？」「笨是什麼…？」「不知道。」一連幾問，仍是不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [
+            "ch002.triedSmash"
+          ],
+          "setsFlags": [
+            "ch002.triedSmash"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch002.pry",
+          "title": "以碎石撬開底部",
+          "resultText": "把尖銳碎石卡進底部，試圖撬開傾斜處，碎石邊緣卻先一步崩斷。",
+          "requiresFlags": [
+            "ch002.triedSmash"
+          ],
+          "hiddenIfFlags": [
+            "ch002.triedPry"
+          ],
+          "setsFlags": [
+            "ch002.triedPry"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch002.dig",
+          "title": "挖開周圍砂石",
+          "resultText": "蹲下身，用左手一點點挖開晶柱周圍的砂石。埋在地下的晶體仍向更深處延伸，看不見底端，也沒有可以切斷的接縫。一停下來，飢餓便重新翻湧。",
+          "requiresFlags": [
+            "ch002.triedPry"
+          ],
+          "hiddenIfFlags": [
+            "ch002.dugAround"
+          ],
+          "setsFlags": [
+            "ch002.dugAround"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch002.moonStone.sample"
+      ]
+    },
+    {
+      "id": "scene.ch002.pendant",
+      "title": "淡藍色晶石",
+      "locationId": "place.ch002.crystalCave",
+      "narration": [
+        "捏住鏈條，沿著埋沒的位置繼續清理。細鏈末端很快從砂石間滑出，帶起一枚拇指大小的淡藍色晶石。",
+        "微光藏在晶石深處。塵土遮住了表面，卻沒能讓它熄滅。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.pendant",
+          "name": "淡藍色晶石吊墜",
+          "inspectText": "晶石樣式陌生，外圍嵌著鏤空墜台，兩側弧形結構向內合攏。一圈陌生字符密密刻在邊緣，部分紋路已被砂礫磨得發白。淡藍光芒落在擦破的掌心，照出細砂與血痕。吊墜只留下微光，沒有更多可讀內容。",
+          "journalTitle": "淡藍色晶石吊墜",
+          "journalBody": "晶柱底部挖出一枚淡藍色晶石吊墜。邊緣字符大多看不清。微光仍在。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.heldPendant"
+          ],
+          "grantsItems": [
+            "item.moonStone"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.foundPendant"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.showPendant",
+          "title": "把吊墜舉給少女看",
+          "resultText": "少女看見吊墜，耳朵猛地豎起：「等一下喵…你手上那個，快給我看看喵…！」直到兩人之間只剩那層透明晶壁，她仍緊緊盯著吊墜。",
+          "requiresFlags": [
+            "ch002.heldPendant"
+          ],
+          "hiddenIfFlags": [
+            "ch002.shownPendant"
+          ],
+          "setsFlags": [
+            "ch002.shownPendant"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch002.openPillar",
+          "title": "將吊墜貼上晶面",
+          "resultText": "晶石深處的光芒驟然亮起。淡藍漣漪沿著接觸處擴散，流遍整座晶柱。少女說：「月之石…是導師送給我的月之石…！」她本能地摸向空蕩蕩的頸間。晶柱沒有向四周爆裂。最外層的晶殼先沿裂紋大片剝落。失去支撐的少女驚叫著墜了下來。下墜的速度卻在半空中驟然放緩，腳尖碰到地面時，甚至沒有揚起半點灰塵。她似乎沒有察覺方才的異常。",
+          "requiresFlags": [
+            "ch002.shownPendant"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.luluFreed",
+            "ch02.luluSawEyes",
+            "lulu.present"
+          ],
+          "nextSceneId": "scene.ch002.freed",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.moonStoneNamed",
+            "fact.character.azureEyes"
+          ]
+        }
+      ],
+      "recordIds": [
+        "record.ch002.moonStone.sample"
+      ]
+    },
+    {
+      "id": "scene.ch002.freed",
+      "title": "脫困",
+      "locationId": "place.ch002.crystalCave",
+      "narration": [
+        "「出來了…真的自由了…」",
+        "她想從記憶裡找出自己究竟被關了多久。每個答案才剛浮現，便又沉進一片無法觸及的空白。",
+        "除了剛才突然想起的「導師」與「月之石」，被關進晶柱以前的景象依舊藏在濃霧後方。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.luluSelf",
+          "name": "眼前的少女",
+          "inspectText": "她倏然轉向這邊，大方地拍了拍胸口：「我叫露露納德，大家都叫我露露。你呢？」「不知道。」「想不起來。」她又問家人、來處，得到的仍是空白。最後只剩一個字：「餓。」",
+          "journalTitle": "露露納德",
+          "journalBody": "少女自稱露露納德，大家都叫她露露。這邊想不起自己的名字、家人與來處。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.luluNamed",
+            "lulu.present"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.luluName",
+            "fact.character.noMemory"
+          ]
+        },
+        {
+          "id": "hotspot.ch002.azureEyes",
+          "name": "彼此打量",
+          "inspectText": "最令她不自在的，仍是那雙蒼藍色眼睛。目光並未一直盯著她，只先掠過貓耳與尾巴，又看向她空著的雙手、碎裂的晶柱與身後出口。",
+          "journalTitle": "蒼藍的眼睛",
+          "journalBody": "露露看見那雙蒼藍色眼睛。其餘來歷仍是空白。",
+          "requiresFlags": [
+            "ch002.luluNamed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch02.luluSawEyes"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.azureEyes"
+          ]
+        },
+        {
+          "id": "hotspot.ch002.translucent",
+          "name": "晶體微光",
+          "inspectText": "直到此刻才看清：晶體微光能夠穿過她的髮梢與指尖，在邊緣留下略微透明的質感。還有幾縷更淡的藍色光流藏在皮膚與棕色長髮之間，隨著吊墜的光芒緩慢移動。她本人毫無察覺。",
+          "journalTitle": "淡藍光流",
+          "journalBody": "晶體微光能穿過她的髮梢與指尖。她本人毫無察覺。原因想不起來。",
+          "requiresFlags": [
+            "ch002.gavePendant"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.sawTranslucent"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.luluPaleLight"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.givePendant",
+          "title": "把吊墜交給她",
+          "resultText": "「給妳。」她慌忙伸出右手接住，先用指腹擦去表面的塵土，才將細鏈重新扣回頸間。吊墜恰好落在一道極淡的舊痕上。",
+          "requiresFlags": [
+            "ch002.luluNamed"
+          ],
+          "hiddenIfFlags": [
+            "ch002.gavePendant"
+          ],
+          "setsFlags": [
+            "ch002.gavePendant"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [
+            "item.moonStone"
+          ],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch002.toMouth",
+          "title": "離開洞窟",
+          "resultText": "「那我們離開這裡喵…？」不多時，已能看到鏡壁洞窟的出口。天幕之上，一輪巨大得近乎詭異的滿月正靜靜地高懸。",
+          "requiresFlags": [
+            "ch002.gavePendant"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.reachedMouth"
+          ],
+          "nextSceneId": "scene.ch002.mouth",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch002.mouth",
+      "title": "洞口",
+      "locationId": "place.ch002.caveMouth",
+      "narration": [
+        "「原來還看得到月亮啊喵…！」",
+        "自洞口斜斜灑落的清冷光輝，不偏不倚地落在自然垂落的右手上。冰冷的金屬指骨瞬間折射出一道精芒。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch002.moon",
+          "name": "天上的滿月",
+          "inspectText": "一輪巨大得近乎詭異的滿月正靜靜地高懸。除此之外，此刻想不起更多。",
+          "journalTitle": "洞口的月亮",
+          "journalBody": "離開晶窟時，看見天上高懸的滿月。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.sawMoon"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch002.finish",
+          "title": "讓她看清右手",
+          "resultText": "她繞到右側，伸出的手指在半空停了一下，最後仍沒忍住，輕輕戳上冰冷的金屬表面。「為什麼你這根手指…穿了一件金屬鎧甲啊喵…？」",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch002.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.luluSawMetalFinger"
+          ]
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

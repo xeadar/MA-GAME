@@ -1,0 +1,391 @@
+{
+  "id": "v1.script.ch018",
+  "chapterId": "v1.ch018",
+  "startSceneId": "scene.ch018.meetScavengers",
+  "locations": [
+    {
+      "id": "place.ch018.observeRoom",
+      "arcId": "v1.arc.03",
+      "displayName": "北側外防觀測石室",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch018.plaque",
+      "arcId": "v1.arc.03",
+      "displayName": "石室外薄牌",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章"
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch018.plaque",
+      "placeId": "place.ch018.plaque",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "薄牌兩行。筆畫陌生。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "只記錄字形，未能讀出含義"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch018.meetScavengers",
+      "title": "石室相遇",
+      "locationId": "place.ch018.observeRoom",
+      "narration": [
+        "門口的天光仍被男人的身影遮住一角。他沒有立即走進來，只將手中長柄往旁邊移開。",
+        "仍站在她前方。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch018.lockSpeaks",
+          "name": "門外的拾荒者",
+          "inspectText": "「別動手……我們只是來拾荒的。」他的腔調很重，幾個音節聽來陌生，意思卻仍能辨清。男人的視線在空著的雙手上停了一會兒，才跨過門口散落的碎石。他鬢角夾著灰白。那根長柄末端彎起一道厚重的鐵鉤。門外隨即出現一名與他年紀相近的女人。她背著一個鼓脹的布袋。",
+          "journalTitle": "拾荒的兩人",
+          "journalBody": "門外進來一對拾荒的男女。男人持長柄鐵鉤。他們說自己只是來拾荒。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.metPair"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.metScavengers"
+          ]
+        },
+        {
+          "id": "hotspot.ch018.askPurpose",
+          "name": "詢問來意",
+          "inspectText": "「你們也是來拾荒的……？」「不是。」「那你們跑到這裡做什麼……？」「找路。」女人仍守在門邊，把每個字咬得很清楚：「你們從哪邊來……？」指向坍塌巨門。「下面。」男人順著所指望去：「北門下面……？」將「北門」兩個音節與眼前輪廓一併記下。「嗯。」「可那裡沒路啊……」「有缺口。」",
+          "journalTitle": "從北門缺口上來",
+          "journalBody": "告訴對方是來找路，從下面的缺口上來。對方稱那裡為北門。",
+          "requiresFlags": [
+            "ch018.metPair"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.explainedPath"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch018.noMemory",
+          "name": "不記得來處",
+          "inspectText": "女人問從哪座城來。回答：「不知道。」「連自己住哪都不知道……？」沉默了一瞬。「不記得。」她從身後探出半張臉：「忘記了……」男人又問知不知道這裡是哪。回答：「裂痕關。」「嗯……還有呢……？」沒有回答。",
+          "journalTitle": "只知道裂痕關",
+          "journalBody": "不記得來處。只知道這裡是裂痕關。其餘說不出。",
+          "requiresFlags": [
+            "ch018.explainedPath"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.saidNoMemory"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch018.toPlaque",
+          "title": "走到薄牌前",
+          "resultText": "男人走到低牆旁。兩人跟著出去，停在那塊長方形薄牌前。",
+          "requiresFlags": [
+            "ch018.saidNoMemory"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.approachedPlaque"
+          ],
+          "nextSceneId": "scene.ch018.plaque",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch018.plaque",
+      "title": "石室外薄牌",
+      "locationId": "place.ch018.plaque",
+      "narration": [
+        "薄牌表面刻著兩行文字。筆畫整齊，仍然陌生。",
+        "低牆外的風把牌面吹得發乾。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch018.plaqueTalk",
+          "name": "薄牌與新世文字",
+          "inspectText": "男人用長柄在薄牌上敲出一聲脆響。「北側外防。過了清理線就不能亂走，牌上全寫著。」女人問是不是一個都不認識。她說：「嗯……不是我們熟悉的文字。」男人說這是新世通用的文字。她把「新世」重複了一遍。走到薄牌前：「上面寫了什麼……？」「關區、清理範圍，還有今年的日期。」「今年是哪一年……？」男人把手指按在薄牌的一角，念出當代年號。在牌面上找到那串數字，前方的字形依舊陌生。沒有伸手去碰。",
+          "journalTitle": "新世曆的薄牌",
+          "journalBody": "對方說薄牌是新世通用文字，並念出當代年號。兩人仍認不得那些筆畫。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.heardNewEra"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.newEraYear"
+          ]
+        },
+        {
+          "id": "hotspot.ch018.oldCalendar",
+          "name": "舊曆已經不用",
+          "inspectText": "她盯著對方所指的位置，輕聲提起陶片上的曆法。另外三人全都聽見了。男人把那個年號重新念了一遍。她立刻抬頭：「你聽過……？」「聽舊貨商提過。但……早就不用了。」「早就……不用了……？」「我出生前就沒人用。」她仍望著薄牌。不久之前，陶片上的每一字都能讀懂，卻認不出對方使用的文字。",
+          "journalTitle": "舊曆已經不用",
+          "journalBody": "提起陶片上的曆法後，對方說那曆早就不用了。牆裡的字能讀，薄牌的字不能讀。",
+          "requiresFlags": [
+            "ch018.heardNewEra"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.heardOldCalendar"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.oldCalendarUnused"
+          ]
+        },
+        {
+          "id": "hotspot.ch018.recordPlaque",
+          "name": "先記住薄牌",
+          "inspectText": "她屈起手指，碰了碰胸前的月之石。那枚淡藍色晶石安靜地貼在衣襟上，極細的銀紋自石中浮起，像是將薄牌上的文字短暫映了一遍。靠近一步，站到她身旁。「先記住。」她抬頭看了一眼，握著月之石的手指鬆了一點。「嗯。」",
+          "journalTitle": "月之石映下薄牌",
+          "journalBody": "月之石浮起極細銀紋，把薄牌文字短暫映了一遍。只記錄，沒有讀出含義。",
+          "requiresFlags": [
+            "ch018.heardOldCalendar"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.recordedPlaque"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.plaqueRecorded"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch018.toMeal",
+          "title": "回到石室用餐",
+          "resultText": "兩人把聲音壓得很低。交談停下時，女人解下背後的布袋，轉身走回石室。「先吃東西……」男人嘆了口氣，立刻跟上。",
+          "requiresFlags": [
+            "ch018.recordedPlaque"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.invitedMeal"
+          ],
+          "nextSceneId": "scene.ch018.fireMeal",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch018.plaque"
+      ]
+    },
+    {
+      "id": "scene.ch018.fireMeal",
+      "title": "石室火光",
+      "locationId": "place.ch018.observeRoom",
+      "narration": [
+        "那團火光並不明亮，只在灰石之間留下柔和的橙色。",
+        "長柄工具仍靠在男人伸手可及的位置，通往屋外的路卻沒有被擋住。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch018.sitByFire",
+          "name": "在火邊坐下",
+          "inspectText": "女人從布袋裡取出硬餅、乾肉與切碎的根莖。她的耳朵慢慢抬了起來。「有味道……」還沒開口，她已挺直腰背。「本姑娘只是確認一下喵……」「嗯。」「不是想吃……」「嗯。」「……你不要每次都嗯喵……」女人終於笑了一聲。用左手接住遞來的硬餅。「謝謝。」",
+          "journalTitle": "火邊的硬餅",
+          "journalBody": "對方分了硬餅與熱湯。以左手接過。她說自己只是確認味道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.ateBread"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch018.eggTalk",
+          "name": "蛋形物被問起",
+          "inspectText": "女人看向她身旁的蛋形物：「那是什麼……？」她立刻把蛋形物往自己身邊攬了攬，堅持那是蛋。男人只看了一眼：「石頭吧。」她難以置信地看過兩人。女人用木勺敲了敲鍋沿：「因為確實很像……」她氣鼓鼓地護住蛋形物，不再讓任何人看。旁觀的人仍只看見一顆灰白色蛋形物。",
+          "journalTitle": "蛋形物仍被稱作蛋",
+          "journalBody": "她堅持那顆灰白之物是蛋。對方說像石頭。物種與來源仍不知道。",
+          "requiresFlags": [
+            "ch018.ateBread"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.eggTalk"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eggStillUnnamed"
+          ]
+        },
+        {
+          "id": "hotspot.ch018.names",
+          "name": "互報姓名",
+          "inspectText": "男人問還不知道怎麼稱呼。「希拉達。」她嚥下湯水：「露露納德。叫露露就好喵……」「洛克。」男人用拇指指向自己，隨後又指向還在攪動湯勺的女人。「珍妮。我妻子。」珍妮頭也沒回：「暫時還是。」",
+          "journalTitle": "洛克與珍妮",
+          "journalBody": "互報姓名。對方是洛克與珍妮。珍妮說自己暫時還是他的妻子。",
+          "requiresFlags": [
+            "ch018.eggTalk"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.exchangedNames"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.lockeJenny"
+          ]
+        },
+        {
+          "id": "hotspot.ch018.needRoad",
+          "name": "只需要路",
+          "inspectText": "洛克問珍妮是否真準備把人帶走。吃完最後一口硬餅。「我們只需要路。」珍妮問去哪裡。「有人的地方。」「哪裡都行……？」「嗯。」珍妮說先到外面的落腳點，其他事出去再想。「謝謝。」",
+          "journalTitle": "先離開關區",
+          "journalBody": "只說需要路，去有人的地方。珍妮答應先帶到外面的落腳點。",
+          "requiresFlags": [
+            "ch018.exchangedNames"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.askedRoad"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch018.whyCome",
+          "name": "為什麼還來這裡",
+          "inspectText": "她問他們常不常來，害不害怕。洛克把長柄工具背回身上：「怕。」「那為什麼還來喵……？」「因為家裡的鍋不會自己變滿。」",
+          "journalTitle": "拾荒是為了過活",
+          "journalBody": "洛克說害怕，仍會來。原因是家裡的鍋不會自己變滿。",
+          "requiresFlags": [
+            "ch018.askedRoad"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.heardLivelihood"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch018.fingerSeen",
+          "name": "披風滑開",
+          "inspectText": "她抱緊蛋形物從石臺跳下。向左側身避讓，右側正貼著石臺，右手便順勢按住邊緣。披風隨著動作從手腕滑開。珍妮正要開口，聲音卻驟然卡在喉嚨裡。碎石間最後一抹跳動的餘火，正落在那根與血肉之間沒有接縫的銀白色食指上。",
+          "journalTitle": "銀白食指露出",
+          "journalBody": "起身時披風滑開。銀白色食指露在餘火裡。珍妮看見了。",
+          "requiresFlags": [
+            "ch018.heardLivelihood"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.fingerSeen"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.fingerExposed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch018.finish",
+          "title": "餘火仍在",
+          "resultText": "餘火在碎石間縮成一點暗紅。右手仍按在石臺邊緣。",
+          "requiresFlags": [
+            "ch018.fingerSeen"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch018.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch013",
+  "chapterId": "v1.ch013",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch013.oldClimb",
+      "arcId": "v1.arc.02",
+      "displayName": "斷崖上行舊道",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch013.brokenMarks",
+      "placeId": "place.ch013.oldClimb",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "",
+          "missing": true
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "刻線殘缺，讀法沒有浮上來"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch013.outline.1",
+      "summary": "發現灰白色蛋形物。"
+    },
+    {
+      "id": "v1.ch013.outline.2",
+      "summary": "抵達裂痕關下方的高位平台。"
+    }
+  ]
+}

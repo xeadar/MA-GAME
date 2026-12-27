@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch007",
+  "chapterId": "v1.ch007",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch007.plaza",
+      "arcId": "v1.arc.02",
+      "displayName": "最後的石碑",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch007.lastStele",
+      "placeId": "place.ch007.plaza",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "當時間再次停止。",
+          "missing": false
+        },
+        {
+          "text": "曙光歷1872年。月面出現大量",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "碑面剝落，缺字不補"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch007.outline.1",
+      "summary": "清理被黃沙掩埋的碑文。"
+    },
+    {
+      "id": "v1.ch007.outline.2",
+      "summary": "讀出第一句未知古文。"
+    }
+  ]
+}

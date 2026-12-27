@@ -1,0 +1,350 @@
+{
+  "id": "v1.script.ch006",
+  "chapterId": "v1.ch006",
+  "startSceneId": "scene.ch006.villageStart",
+  "locations": [
+    {
+      "id": "place.ch006.village",
+      "arcId": "v1.arc.02",
+      "displayName": "廢棄聚落",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch006.emptyHouse",
+      "arcId": "v1.arc.02",
+      "displayName": "相對完整的房屋",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch006.plaza",
+      "arcId": "v1.arc.02",
+      "displayName": "廢棄聚落廣場",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch006.terminal",
+      "placeId": "place.ch006.plaza",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "侵蝕反應：1.1%",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "終端文字崩碎，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch006.villageStart",
+      "title": "死寂的村落",
+      "locationId": "place.ch006.village",
+      "narration": [
+        "空氣彷彿在這一刻凍結。死寂的村落裡，那抹微弱的燈光在破碎的石牆後，不自然地晃動了一下。",
+        "露露仍抓著衣角。風停了。光又動了：平移、爬升，又忽然下沉，最後隱沒在坍塌的土牆後。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch006.shadow",
+          "name": "爪牙般的影子",
+          "inspectText": "她指向一處映射的影子。一堆交錯的木質架子在月光下拉出宛如巨大爪牙般的陰影。「那是木頭。」目光仍停在那抹光最後出現的位置。",
+          "journalTitle": "木頭的影子",
+          "journalBody": "她以為看見鬼。那只是木頭架子投下的影子。光仍在移動。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawShadow"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.movingLight",
+          "name": "移動的光",
+          "inspectText": "火把、燭火、月光折射，甚至殘骸間的螢光植物，都能解釋一道靜止的光。但它在移動。軌跡清晰，像有什麼東西正帶著它，在這片沉寂的廢墟中穿行。幽光在蒼藍瞳孔裡一閃，又沉回黑暗。",
+          "journalTitle": "移動的光",
+          "journalBody": "村落裡有一道光在移動。沙塵平整，沒有腳印。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawMovingLight"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.movingLight"
+          ]
+        },
+        {
+          "id": "hotspot.ch006.noPrints",
+          "name": "平整的沙塵",
+          "inspectText": "沿著光暈消失的方向掃過地面。沙塵平整，沒有腳印。她說也可能是幽靈，或者導師說過的夜行獸。沒有回答。",
+          "journalTitle": "沒有腳印",
+          "journalBody": "光消失的方向沒有腳印。她提起夜行獸。那是什麼，仍不知道。",
+          "requiresFlags": [
+            "ch006.sawMovingLight"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.checkedPrints"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch006.followLight",
+          "title": "跟上那道光",
+          "resultText": "朝光線最後消失的方向邁步。她猶豫了幾秒，還是跟了上來。剛跨過第一座廢棄的石製門欄，光源便消失了。不是熄滅。前一刻還在殘牆間晃動，下一刻便再也看不見。",
+          "requiresFlags": [
+            "ch006.sawMovingLight"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.followedLight"
+          ],
+          "nextSceneId": "scene.ch006.emptyHouse",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch006.emptyHouse",
+      "title": "空屋",
+      "locationId": "place.ch006.emptyHouse",
+      "narration": [
+        "越往深處走，殘牆越密。一棟相對完整的房屋出現在前方。她推開半掩的木門，朽爛門軸擦出一聲乾澀長響。",
+        "沉積了不知多少年的塵土味撲面而來，裡面卻沒有腐爛的惡臭。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch006.room",
+          "name": "矮床與空杯",
+          "inspectText": "門後先露出一張矮床。床褥乾癟，床沿搭著半條褪色布料。旁邊的木桌上擱著一只空杯，兩張高低不同的矮凳都收在桌下。抽屜裡空無一物。",
+          "journalTitle": "空屋",
+          "journalBody": "屋內有床、空杯與矮凳。抽屜是空的。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawRoom"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.cabinet",
+          "name": "木櫃與骨雕",
+          "inspectText": "櫃裡幾件編織紋路古怪的衣物仍疊著，最上方覆著一層完整的灰。櫃旁一雙鞋尖朝外，並排對著房門。床腳躺著一隻用不知名獸骨雕成的小獸。她撿起來，模糊看見一個孩子坐在床邊，聲音卻傳不到耳邊。輪廓散開後，她把骨雕放回原處。",
+          "journalTitle": "骨雕",
+          "journalBody": "床腳有一隻骨雕小獸。她彷彿看見孩子，臉看不清，聲音也傳不到。屋內沒有遺骸。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawCarving"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.emptyHomes"
+          ]
+        },
+        {
+          "id": "hotspot.ch006.jars",
+          "name": "封閉容器",
+          "inspectText": "裡間幾乎被一座巨大石台佔滿。她掀開蓋子，細小顆粒才剛被碰到，便無聲塌陷，化成黑色乾粉。第二個也是。第三個只剩一層黏在底部的黑痕。",
+          "journalTitle": "化成黑粉",
+          "journalBody": "容器裡的東西一碰就塌成黑粉。沒有能吃的。",
+          "requiresFlags": [
+            "ch006.sawCarving"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawJars"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.hiddenSlot",
+          "name": "石台暗格",
+          "inspectText": "指尖沿著台角移動，在底部摸到一道更深的細縫。暗格滑出，裡面只有一塊灰褐色的東西。她聞了聞，沒有氣味，也刮不下碎屑。敲在石台邊，只發出近似金屬的悶響。她張口便想去咬。右手扣住她的手腕。「會死。」",
+          "journalTitle": "暗格裡的東西",
+          "journalBody": "暗格裡有一塊灰褐色東西。沒有氣味，刮不碎。她想咬，被攔住。",
+          "requiresFlags": [
+            "ch006.sawJars"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.foundBlock"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch006.fleeSmoke",
+          "title": "衝出屋門",
+          "resultText": "灰褐色塊狀物砸在地上，碎成數瓣。濃煙從裂口湧出。屏住呼吸，將她扛上肩，衝出房間，直到主街較開闊處才放下。屋門裡的濃煙沒有立刻散去。",
+          "requiresFlags": [
+            "ch006.foundBlock"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.leftHouse"
+          ],
+          "nextSceneId": "scene.ch006.plaza",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch006.plaza",
+      "title": "廣場與石碑",
+      "locationId": "place.ch006.plaza",
+      "narration": [
+        "兩人順著主幹道繼續前行。兩側石屋一棟比一棟高。再往前，視野隨之一空。大片青石板沿弧線鋪成一座寬闊廣場。",
+        "廣場中心是一座乾涸水池。水池後方橫著一片半塌拱廊，巨大的石碑從殘拱後升起。碑頂早已崩裂，碑面也被歲月磨得無法辨認。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch006.upperLight",
+          "name": "牆上橫移的光",
+          "inspectText": "一抹幽光從對面二層石牆上平穩滑過。月光仍從原來的方向落下，牆上的亮斑卻在橫向移動。「不是月光……」四周仍沒有腳步。",
+          "journalTitle": "不是月光",
+          "journalBody": "牆上的亮斑橫向移動。不是月光。仍看不見是什麼在帶著它。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawUpperLight"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.street",
+          "name": "主街與旗桿",
+          "inspectText": "深灰色石板大半被黃沙埋住。每隔一段距離，路旁便凹下一道乾涸排水渠。風化旗桿頂端空空蕩蕩，金屬環被風吹得輕輕撞擊。",
+          "journalTitle": "空街",
+          "journalBody": "主街仍看得出規劃。旗桿上什麼也沒有。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawStreet"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.stele",
+          "name": "石碑",
+          "inspectText": "斑駁的碑面覆蓋著厚厚灰塵。銀白食指觸上碑面。掌骨深處忽然湧起熟悉的灼熱。接觸處亮起一點幽藍，光紋沿著碑面刻痕向上攀升。",
+          "journalTitle": "石碑亮起",
+          "journalBody": "右手觸上石碑後，碑面亮起幽藍光紋。掌骨深處灼熱。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.touchedStele"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch06.detect.1.1",
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch006.terminal",
+          "name": "沙中的金屬裝置",
+          "inspectText": "一座半埋在黃沙裡的金屬裝置正在震動。銀藍色外殼上浮出閉目的眼瞳徽記。徽記睜開後，半空凝成一行文字。她嘴唇無聲地跟著那些字形動了動。隨後光流扭曲，整行文字從右向左接連崩碎。她低聲念出剛才看見的詞：「侵蝕……？」",
+          "journalTitle": "侵蝕反應",
+          "journalBody": "終端顯示「侵蝕反應：1.1%」。文字隨即崩碎。她念出「侵蝕」，其餘沒有留下。",
+          "requiresFlags": [
+            "ch006.touchedStele"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.sawDetect"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.erosionDetect"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch006.finish",
+          "title": "看著熄滅的終端",
+          "resultText": "廣場重新陷入死寂。她仍望著已經空無一物的半空。那個詞落下後，終端沒有再亮起。",
+          "requiresFlags": [
+            "ch006.sawDetect"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch006.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch006.terminal"
+      ]
+    }
+  ]
+}

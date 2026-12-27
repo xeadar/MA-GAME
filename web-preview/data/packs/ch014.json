@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch014",
+  "chapterId": "v1.ch014",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch014.pavilion",
+      "arcId": "v1.arc.02",
+      "displayName": "半塌石亭",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch014.mapLines",
+      "placeId": "place.ch014.pavilion",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "平台、霧海、對岸斷崖。遠處實心黑塊。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "最遠小圈未封口，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch014.outline.1",
+      "summary": "月之石記錄石板上的方向與線條。"
+    },
+    {
+      "id": "v1.ch014.outline.2",
+      "summary": "「記錄者」概念首次浮出。"
+    }
+  ]
+}

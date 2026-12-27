@@ -1,0 +1,386 @@
+{
+  "id": "v1.script.ch017",
+  "chapterId": "v1.ch017",
+  "startSceneId": "scene.ch017.followFigure",
+  "locations": [
+    {
+      "id": "place.ch017.wallFoot",
+      "arcId": "v1.arc.03",
+      "displayName": "黑色牆體牆根",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch017.observeRoom",
+      "arcId": "v1.arc.03",
+      "displayName": "北側外防觀測石室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章"
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch017.pottery",
+      "placeId": "place.ch017.observeRoom",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "北側外防。觀測室封存。換防交接。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "陶片其餘字句未能一次錄全"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch017.followFigure",
+      "title": "追向黑色牆體",
+      "locationId": "place.ch017.wallFoot",
+      "narration": [
+        "那道人影動了。牆垛上的冷白光從對方身後掠過，將輪廓拉得細長。",
+        "那條高牆上的道路與所在的位置並不相連。牆體筆直落下，中間沒有階梯。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch017.figureLeaves",
+          "name": "人影轉身離開",
+          "inspectText": "那道人影又朝坍塌巨門與兩道高牆之間看了一會兒，隨後轉身，沿著高處牆線向另一側走去。她喊那個人要走了。看向高牆延伸的方向：「跟上。」",
+          "journalTitle": "跟上高牆人影",
+          "journalBody": "牆垛上的人影轉身離開。決定跟上。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.followed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch017.noStairs",
+          "name": "牆根沒有階梯",
+          "inspectText": "穿過建築後門。那條高牆上的道路與所在位置並不相連。只看了一眼，便沿著牆根向人影消失的方向追去。她不斷仰頭搜尋牆頂：「看不見了喵……！」",
+          "journalTitle": "追到牆根",
+          "journalBody": "高牆沒有通往地面的階梯。人影從牆頂消失。",
+          "requiresFlags": [
+            "ch017.followed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.lostSight"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch017.blackWall",
+          "name": "黑色牆體",
+          "inspectText": "前方牆根向內折轉，一道顏色更深的黑色牆體逐漸從外牆後方顯露出來。灰牆到了它面前便齊齊收口，不同年代的修補縫也全部停在黑色邊界之外。",
+          "journalTitle": "修補停在黑牆外",
+          "journalBody": "黑色牆體與外層灰牆不同。修補縫停在黑色邊界之外。",
+          "requiresFlags": [
+            "ch017.lostSight"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.sawBlackWall"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.blackWall"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch017.enterRoom",
+          "title": "進入低矮石室",
+          "resultText": "接近轉角時，前方出現一座依附於黑色牆體修築的低矮建築。建築只剩下半邊屋頂。先一步走了進去。",
+          "requiresFlags": [
+            "ch017.sawBlackWall"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.enteredRoom"
+          ],
+          "nextSceneId": "scene.ch017.observeRoom",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch017.observeRoom",
+      "title": "觀測石室",
+      "locationId": "place.ch017.observeRoom",
+      "narration": [
+        "石室裡沒有窗戶。透過半塌屋頂灑落下來的光線，很快便在黑色牆面上發現一道不足手掌寬的橫向狹縫。",
+        "狹縫很長，足有兩臂之長。下方排列著三座不同高度的石臺。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch017.slitWatch",
+          "name": "狹縫後的長廊",
+          "inspectText": "她踏上石臺將臉靠近狹縫。牆後是一條保存得近乎完整的高位長廊。之前出現在牆垛上的人影，此刻正沿著長廊走來。對方手中拿著一柄長直器具，長度接近他本身的高度。人影在朝向巨門的那面牆前停了下來，將手中長柄器具貼近地面的凹槽，牆內隨即傳來數聲遲緩的金屬響動。就在人影收回器具轉身的那一刻，頭部忽然朝這邊偏了一點。狹縫太窄，看不清面孔。左手將她從石臺上拉下來。兩人退到狹縫看不見的位置。牆後沒有傳來加快的腳步。短暫停頓過後，那道人影重新邁步，最後消失在折角後方。",
+          "journalTitle": "狹縫後的值守者",
+          "journalBody": "透過狹縫看見長廊上的人影。對方或許察覺了這邊，卻沒有過來。面孔看不清。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.watchedSlit"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.corridorFigure"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.emptyRoom",
+          "name": "被搬空的石室",
+          "inspectText": "她這才注意到，石室另外三面灰牆上，只剩一排排孔洞、斷在石內的鏽釘，以及被撬缺的牆角。「這房子似乎全被搬空了喵……」沒有說話。",
+          "journalTitle": "石室被搬空",
+          "journalBody": "石室三面灰牆只剩孔洞與鏽釘。東西似乎都被搬走了。",
+          "requiresFlags": [
+            "ch017.watchedSlit"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.sawEmpty"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch017.bootPrints",
+          "name": "未乾的靴印",
+          "inspectText": "門口泥層上有一枚靴印。第一枚之後，很快又能看見更多大小不同的鞋印，途中還混著被拖動東西留下的痕跡。她把腳放到最近一枚靴印旁邊比了一下：「比我的大好多喵……」牆根排水溝挖出的濕泥整齊堆在道路外側。幾根顏色較淺的木楔撐在矮牆內側。",
+          "journalTitle": "新近靴印與木楔",
+          "journalBody": "門口有尚未乾透的靴印與拖痕。附近還有新木楔。是誰留下的，還不能確定。",
+          "requiresFlags": [
+            "ch017.sawEmpty"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.sawPrints"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch017.unreadablePlaque",
+          "name": "看不懂的薄牌",
+          "inspectText": "附近低牆上固定著一塊長方形薄牌。薄牌表面刻著兩行文字。那些字排列整齊，筆畫比先前石碑上的刻文更加緊密。她從第一行看到第二行，始終沒有發出聲音。「我看不懂喵……」「你呢……？」看過牌面，又看了看附近尚未乾透的木楔。「不認識。但不算舊。」",
+          "journalTitle": "薄牌文字不認識",
+          "journalBody": "低牆上的薄牌兩人都看不懂。字跡不算舊。牌上寫什麼，此刻不知道。",
+          "requiresFlags": [
+            "ch017.sawPrints"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.sawPlaque"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.unreadablePlaque"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.closedDoor",
+          "name": "打不開的黑牆門",
+          "inspectText": "狹縫右側確實存在一道門的輪廓。用左手沿門體輪廓摸過。沒有鎖孔。沒有把手。也沒有足以插入指尖的縫隙。門面與牆體像是一塊完整的黑石。石室角落有一個向下挖開的坑洞。挖到半人深處，黑色牆體仍舊向下延伸，沒有露出邊緣。她問裡面的人到底是怎麼進去的。回答：「不知道。」",
+          "journalTitle": "黑牆沒有入口",
+          "journalBody": "黑牆上有門的輪廓，卻沒有鎖孔與把手。向下挖也沒有露出邊緣。如何進入，不知道。",
+          "requiresFlags": [
+            "ch017.sawPlaque"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.checkedDoor"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.blackWallSealed"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.hiddenNiche",
+          "name": "雨水沖開的暗格",
+          "inspectText": "一滴水從坑洞旁邊的側牆裂縫滲了出來。她撥開裂縫外的濕灰。後面不是普通石磚。深褐色表面帶著細微光澤。上方一大塊灰泥石層忽然向外鬆動。左手托住那塊已經傾斜的灰泥石層。「避開一點。」隨後鬆開並迅速後退。灰泥石層整塊脫落。一道狹長的凹口顯露出來。暗格內整齊疊放著五枚陶質的薄片。",
+          "journalTitle": "牆裡的五枚陶片",
+          "journalBody": "雨水沖開灰泥後，露出暗格。裡面疊著五枚陶片。",
+          "requiresFlags": [
+            "ch017.checkedDoor"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.foundPottery"
+          ],
+          "grantsItems": [
+            "item.potteryShards"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.potteryFound"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.readPottery",
+          "name": "讀陶片上的祀月文字",
+          "inspectText": "她將第一枚薄片移到有光的位置。數行細小文字密集排列在表面。她只看了一會兒，便開口念了出來。旁邊幾乎同時應了一聲。她抬頭：「你也讀得懂喵……？」「嗯。」「你不是什麼都不記得嗎……？」沉默了一會兒。「我認得這些字。想不起在哪裡見過。」她說至少不是什麼都沒留下。看向她：「妳也是。」陶片寫著北側外防觀測室封存記錄，以及候下次換防交接。第二枚寫著外層城牆、軍營與排水道均依前代廢址重建，內側黑牆不在修築名冊。第三枚警示開門禁止，並寫停止破拆、只保留外側觀察。第四枚先寫排水道已清、外牆已補、黑牆無異，其後換防一再延遲，最後是傳訊未至、外道無人。第五枚寫後任未至，並留下：若無人接替，勿使記錄留在雨中。",
+          "journalTitle": "兩人都能讀陶片",
+          "journalBody": "五枚陶片上的祀月文字兩人都能讀。認得這些字，卻想不起在哪裡見過。後任未至。",
+          "requiresFlags": [
+            "ch017.foundPottery"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.readPottery"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch17.potteryTouch",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.readOldScript",
+            "fact.character.noSuccessor"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.twoCalendars",
+          "name": "兩種紀年",
+          "inspectText": "「露露。」「嗯……？」頓了頓。「石碑上多少年？」「曙光曆的終止年份……」她脫口而出。話音剛落，又補了一句：「這裡是另一種曆法的年份。」緩緩把手中的陶片放到其餘四枚上。「兩種紀年。」「所以……這中間過了多久喵……？」「不知道。」她回頭看向石室外那塊薄牌。「封在牆裡的字，我們都能看懂。可是……外面牌子上的字，一個也不認識喵……」",
+          "journalTitle": "兩種紀年對不上",
+          "journalBody": "石碑與陶片用了不同紀年。中間過了多久，不知道。牆裡的字能讀，外面薄牌的字不認識。",
+          "requiresFlags": [
+            "ch017.readPottery"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.twoCalendars"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.twoCalendars"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.recordPottery",
+          "name": "月之石記下陶片",
+          "inspectText": "她將五枚陶片依次移到月之石前。每換一枚，晶石內部便浮起一層極細銀紋，片刻後又重新沉下。牆裡已經漏水。伸出左手：「給我。」她將陶片交過來。掀開破爛的披風，露出外套內側的暗袋。編號30101的徽章仍躺在裡面。將五枚陶片固定在另一側。",
+          "journalTitle": "陶片收入暗袋",
+          "journalBody": "月之石以極細銀紋記下陶片。五枚陶片固定在暗袋另一側。徽章仍在。",
+          "requiresFlags": [
+            "ch017.twoCalendars"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.storedPottery"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonStoneSilverPottery"
+          ]
+        },
+        {
+          "id": "hotspot.ch017.strangersCome",
+          "name": "石室外有人靠近",
+          "inspectText": "石室外面傳來一聲金屬碰撞。隨後有腳步聲逐漸靠近，模糊交談聲也緊接著出現。不只一個人。向側前方移了半步，擋在她與石室入口之間。石室入口外的天光，忽然被一道身影遮去了一角。一道陌生男人的聲音隔著半塌牆體傳來。那句話的腔調與熟悉的語言並不完全相同，幾個音節甚至聽不真切。可問句的意思，仍能辨認。「裡面有人嗎……？」",
+          "journalTitle": "外面有人問話",
+          "journalBody": "石室外來了不止一人。對方問裡面有沒有人。腔調陌生，意思仍能辨認。",
+          "requiresFlags": [
+            "ch017.storedPottery"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.heardStrangers"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch017.finish",
+          "title": "應了一聲",
+          "resultText": "「有。」回答穿過半塌門口。外面安靜了片刻。",
+          "requiresFlags": [
+            "ch017.heardStrangers"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch017.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch017.pottery"
+      ]
+    }
+  ]
+}

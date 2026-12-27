@@ -1,0 +1,377 @@
+{
+  "id": "v1.script.ch005",
+  "chapterId": "v1.ch005",
+  "startSceneId": "scene.ch005.afterFruit",
+  "locations": [
+    {
+      "id": "place.ch005.gearShade",
+      "arcId": "v1.arc.02",
+      "displayName": "藍色果實殘留處",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch005.northWaste",
+      "arcId": "v1.arc.02",
+      "displayName": "向北荒原",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch005.giantWreck",
+      "arcId": "v1.arc.02",
+      "displayName": "巨型機械殘骸",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch005.village",
+      "arcId": "v1.arc.02",
+      "displayName": "廢棄村莊",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch005.wreckMarks",
+      "placeId": "place.ch005.giantWreck",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "那些刻痕深淺相近……",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "看不懂，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch005.afterFruit",
+      "title": "果實之後",
+      "locationId": "place.ch005.gearShade",
+      "narration": [
+        "天空依舊是那片幽暗和月華。",
+        "指尖的灼熱感開始逐漸消退。直到右手恢復冰冷，目光才一點點聚回那根金屬食指。",
+        "赤紅紋路已經黯下，食指與掌骨相接的位置卻仍留著一道細痕。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch005.withered",
+          "name": "乾癟的果串",
+          "inspectText": "在被觸碰過後，那串果實已失去藍光，表皮向內塌陷，只剩幾顆皺縮的暗藍硬殼。她問剛才那是什麼。回答：「不知道。」又補上一句：「但，沒那麼餓了。」",
+          "journalTitle": "果實癟了",
+          "journalBody": "觸碰之後，藍色果實失去藍光並塌陷。飢餓稍緩。原因仍不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawWithered"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.fruitWithered"
+          ]
+        },
+        {
+          "id": "hotspot.ch005.redRing",
+          "name": "指骨上的赤紋",
+          "inspectText": "她說果實被碰到就癟了，手上卻多了一圈紅紋，就像裡面的東西全被這根亮骨頭吸走了。問：「確定？」她說：「不確定喵……」又警告若再碰一次，整隻手都可能變成金屬。沒有再去碰。",
+          "journalTitle": "殘留赤紋",
+          "journalBody": "食指與掌骨相接處留著一圈更深的紋路。她推測與果實有關，但她自己也不確定。",
+          "requiresFlags": [
+            "ch005.sawWithered"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawRedRing"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch005.goNorth",
+          "title": "繼續找",
+          "resultText": "「有效果。繼續找。」向既定的方向走去。她小跑著跟上。",
+          "requiresFlags": [
+            "ch005.sawRedRing"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.wentNorth"
+          ],
+          "nextSceneId": "scene.ch005.moon",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch005.moon",
+      "title": "不移的月亮",
+      "locationId": "place.ch005.northWaste",
+      "narration": [
+        "一路向北。夜愈發深沉。荒野無邊無際。",
+        "她不時指向陰影與殘骸，得到的回答大多只有一句「不知道」。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch005.moon",
+          "name": "天上的月亮",
+          "inspectText": "她抬起頭：「不對喵。」從離開藍色果實到現在，那輪月亮始終保持著相同的高度，看不出半分偏移。「導師說了。月亮它是會移動的喵…！」這邊接道：「時間…沒有流動…？」兩人一同抬頭。那輪月亮沒有給出任何答案。",
+          "journalTitle": "月亮沒有移動",
+          "journalBody": "走了很遠，月亮仍停在相同高度。她記得導師說過月亮會移動。眼前所見究竟錯在哪裡，找不到記憶可以證明。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.noticedMoon"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonUnmoved"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch005.shadowTest",
+          "title": "用鐵桿與影子核對",
+          "resultText": "她從沙裡拔出一截細長鐵桿，斜插在地面，用指尖在影子末端畫出一道小弧，又壓進三顆碎石。兩人繞著附近殘骸走了一圈。她數到兩百才折返。鐵桿仍斜在原處，影子的尖端也還停在三顆碎石之間。她小聲說：「如果導師看到這個，一定會嚇死的喵…！」",
+          "requiresFlags": [
+            "ch005.noticedMoon"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.testedShadow"
+          ],
+          "nextSceneId": "scene.ch005.giant",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch005.giant",
+      "title": "巨型殘骸",
+      "locationId": "place.ch005.giantWreck",
+      "narration": [
+        "那片陰影起初像一道截斷夜空的山脊。靠近之後，輪廓間逐漸顯出層層齒輪、斷裂鋼架與向外翻開的裝甲。",
+        "黃沙已埋住它近半。從外側看不出任何仍在運作的跡象。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch005.marks",
+          "name": "殘破刻痕",
+          "inspectText": "鏽蝕儀表旁有一段殘破的刻痕。深淺相近，彼此保持著近似間距，其中幾道還反覆出現。不像裂紋。但她看不懂。目光移過其中幾道刻痕時，手指停了下來。那種排列像是在哪裡見過，腦中卻沒有浮出任何相連的畫面。",
+          "journalTitle": "看不懂的刻痕",
+          "journalBody": "巨械上有殘破刻痕。她看不懂。排列像見過，卻想不起相連的畫面。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawMarks"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch005.emblem",
+          "name": "半截徽記",
+          "inspectText": "鋼板縫隙中有半截徽記。像是某種展翼的飛鳥，又好似燃燒的火焰，剩下的部分早已被鏽蝕吞沒。她說：「明明知道。卻想不起來的感覺…！」腦海裡掠過同樣展翼的輪廓，還沒看清，畫面便散了。",
+          "journalTitle": "半截徽記",
+          "journalBody": "殘骸裡有半截徽記，像展翼的飛鳥，又像火焰。其餘被鏽蝕吞沒。想不起來。",
+          "requiresFlags": [
+            "ch005.climbed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawEmblem"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.halfEmblem"
+          ]
+        },
+        {
+          "id": "hotspot.ch005.greenLight",
+          "name": "凹陷的指示燈",
+          "inspectText": "巨械胸腔深處一塊外殼凹陷的指示燈，曾亮起幽綠的光芒。綠光只維持了數息，便重新熄滅。深處的振動也隨之停下。指示燈外殼仍對著這邊，裡面沒有留下半點綠光。",
+          "journalTitle": "一瞬綠光",
+          "journalBody": "靠近駕駛位後，指示燈亮起幽綠光芒，數息後熄滅。腦中沒有能與它相連的畫面。",
+          "requiresFlags": [
+            "ch005.resonated"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawGreen"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch005.climb",
+          "title": "跟著她向上爬",
+          "resultText": "她踩著生鏽的齒輪邊緣向上爬。每往上挪一步，便跟著移動一步，左手始終抬在她身後下方。鋼板忽然向內一沉，她向空腔裡翻落。左手猛地探出，扣住她的前臂，將她拉回穩固的橫梁。「別踩中間。」",
+          "requiresFlags": [],
+          "hiddenIfFlags": [
+            "ch005.climbed"
+          ],
+          "setsFlags": [
+            "ch005.climbed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch005.approachCockpit",
+          "title": "靠近駕駛位",
+          "resultText": "靠近駕駛位時，右手毫無徵兆地再次發熱，灼燒感比之前更明顯。赤紅紋路沿著銀白關節接連亮起。掌骨下方那圈赤紋又向手腕推進了少許。幾次呼吸後，指骨表面的紅光逐次熄滅，那圈赤紋卻留在皮膚深處。隨即一聲輕響，某個沉睡的零件亮了一下。",
+          "requiresFlags": [
+            "ch005.climbed"
+          ],
+          "hiddenIfFlags": [
+            "ch005.resonated"
+          ],
+          "setsFlags": [
+            "ch005.resonated"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": "ch05.mechResonance",
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.wreckResonance"
+          ]
+        },
+        {
+          "id": "action.ch005.leaveWreck",
+          "title": "滑回地面離開",
+          "resultText": "將手指重新收回袖口，順著殘骸傾斜的鋼板滑回地面。走出很遠後，她說剛才那東西亮起來的時候，右手也在發光，所以一定有關係。點頭：「嗯。」",
+          "requiresFlags": [
+            "ch005.resonated"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.leftWreck"
+          ],
+          "nextSceneId": "scene.ch005.village",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch005.wreckMarks"
+      ]
+    },
+    {
+      "id": "scene.ch005.village",
+      "title": "廢棄村莊",
+      "locationId": "place.ch005.village",
+      "narration": [
+        "離開巨械後不久，黃沙間開始露出一排被磨平的黑石。兩排黑石之間沒有雜亂殘骸，像曾經有人反覆從這裡經過。",
+        "越過一個高高的沙丘後，看見一座村莊。整齊的石牆橫在廢鐵與黃沙之間。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch005.emptyVillage",
+          "name": "村口石碑與街道",
+          "inspectText": "村口沒有守衛，也沒有腳印。黃沙灌滿街道，幾扇腐朽木門斜掛在門框上。風穿過破窗，整座村莊只剩那一道嗚咽般的聲音。",
+          "journalTitle": "廢棄村莊",
+          "journalBody": "村口沒有守衛，也沒有腳印。街道被黃沙灌滿。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.enteredVillage"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch005.movingLight",
+          "name": "深處的燈光",
+          "inspectText": "她抓住衣角，顫抖著指向街道盡頭最黑暗的角落。村莊最深處，一棟半塌的石屋窗口，有一點微弱燈光。與剛才冰冷的機械信號燈截然不同。燈光正在移動。",
+          "journalTitle": "移動的燈光",
+          "journalBody": "死寂村莊深處，一點燈光正在移動。那不是剛才的機械信號燈。",
+          "requiresFlags": [
+            "ch005.enteredVillage"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.sawMovingLight"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.movingLight"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch005.finish",
+          "title": "停在村中看那點光",
+          "resultText": "黑暗被撕開了一個小小的缺口。這座沉睡已久的村莊裡，燈光正在移動。",
+          "requiresFlags": [
+            "ch005.sawMovingLight"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch005.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

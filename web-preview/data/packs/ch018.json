@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch018",
+  "chapterId": "v1.ch018",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch018.plaque",
+      "arcId": "v1.arc.03",
+      "displayName": "石室外薄牌",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch018.plaque",
+      "placeId": "place.ch018.plaque",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "薄牌兩行。筆畫陌生。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "只記錄字形，未能讀出含義"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch018.outline.1",
+      "summary": "初遇拾荒者夫婦。"
+    },
+    {
+      "id": "v1.ch018.outline.2",
+      "summary": "確認新世曆1798年。"
+    }
+  ]
+}

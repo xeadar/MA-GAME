@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch016",
+  "chapterId": "v1.ch016",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch016.outerDefense",
+      "arcId": "v1.arc.03",
+      "displayName": "外層防區狹長空地",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch016.templeRecall",
+      "placeId": "place.ch016.outerDefense",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "懸浮神庭。淡金色輪廓。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "觀測塔裡那一次的後半看不清"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch016.outline.1",
+      "summary": "穿過坍塌巨門進入外層防區。"
+    },
+    {
+      "id": "v1.ch016.outline.2",
+      "summary": "看見更深處高牆上的守關人。"
+    }
+  ]
+}

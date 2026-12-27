@@ -1,0 +1,434 @@
+{
+  "id": "v1.script.ch023",
+  "chapterId": "v1.ch023",
+  "startSceneId": "scene.ch023.morningHouse",
+  "locations": [
+    {
+      "id": "place.ch023.morningHouse",
+      "arcId": "v1.arc.03",
+      "displayName": "奧瑟維恩住處",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch023.streetWagon",
+      "arcId": "v1.arc.03",
+      "displayName": "主街貨車路口",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch023.guildHall",
+      "arcId": "v1.arc.03",
+      "displayName": "弗里冒險者公會大廳",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch023.guildBoard",
+      "arcId": "v1.arc.03",
+      "displayName": "公會告示木板",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包"
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch023.guildNotice",
+      "placeId": "place.ch023.guildBoard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "公會木板。圓形圖案。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "告示文字仍無法閱讀"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch023.morningHouse",
+      "title": "雨停後的住處",
+      "locationId": "place.ch023.morningHouse",
+      "narration": [
+        "雨在夜裡停了。窗縫透進淡光，木地板仍帶著潮氣。",
+        "她蹲在牆角，逐條拉緊背包扣帶。灰白色蛋形物壓在最底下。她伸手按了一下，隔著布料沒有任何動靜。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch023.eggQuiet",
+          "name": "再按一次蛋形物",
+          "inspectText": "灰白色蛋形物壓在背包最底下。她伸手按了一下，隔著布料沒有任何動靜。站在門邊，披風下緣繞過右臂，灰布又重新纏了一圈。",
+          "journalTitle": "蛋形物仍無反應",
+          "journalBody": "清晨再按蛋形物，隔著布料沒有任何動靜。右手灰布重新纏過。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.eggQuiet"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch023.namesGiven",
+          "name": "互報姓名",
+          "inspectText": "老人伏在兩張殘拓前。她走到桌邊，指尖點向拓本邊緣的折角。「這裡…說不定也要轉…」話沒說完，她的手停在半空，又慢慢收了回去。老人沒有催她。「奧瑟維恩。」她愣了一下。「昨晚忘了說。我的名字。」她手按上衣領。「露露納德。」「希拉達。」奧瑟維恩放下探針。「這兩份拓本我還要看很久。空房給你們留著，什麼時候回來都行，不收錢。」「謝謝。」「我們需要工作。還有消息。」「那就去弗里公會。」「順著主街往東，門口立著盾牌木牌的那棟。」「你能替我們說話？」「公會裡的事，我幫不上忙。」",
+          "journalTitle": "奧瑟維恩報上姓名",
+          "journalBody": "老人自報奧瑟維恩。她報露露納德，這邊報希拉達。公會的事他幫不上忙。空房不收錢。",
+          "requiresFlags": [
+            "ch023.eggQuiet"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.namedAuth"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.autherveinNamed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch023.toStreet",
+          "title": "出門往主街",
+          "resultText": "街上的石板還是濕的。兩人剛拐過第二個路口，前面的人群忽然停住了。",
+          "requiresFlags": [
+            "ch023.namedAuth"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.leftHouse"
+          ],
+          "nextSceneId": "scene.ch023.streetWagon",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch023.streetWagon",
+      "title": "卡住的貨車",
+      "locationId": "place.ch023.streetWagon",
+      "narration": [
+        "一輛貨車斜卡在路中央。車輪陷進石縫，木箱歪斜，全靠繩子拉住。",
+        "一個矮壯的身影指揮兩名搬運工把木箱往車廂另一側挪。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch023.dwarfSword",
+          "name": "比人還高的重劍",
+          "inspectText": "那是個矮人。身高只到尋常成年人胸口，肩膀卻寬得幾乎擋住半條路。紅黑色重甲外罩著深色制式戰衣，胸前團徽被垂下的長鬍遮住大半。背上橫著一把重劍，比他整個人還高。「一、二——起！」輪子被撬出石縫。「慢慢過，先讓老人和孩子。」她停在原地，眼睛一直盯著那把劍。「好大的劍喵…比他本人還高…」「那個矮冬瓜叔叔，是怎麼拿的喵…？」",
+          "journalTitle": "矮人與過高的重劍",
+          "journalBody": "路口有矮人指揮搬開貨車。他背負比自身更高的重劍。先讓老人和孩子通過。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.sawDwarf"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch023.hideArm",
+          "name": "把她拉到身後",
+          "inspectText": "一名搬運工扛著木箱從側面擠過來。左手扣住她的手腕，把她拉到身後。另一個挑貨的人從右側走近。側過身，右臂收向牆那一邊，披風垂下來遮住灰布。貨車旁，矮人的動作停了半拍。他的目光落在收攏的右臂上，很快又移開。「小姑娘，看劍可以。」「別站在貨車轉彎的地方。」「你聽見了喵…？」「我是矮人，不是聾子。」「劍比我高，是劍長，不是我矮。」「本姑娘知道了喵。」拉著她繼續往前，沒有回頭。",
+          "journalTitle": "遮住右臂繼續走",
+          "journalBody": "把她拉到身後，右臂收向牆邊。矮人看過收攏的右臂，沒有追問。",
+          "requiresFlags": [
+            "ch023.sawDwarf"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.hidArm"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.dwarfSawArm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch023.toGuild",
+          "title": "前往弗里公會",
+          "resultText": "弗里冒險者公會的大門敞著。門檻上留著一排濕腳印。",
+          "requiresFlags": [
+            "ch023.hidArm"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.reachedGuild"
+          ],
+          "nextSceneId": "scene.ch023.guildHall",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch023.guildHall",
+      "title": "冒險者公會大廳",
+      "locationId": "place.ch023.guildHall",
+      "narration": [
+        "左側是一整排木櫃檯。中間散著長桌和長凳。最遠的牆上釘著一整面木板。",
+        "櫃檯上方掛著一排木牌，上面的字一個也不認得。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch023.wrongWindow",
+          "name": "站錯窗口",
+          "inspectText": "她挑了人最少的一個窗口。窗後的人頭也沒抬。「回報還是交付？」「有委託書嗎。」「我們不是來交東西的。」對方朝另一側抬了抬下巴。「那你們站錯了。要申請的，去最左邊。」「最左邊在哪。」「牆邊，沒人排隊的那個。」她抬頭看向那排木牌：「全都長一樣喵。」",
+          "journalTitle": "申請要去最左邊",
+          "journalBody": "誤站交付窗口。對方說要申請的去最左邊。櫃檯木牌仍讀不懂。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.wrongWindow"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch023.needLetter",
+          "name": "沒有推薦信不能受理",
+          "inspectText": "最左邊的窗口前沒有人排隊。「新申請？」「我們想知道，怎麼接委託。」「姓名、公會編號、推薦人。」「沒有編號，也沒有推薦人。」她往前湊了半步，說會修皮具、會縫帳篷。「這些不是申請要件。」「會做事，跟符合條件，是兩回事。」「要正式接委託，需要在冊冒險者的推薦信，或其他公會的轉籍文件。」「沒有這個，不能受理。」「現在不行。有推薦人之後再來。」她拉了拉袖口：「奧瑟維恩他…」「他說過，幫不上。」",
+          "journalTitle": "公會要推薦信",
+          "journalBody": "沒有編號，也沒有推薦人。正式接委託需要推薦信或轉籍文件。現在不能受理。",
+          "requiresFlags": [
+            "ch023.wrongWindow"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.refusedGuild"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.guildNeedsLetter"
+          ]
+        },
+        {
+          "id": "hotspot.ch023.escortTalk",
+          "name": "護送缺守後車的人",
+          "inspectText": "長桌邊，一個背著長弓的女人喊還缺一個能守後車的。她拉著走過去。「請問，需要幫忙嗎喵？」女人打量兩人。「走過西線？接過護送？」「沒有。」「有委託經歷能證明嗎？」搖頭。她說會修補東西。女人說路上的帶子自己也會縫。「我們缺的是做過護送、不會丟下車追敵人的人。」「不是說你們做不了事。這趟，不能把後車交給新人。」「抱歉。」「知道了喵。」",
+          "journalTitle": "後車不能交給新人",
+          "journalBody": "護送隊伍缺守後車的人。沒有護送經歷，不能把後車交給新人。",
+          "requiresFlags": [
+            "ch023.refusedGuild"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.refusedEscort"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch023.jobSplit",
+          "name": "各管一段",
+          "inspectText": "握短戟的壯漢說自己是戰士，頂前面。披重甲的女人說自己是騎士，得護住車上的人。背長弓的女人說自己是遊俠，得探路、辨痕跡，不能同時守著後車。「大家都有武器，做的事卻不一樣喵…」「各管一段。」「原來她不是隨便趕我們走喵。」點了一下頭。「她缺的是能守車的人。」另一桌有人轉著細鐵絲要開鎖。抱法杖的女人說剛才試著辨認封印，精神力已經耗掉不少。白袍人說治療不是把手放上去就能一直做。傷者需要休息，他也一樣。「有人開門，有人解封，有人救人…不能互換喵。」",
+          "journalTitle": "六職分工不能互換",
+          "journalBody": "大廳裡戰士、騎士、遊俠各管一段。開鎖、解封、治療也不能互換。施術與治療都耗精神力。",
+          "requiresFlags": [
+            "ch023.refusedEscort"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.sawJobs"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.jobsCannotSwap"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch023.toBoard",
+          "title": "走向最遠的木板",
+          "resultText": "紙張層層疊疊，新的壓著舊的。她踮腳看告示角落相同的圓形圖案。",
+          "requiresFlags": [
+            "ch023.sawJobs"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.approachedBoard"
+          ],
+          "nextSceneId": "scene.ch023.guildBoard",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch023.guildBoard",
+      "title": "公會告示木板",
+      "locationId": "place.ch023.guildBoard",
+      "narration": [
+        "她的手按上衣領。「這個圖案…南門那邊也有。」「記住了喵…可是上面的字，還是看不懂。」",
+        "看著陌生的筆畫。「先記下。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch023.recordNotice",
+          "name": "先記下看不懂的告示",
+          "inspectText": "她踮腳，幾張告示角落都有相同的圓形圖案。上面的字還是看不懂。「先記下。」她點頭，卻沒有鬆開月之石。兩支隊伍爭論同一張告示。「報酬比上個月翻了一倍。」「翻一倍，是因為沒人敢接。」「路線圖只有一半，這價錢是在買命。」「同一張，兩種做法。」",
+          "journalTitle": "告示先記下",
+          "journalBody": "公會告示有與南門相同的圓形圖案。文字仍看不懂。先記下。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.notedNotice"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.guildNoticeUnread"
+          ]
+        },
+        {
+          "id": "hotspot.ch023.eckhartName",
+          "name": "矮人自報姓名",
+          "inspectText": "「那把劍喵…！」木板另一端，那名矮人正仰頭讀告示。「又是你們。」「剛才的…是剛才的叔叔喵。」「艾卡爾特。」矮人答得很乾脆。「露露納德。」「。。。」沒有報出姓名。艾卡爾特朝告示抬了抬下巴。「東坡深處，三天來回。」「這種寫法，等於沒寫。」「你要接？」「我是替隊裡來看條件的。路線圖只有一半的，我不替人拿主意。」「你們想接，先問清楚路線。」",
+          "journalTitle": "艾卡爾特報名",
+          "journalBody": "矮人自報艾卡爾特。她報露露納德。這邊沒有報出姓名。路線圖只有一半，他不替人拿主意。",
+          "requiresFlags": [
+            "ch023.notedNotice"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.metEckhart"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eckhartNamed"
+          ]
+        },
+        {
+          "id": "hotspot.ch023.ironBeastTalk",
+          "name": "鐵基獸目擊對不上",
+          "inspectText": "長凳那一側，剛回來的人說前天在瓦爾贊防禦系統外圍看見那頭鐵基獸在跑。另一人說昨天才從那邊回來，東側中午看見的那頭站了一整個下午沒動。「時間不同，位置也不同。誰敢說是同一頭？」一名老冒險者低聲說這樣子倒像百年暴走前的記載。「一頭亂跑就叫百年暴走？」「我沒說現在就是。」「只是以前也有人覺得不用怕。」轉身。「走。」「今天真的接不到委託了喵…」",
+          "journalTitle": "目擊時地對不上",
+          "journalBody": "鐵基獸目擊的時間與位置對不上。有人提到百年暴走前的記載，但沒有說現在就是。",
+          "requiresFlags": [
+            "ch023.metEckhart"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.heardSightings"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.sightingsDiffer"
+          ]
+        },
+        {
+          "id": "hotspot.ch023.noticeUpdate",
+          "name": "新告示釘上木板",
+          "inspectText": "門口一個穿深色外衣的人快步進來，手裡捏著一張墨跡還沒乾透的紙。舊告示被取下。新紙釘上木板。一下。兩下。最前面的人讀完，手停在半空。「範圍變了！」「不是只有深處？」「外圍也算進去了？」剛才放下行囊的隊伍擠到木板前。「我們走的就是外面那條路。」「外面那條路，也不能走了。」艾卡爾特看完告示，轉身快步離開。她踮起腳，只看得見滿牆的字。「寫了什麼喵…？」沒有回答。目光穿過人群，停在最先讀完告示的人臉上。",
+          "journalTitle": "異常範圍擴到外圍",
+          "journalBody": "新告示釘上木板。旁人說範圍變了，外圍也算進去。告示文字仍讀不懂。",
+          "requiresFlags": [
+            "ch023.heardSightings"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.sawUpdate"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.bountyRangeExpanded"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch023.finish",
+          "title": "離開公會",
+          "resultText": "今天接不到委託。新告示已經換上。木板上的字仍然無法閱讀。",
+          "requiresFlags": [
+            "ch023.sawUpdate"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch023.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch023.guildNotice"
+      ]
+    }
+  ]
+}

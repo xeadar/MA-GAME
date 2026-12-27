@@ -1,0 +1,399 @@
+{
+  "id": "v1.script.ch021",
+  "chapterId": "v1.ch021",
+  "startSceneId": "scene.ch021.southGate",
+  "locations": [
+    {
+      "id": "place.ch021.southGate",
+      "arcId": "v1.arc.03",
+      "displayName": "瓦爾贊南門",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch021.cityStreet",
+      "arcId": "v1.arc.03",
+      "displayName": "瓦爾贊主街",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch021.crackedCup",
+      "arcId": "v1.arc.03",
+      "displayName": "裂杯酒館",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包"
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch021.menu",
+      "placeId": "place.ch021.crackedCup",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "裂杯。木牌上的數字。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "牌上文字仍無法閱讀"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch021.southGate",
+      "title": "瓦爾贊南門",
+      "locationId": "place.ch021.southGate",
+      "narration": [
+        "露露鬆開握著月之石的手。「記住了喵。」「看懂了…？」「沒有。」她把晶石收回衣襟。「可以先記住，之後說不定能看懂喵。」",
+        "兩人隨著人流向瓦爾贊南門走去。貨車被引向右側較寬的通道，行人則沿著左側窄門依次進城。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch021.rememberUnread",
+          "name": "先記住看不懂的字",
+          "inspectText": "她說可以先記住，之後說不定能看懂。晶石已收回衣襟。榜上文字仍然無法閱讀。",
+          "journalTitle": "先記住，尚未看懂",
+          "journalBody": "她把無法閱讀的告示先記住。月之石收回衣襟。文字仍看不懂。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.rememberedUnread"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.enteredValzan"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.gateGuard",
+          "name": "穿過城門陰影",
+          "inspectText": "守衛的目光先掃過衣著，隨後落在她背後的舊包上。舊背包被裡面的東西撐得鼓起一塊。守衛盯了一眼，便將視線移向下一人。「往前走，別停在這裡。」帶著她穿過城門陰影。右手仍垂在灰布與披風之下。",
+          "journalTitle": "南門守衛放行",
+          "journalBody": "守衛看過舊包後放行。穿過城門陰影。右手仍以灰布遮掩。",
+          "requiresFlags": [
+            "ch021.rememberedUnread"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.enteredCity"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch021.lookBackBoard",
+          "name": "回頭看懸賞榜",
+          "inspectText": "身後的木板即將被石牆遮住時，她又回頭看了一眼。新的細條被人撕下，舊的告示被風掀起，鐵基獸那張發黃的懸賞仍掛在最高處。",
+          "journalTitle": "鐵基獸舊榜仍在",
+          "journalBody": "進城前回望懸賞榜。鐵基獸那張發黃的懸賞仍掛在最高處。",
+          "requiresFlags": [
+            "ch021.enteredCity"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.lookedBack"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch021.toStreet",
+          "title": "沿主街往前",
+          "resultText": "她的耳朵忽然抖了一下。沒有跟上來。「怎麼了…？」她愣了愣，搖了搖頭：「不知道…好像有人敲了什麼…聽不清喵…」沒有再問，繼續向前。",
+          "requiresFlags": [
+            "ch021.lookedBack"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.heardKnock"
+          ],
+          "nextSceneId": "scene.ch021.cityStreet",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch021.cityStreet",
+      "title": "瓦爾贊主街",
+      "locationId": "place.ch021.cityStreet",
+      "narration": [
+        "石路兩側的招牌一塊接一塊掠過。牌面上的字跡各不相同，兩人卻連一個字也認不出。",
+        "人流在這裡分成幾股。一股湧向左側的市集，一股沿著石階向上，其餘人則順著前方主街逐漸散開。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch021.unreadSigns",
+          "name": "認不得的招牌",
+          "inspectText": "木製的、鐵皮的，還有幾塊只剩半截釘在牆上。牌面上的字跡各不相同，一個字也認不出。她跟在身後，兩隻耳朵不時轉向路過的攤販。「這裡的人好多喵…」「嗯。」",
+          "journalTitle": "主街招牌讀不懂",
+          "journalBody": "瓦爾贊主街的招牌一個字也認不出。人流分成幾股。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.sawSigns"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.unreadCitySigns"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.crackedSign",
+          "name": "斷成兩截的酒杯木牌",
+          "inspectText": "一塊木牌從人群縫隙裡露出邊角。木牌從中斷成兩截，仍被一道鐵箍勉強束在一起。牌面中央畫著一只酒杯，斷痕恰好從杯身穿過。「到了。」她仰頭看了一眼那塊木牌：「就是這裡喵。」",
+          "journalTitle": "裂杯木牌",
+          "journalBody": "找到從中斷成兩截的酒杯木牌。斷痕恰好從杯身穿過。",
+          "requiresFlags": [
+            "ch021.sawSigns"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.foundCup"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch021.toTavern",
+          "title": "進入裂杯酒館",
+          "resultText": "酒館內比外面暗得多。橫梁下掛著幾盞晶燈，光只聚在桌面附近，人臉大多籠在陰影裡。",
+          "requiresFlags": [
+            "ch021.foundCup"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.enteredTavern"
+          ],
+          "nextSceneId": "scene.ch021.crackedCup",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch021.crackedCup",
+      "title": "裂杯酒館",
+      "locationId": "place.ch021.crackedCup",
+      "narration": [
+        "靠牆的一張空桌。右側長凳貼著石牆，晶燈的光只照到桌面一角。",
+        "纏著灰布的右手垂在牆面與長凳之間。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch021.sitWall",
+          "name": "靠牆坐下",
+          "inspectText": "在右側坐下。纏著灰布的右手垂在牆面與長凳之間。她跟著坐到對面，背包卡在腿邊。「為什麼坐這裡喵…？」用左手按了一下右腕的灰布。「安靜。」「才不安靜喵，這裡吵死了。」沒有再解釋。",
+          "journalTitle": "靠牆遮住右手",
+          "journalBody": "在裂杯靠牆坐下。灰布纏著的右手垂在牆面與長凳之間。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.satWall"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch021.grayEar",
+          "name": "灰耳女人詢問支系",
+          "inspectText": "一名灰耳女人穿著磨舊的皮甲，端著酒杯從桌旁經過。她先看了看她的耳朵，又將目光移向長凳旁的尾巴。「妳是哪一支的…？」「哪一支喵…？」女人抬起手指，碰了碰自己頭頂的灰色耳朵。「獸靈。」「本姑娘…不知道喵。」女人說沒見過這樣的耳朵，尾巴也對不上。她是傭兵，東坡那種懸賞接得比別人多。肩上別著一枚銀灰色狼牙。女人走開後，她抬手摸了摸自己的耳朵：「她也不認得喵…」",
+          "journalTitle": "灰耳女人不認得支系",
+          "journalBody": "灰耳女人問她是哪一支獸靈。她說不知道。女人肩上別著銀灰狼牙。",
+          "requiresFlags": [
+            "ch021.satWall"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.metGrayEar"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.beastkinBranchUnknown"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.askPrice",
+          "name": "問桌角木牌的價錢",
+          "inspectText": "桌角立著一塊小木牌，上面刻著幾行字與數字。她湊近看了看，抬手碰向胸口的月之石，指尖剛觸到晶面便停住。她緩緩收回手，改用手指點著牌面上的數字。「這個…是要多少喵？」夥計報了個數：「兩份燉肉，一份麵餅，四吉爾。」又指旁邊一行：「兩吉爾，只有麵餅沒有肉。」左手伸進外套暗袋，隨後又抽回。「沒有錢。」",
+          "journalTitle": "雙人餐四吉爾",
+          "journalBody": "夥計說兩份燉肉、一份麵餅要四吉爾。身上沒有錢。牌上文字仍讀不懂。",
+          "requiresFlags": [
+            "ch021.metGrayEar"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.heardPrice"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mealPriceFour"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.sewForMeal",
+          "name": "以縫補抵飯錢",
+          "inspectText": "她從背包外袋取出剩下的線團與針具。「我會縫。布的、皮的都可以喵。」後廚走出一名體型壯碩的女人，把藤籃放到桌上。裡面是兩條脫線的圍裙繫帶、一塊邊角裂開的厚布和一只掌側開口的隔熱手套。「這些全部修好，兩碗燉肉，一份麵餅。」「成交喵。」她一針針修好。女人檢查後說：「行。」夥計端來兩碗燉肉與一份麵餅，另附一小碟醃菜。「醃菜不算錢。」「謝謝喵！」",
+          "journalTitle": "縫補換得兩份餐",
+          "journalBody": "她修好藤籃裡的繫帶、厚布與隔熱手套，換得兩碗燉肉與一份麵餅。醃菜不算錢。",
+          "requiresFlags": [
+            "ch021.heardPrice"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.earnedMeal"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.sewedForMeal"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.overheard",
+          "name": "鄰桌斷續的談話",
+          "inspectText": "鄰桌有人問是不是從北防過來的。「嗯。」「那條路現在不好走吧。」「不好走。」更遠處傳來：「東坡那兩頭，聽說已經有三支隊伍折了。」「核心藏得太深，砍不到就等於白跑。」後面的話混進喧鬧裡。她把身子往鄰桌靠了靠。把她的碗往回推了推。「坐好。」「聽一半就沒了嘛喵…」另一邊又有人說弗里那邊最近收得很緊，沒有推薦信根本進不去。她低聲重複：「弗里公會喵…」「妳認識…？」「不認識。懸賞榜前那個人說過喵。」「吃。」",
+          "journalTitle": "東坡與推薦信",
+          "journalBody": "鄰桌提到東坡折了隊伍，核心藏得太深。另有人說沒有推薦信進不了弗里公會。話只聽到一半。",
+          "requiresFlags": [
+            "ch021.earnedMeal"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.heardRumors"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.heardRecommendation"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.oldMan",
+          "name": "最裡側的老人",
+          "inspectText": "最裡側的桌邊坐著一位老人。面前只有一只陶杯。灰白的頭髮束在腦後，外衣袖口打著幾道細密的補丁。身旁放著磨舊的皮製工具袋。一名年輕人湊過去：「聽說您以前替人辨認過記錄者留下的東西。」老人說都是很久以前的事。年輕人提到公會新掛的委託。老人看了一眼銅牌：「是不是記錄者留下的，不是看一張告示就能斷定。」「我不接這種委託。」她的耳朵在「記錄者」三個字傳來時僵了一瞬。她沒有回頭，只低下頭。",
+          "journalTitle": "老人不接記錄者委託",
+          "journalBody": "最裡側的老人說，是不是記錄者留下的，不是看一張告示就能斷定。他不接這種委託。",
+          "requiresFlags": [
+            "ch021.heardRumors"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.sawOldMan"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.oldManRecorderTalk"
+          ]
+        },
+        {
+          "id": "hotspot.ch021.moonGleam",
+          "name": "月之石掠過反光",
+          "inspectText": "她俯身把麵餅撕開一角。月之石隨著動作從衣襟滑出半截。移動的燈光正好擦過淡藍色石面。反光只亮了一瞬。她直起身時，月之石又被衣襟遮住。老人的手停在半空。陶杯裡的酒晃出一圈波紋。他的視線越過年輕人的肩膀，直直落在她的衣領上。很久沒有再動。",
+          "journalTitle": "月之石反光一瞬",
+          "journalBody": "月之石從衣襟滑出半截，反光只亮了一瞬。老人停杯，視線落在衣領上。",
+          "requiresFlags": [
+            "ch021.sawOldMan"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.moonGleamed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonStoneGleamCup"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch021.finish",
+          "title": "停在裂杯桌邊",
+          "resultText": "窗縫透進來的光已經淡了幾分。老人仍坐在最裡側。月之石已收回衣襟。",
+          "requiresFlags": [
+            "ch021.moonGleamed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch021.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch021.menu"
+      ]
+    }
+  ]
+}

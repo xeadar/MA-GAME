@@ -1,0 +1,53 @@
+{
+  "id": "v1.pack.ch006",
+  "chapterId": "v1.ch006",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch006.plaza",
+      "arcId": "v1.arc.02",
+      "displayName": "廢棄聚落廣場",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch006.terminal",
+      "placeId": "place.ch006.plaza",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "侵蝕反應：1.1%",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "終端文字崩碎，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch006.outline.1",
+      "summary": "進入廢棄聚落。"
+    },
+    {
+      "id": "v1.ch006.outline.2",
+      "summary": "終端顯示「侵蝕反應：1.1%」。"
+    }
+  ]
+}

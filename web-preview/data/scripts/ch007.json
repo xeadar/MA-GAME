@@ -1,0 +1,285 @@
+{
+  "id": "v1.script.ch007",
+  "chapterId": "v1.ch007",
+  "startSceneId": "scene.ch007.plaza",
+  "locations": [
+    {
+      "id": "place.ch007.plaza",
+      "arcId": "v1.arc.02",
+      "displayName": "最後的石碑",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch007.lastStele",
+      "placeId": "place.ch007.plaza",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "當時間再次停止。",
+          "missing": false
+        },
+        {
+          "text": "曙光歷1872年。月面出現大量",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "碑面剝落，缺字不補"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch007.plaza",
+      "title": "清出碑文",
+      "locationId": "place.ch007.plaza",
+      "narration": [
+        "那個詞落下後，終端沒有再亮起。風從半塌的拱廊間穿過。",
+        "她問剛才那行字是否看得懂。回答：「沒有。」她說自己明明不認得那些字，卻知道它們是「侵蝕反應：1.1%」。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch007.fingerHeat",
+          "name": "銀白食指",
+          "inspectText": "抬起右手。銀白食指在灰暗天光下泛著冷光。「石碑亮起時，這裡也在發熱。」她問那個數字是不是在檢測這隻手。回答：「可能。」",
+          "journalTitle": "檢測",
+          "journalBody": "石碑亮起時，右手發熱。那個數字是否在檢測這隻手，只能說可能。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.checkedFinger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch007.clearSand",
+          "name": "碑座下的積沙",
+          "inspectText": "她以手掌掃開表層浮沙。一塊壓在碑座旁的石頭紋絲不動。左手扣住石塊邊緣，將碎石緩緩抬離碑面。最後一層積沙滑落，一段黑色碑面逐漸露出。",
+          "journalTitle": "清沙",
+          "journalBody": "碑座下方另有更深、更古老的刻字。字形與終端文字相似，卻遠沒有那般工整。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.clearedSand"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch007.firstRead",
+          "name": "第一行刻痕",
+          "inspectText": "她將指尖落在第一道凹痕上。碑上的線條依舊陌生，某個讀法卻毫無徵兆地浮進腦海。「當時間再次停止。」聲音仍是她的，停頓與語調卻平直得近乎陌生。她猛地抽回手。「剛才那句……是我說的喵……？」「嗯。」「可是我不認得那些字。」「但妳念出來了。」",
+          "journalTitle": "當時間再次停止",
+          "journalBody": "她念出「當時間再次停止。」她說自己不認得那些字。把字形畫到沙上後，她仍看不懂。",
+          "requiresFlags": [
+            "ch007.clearedSand"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.readFirstLine"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.unknownScriptRead"
+          ]
+        },
+        {
+          "id": "hotspot.ch007.copyFail",
+          "name": "沙上的複製",
+          "inspectText": "依照碑上的形狀在沙面描摹。她指出接錯的轉折。第一行被完整複製下來後，她說：「看不懂喵……」又照著手指自行移動的方向再畫一遍，仍看不懂。掌心抹過沙地，那些複製出的線條全部被擦去。",
+          "journalTitle": "畫下來就看不懂",
+          "journalBody": "把碑文畫到沙上後，她看不懂。缺的不是筆畫，而是她自己也說不清的讀法。",
+          "requiresFlags": [
+            "ch007.readFirstLine"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.copiedFailed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch007.readDates",
+          "title": "繼續讀下方碑文",
+          "resultText": "目光移向下一行時，另一段含義已自行浮現。「曙光歷1752年。」「奉觀月塔之命，建立第一觀測站。」她閉上眼想了片刻，再睜開時，眉間仍只有茫然。",
+          "requiresFlags": [
+            "ch007.readFirstLine"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.readStation"
+          ],
+          "nextSceneId": "scene.ch007.steleLower",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.observeStation"
+          ]
+        }
+      ],
+      "recordIds": [
+        "record.ch007.lastStele"
+      ]
+    },
+    {
+      "id": "scene.ch007.steleLower",
+      "title": "殘缺的紀錄",
+      "locationId": "place.ch007.plaza",
+      "narration": [
+        "孤月仍停在原來的位置，冰冷而明亮。",
+        "石碑的更下方仍有幾行碑文埋在沙裡。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch007.year1872",
+          "name": "曙光歷1872年",
+          "inspectText": "「曙光歷1872年。月面出現大量■■■■」中間一段碑面已經剝落。她試了幾次，只能越過那組殘缺文字。「觀測站開始長期記錄。」問：「是說月亮會變……？」「嗯。」她仰起頭。「可是……它現在連位置都沒有動過喵……」",
+          "journalTitle": "缺字的月面紀錄",
+          "journalBody": "曙光歷1872年那行有一段碑面剝落。缺字無法補上。月亮仍停在原處。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.read1872"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonUnmoved"
+          ]
+        },
+        {
+          "id": "hotspot.ch007.slab",
+          "name": "下沉的青石板",
+          "inspectText": "碑座下方細沙正沿著縫隙向下流。一塊青石板猛地向碑面傾去。左肩抵住石板邊緣。她找來池沿一塊黑色石條，墊進石板下方。石條中央浮出一條細裂，卻沒有斷開。左肩沾滿石屑，外套肩線被磨開一道口子。「能動。」「一點。」",
+          "journalTitle": "撐住石板",
+          "journalBody": "清沙時青石板傾倒。左肩抵住後，以石條墊住。肩膀有一點疼。碑面保住了。",
+          "requiresFlags": [
+            "ch007.read1872"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.savedStele"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch007.missingShard",
+          "name": "對不上的碎片",
+          "inspectText": "她找到兩塊帶有刻痕的黑色碎片。第一塊弧度與缺口錯開。第二塊能貼近斷口，刻痕卻在相接處岔向另一側。剩下的只有幾片不帶刻痕的碎屑。「找不到的部分，只能空著了喵……」",
+          "journalTitle": "空著的缺口",
+          "journalBody": "碑面缺了一塊。找到的碎片對不上。找不到的部分只能空著。",
+          "requiresFlags": [
+            "ch007.savedStele"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.leftGap"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch007.laterYears",
+          "name": "其後的年份",
+          "inspectText": "「曙光歷18■■■。北境出現巨大■■■■，■■未知。」年份已被磨掉，後面的名字也看不清。下一行保存得相對完整：「曙光歷1888年。凡觀測者，每月接受一次侵蝕檢測。」兩人同時看向已經熄滅的終端。「所以……那台終端原本不是為你準備的喵……」「嗯。」「侵蝕，不只出現在我身上。」她問侵蝕是不是一種病。回答：「不知道。」",
+          "journalTitle": "每月檢測",
+          "journalBody": "碑文寫著觀測者每月接受一次侵蝕檢測。更早一行缺字。侵蝕是否為病，仍不知道。",
+          "requiresFlags": [
+            "ch007.leftGap"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.readDetectRule"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch007.lastLines",
+          "name": "最後的碑文",
+          "inspectText": "「曙光歷1896年。第一石柱恢復正常。」其後再也找不到新的日期，只有一大片未曾刻字的空白。「第一石柱是什麼喵……？」「不知道。」最底部字形更深：「願觀測永不滅。」她問這裡不會還有人。回答：「也許吧。」",
+          "journalTitle": "紀錄停在1896年",
+          "journalBody": "碑文停在曙光歷1896年。第一石柱是什麼，仍不知道。最底部寫著「願觀測永不滅。」",
+          "requiresFlags": [
+            "ch007.readDetectRule"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.readLastLines"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.firstPillarNamed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch007.seeTower",
+          "title": "離開廣場",
+          "resultText": "夜幕邊緣正在變淡。她說，明明不認識的字從嘴裡說出來，比看見怪物還可怕。沿著先前幽光消失的方向穿過長街。一抹淡黃光芒從左側屋脊上掠過。光束另一端，連著高地上一座仍在運轉的塔。「原來不是燈在走喵……」",
+          "requiresFlags": [
+            "ch007.readLastLines"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch007.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch007.lastStele"
+      ]
+    }
+  ]
+}

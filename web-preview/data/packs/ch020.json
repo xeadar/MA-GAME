@@ -1,0 +1,61 @@
+{
+  "id": "v1.pack.ch020",
+  "chapterId": "v1.ch020",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch020.bountyBoard",
+      "arcId": "v1.arc.03",
+      "displayName": "南門懸賞榜",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch020.bounty",
+      "placeId": "place.ch020.bountyBoard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "懸賞榜。數字八百。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "榜上文字仍無法閱讀"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch020.outline.1",
+      "summary": "抵達瓦爾贊南門。"
+    },
+    {
+      "id": "v1.ch020.outline.2",
+      "summary": "以灰布遮住機械化的食指與中指。"
+    }
+  ]
+}

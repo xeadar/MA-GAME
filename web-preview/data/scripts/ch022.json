@@ -1,0 +1,468 @@
+{
+  "id": "v1.script.ch022",
+  "chapterId": "v1.ch022",
+  "startSceneId": "scene.ch022.afterCup",
+  "locations": [
+    {
+      "id": "place.ch022.crackedCup",
+      "arcId": "v1.arc.03",
+      "displayName": "裂杯酒館",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch022.guestRoom",
+      "arcId": "v1.arc.03",
+      "displayName": "老人住處客房",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch022.workshop",
+      "arcId": "v1.arc.03",
+      "displayName": "老人工作桌",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包"
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch022.array",
+      "placeId": "place.ch022.workshop",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "縮小陣式。外環缺口。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "殘卷後半沒有寫清晶石由誰拿著"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch022.afterCup",
+      "title": "裂杯桌邊",
+      "locationId": "place.ch022.crackedCup",
+      "narration": [
+        "年輕人已經回到自己那桌。老人把陶杯輕輕放回桌面，視線又停留了一息。",
+        "他把散落在桌面的小器具一件一件收攏進去，束好袋口，站起身。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch022.hideNecklace",
+          "name": "把項鍊收好",
+          "inspectText": "老人經過這桌時，腳步停了下來。「把項鍊收好。」聲音很輕。她的手立刻按住衣領，把月之石重新塞進去。抬起頭。「你認得它…？」老人的視線停了一下。「這裡人多，不適合談。」",
+          "journalTitle": "老人提醒收好項鍊",
+          "journalBody": "老人低聲說把項鍊收好。她把月之石塞回衣領。這裡人多，不適合談。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.hidNecklace"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch022.lodgingOffer",
+          "name": "借住一晚的條件",
+          "inspectText": "「你們今晚有落腳的地方嗎…？」兩人都沒有回答。「我家裡有幾間借給同行的空房，你們可以住一晚。」「代價。」「讓我看看她那條項鍊，仍由她拿著，我不碰。」「你想確認什麼…？」老人抬了抬工具袋。「我研究古代遺物，也修復殘缺的陣式。她那條項鍊，很像我在殘卷裡見過的東西。」「願意就跟上，不願意，也把它藏好。」",
+          "journalTitle": "看項鍊換一晚住處",
+          "journalBody": "老人提供空房。代價是看月之石，仍由她拿著，他不碰。",
+          "requiresFlags": [
+            "ch022.hidNecklace"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.heardOffer"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch022.decideFollow",
+          "name": "先看他要做什麼",
+          "inspectText": "她看過來：「真的要跟他走喵…？」望著老人的背影。「他在提醒妳收好。」「看著老頭的裝束也不太像惡人…能相信喵…？」「不能。」站起身。「先看他要做什麼，情況不對我們就離開。」她抓緊背包肩帶。「…那就跟上喵。」",
+          "journalTitle": "不能輕信，先跟上",
+          "journalBody": "不能輕信老人。先看他要做什麼，情況不對就離開。",
+          "requiresFlags": [
+            "ch022.heardOffer"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.followed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch022.toStreet",
+          "title": "跟上老人",
+          "resultText": "酒館的喧鬧被關在身後。老人走在前面，落後半步，視線不時掃過周圍的巷口。",
+          "requiresFlags": [
+            "ch022.followed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.leftTavern"
+          ],
+          "nextSceneId": "scene.ch022.nightStreet",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch022.nightStreet",
+      "title": "夜裡的石板路",
+      "locationId": "place.ch022.guestRoom",
+      "narration": [
+        "市集大半已經收起，只剩門前的燈具把石板路照成一段段光斑。",
+        "一陣風迎面灌來，吹開老人束起的灰白鬢髮。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch022.elfEars",
+          "name": "髮下露出的耳廓",
+          "inspectText": "髮絲底下，一截微尖的耳廓露了出來。她的耳朵動了一下。「你是精靈族喵…？」「是。」老人沒有回頭。「那你活了很久喵…？」「夠久。但沒有久到什麼都能親眼見過，只是比別人多些時間查找留下來的東西。」",
+          "journalTitle": "老人是精靈族",
+          "journalBody": "老人承認自己是精靈族。他說沒有久到什麼都能親眼見過。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.knewElf"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.oldManIsElf"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.arriveHouse",
+          "name": "抵達住處",
+          "inspectText": "經過一棟外牆重新砌過的房子時，老人抬手指了一下：「這裡以前塌過，那時候的磚色可不是這樣。」沒走多久，他看向前方一扇亮著微光的窗。「到了。」門推開時，屋裡的暖意先一步湧了出來。",
+          "journalTitle": "抵達老人住處",
+          "journalBody": "跟著老人走到住處。屋裡留著一盞油燈。",
+          "requiresFlags": [
+            "ch022.knewElf"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.arrivedHouse"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch022.toGuest",
+          "title": "先看今晚的空房",
+          "resultText": "老人領著他們穿過主屋和廊道，推開了一扇門扉。「今晚你們住這間。被子在櫃子裡，水在門邊的罐子裡。門栓可以從裡面扣上。」",
+          "requiresFlags": [
+            "ch022.arrivedHouse"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.shownRoom"
+          ],
+          "nextSceneId": "scene.ch022.guestRoom",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch022.guestRoom",
+      "title": "借住的空房",
+      "locationId": "place.ch022.guestRoom",
+      "narration": [
+        "她踏入房間，掀開被子的一角，摸了摸墊被，又用指節按過床板與床腳。",
+        "背包放到牆角。灰白色的蛋形物仍用交叉的皮帶固定在裡面。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch022.checkEgg",
+          "name": "檢查背包裡的蛋形物",
+          "inspectText": "她把背包放到牆角，蛋形物仍用交叉的皮帶固定在裡面。然後她又檢查了一遍扣結，才放心鬆手。蛋形物沒有聲音，也沒有動靜。站在門邊，視線掃過窗戶、床底與門栓。",
+          "journalTitle": "蛋形物仍無動靜",
+          "journalBody": "蛋形物仍固定在背包裡。檢查扣結後沒有任何動靜。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.checkedEgg"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eggStillQuiet"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch022.toWorkshop",
+          "title": "回到主屋工作桌",
+          "resultText": "兩人回到主屋時，老人已經站在那張工作桌前，正把桌面攤開的雜物一一挪到一旁。",
+          "requiresFlags": [
+            "ch022.checkedEgg"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.atWorkshop"
+          ],
+          "nextSceneId": "scene.ch022.workshop",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch022.array"
+      ]
+    },
+    {
+      "id": "scene.ch022.workshop",
+      "title": "工作桌前",
+      "locationId": "place.ch022.workshop",
+      "narration": [
+        "牆邊木架上碼著石片與拓本。牆上釘著幾張不同年代的魔法陣臨摹圖。",
+        "老人在桌邊坐下，抬手示意兩人也坐。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch022.nameStone",
+          "name": "項鍊叫月之石",
+          "inspectText": "「這項鍊妳戴多久了…？」「很久了。」「那…妳是怎麼得到的…？買的嗎…？」她的手摸向衣領。「不是買的喵…是我導師送給我的。」她頓了一下。「成人禮物。」「它有名字嗎…？」「有啊…它叫月之石…導師一直這樣叫它。」老人低聲重複：「月之石…」",
+          "journalTitle": "月之石是導師所贈",
+          "journalBody": "她說月之石是導師送的成人禮物。導師一直這樣叫它。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.namedStone"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonStoneFromMentor"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.unreadRubbing",
+          "name": "拓本上的古字",
+          "inspectText": "老人攤開第一份拓本。上面的文字十分古老，有些字形只剩模糊的輪廓，幾處邊角更是完全缺失。她看了片刻，搖了搖頭。「這些字本姑娘沒見過…」她的視線落在一座殘缺的陣圖上。「但這個看得懂一部分…」她指向外環兩道交錯的細線。「這裡要先固定喵…不然接上內環之後，兩邊會一起偏掉。」",
+          "journalTitle": "古字沒見過，陣圖看得懂一部分",
+          "journalBody": "拓本古字她沒見過。殘缺陣圖她看得懂一部分，外環要先固定。",
+          "requiresFlags": [
+            "ch022.namedStone"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.sawRubbing"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.unreadRubbing"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.assembleArray",
+          "name": "排出縮小陣式",
+          "inspectText": "細小的金屬節點一枚接著一枚落下。遇到缺角，兩人便同時停手。「這裡少了一段喵…」「原件破損時就已經沒有了。」老人說只能按照後世陣式的結構補上。「如果補錯呢…？」「這只是用來比對結構的縮小陣式，不會抽取項鍊裡的力量。補錯了，最多沒有反應。」「不會損傷它…？」「不會。」「至少這座陣式做不到…」許久之後，最外圈與最內圈之間，仍留著幾處無法連起的缺口。",
+          "journalTitle": "縮小陣式仍有缺口",
+          "journalBody": "排出縮小陣式。缺角沒有補完。老人說這座陣式不會抽取項鍊裡的力量。",
+          "requiresFlags": [
+            "ch022.sawRubbing"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.assembled"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch022.noReaction",
+          "name": "月之石放入中央",
+          "inspectText": "「把它放在中間。」她解下月之石，小心放到陣式中央。一息。兩息。三息。陣式沒有任何反應。老人重新調整最外圈的一枚節點，又等了片刻。仍然沒有變化。「果然…殘缺的部分沒有補對…」",
+          "journalTitle": "陣式起初沒有反應",
+          "journalBody": "月之石放到陣式中央，起初沒有反應。殘缺的部分沒有補對。",
+          "requiresFlags": [
+            "ch022.assembled"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.placedStone"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch022.turnNode",
+          "name": "轉動補上的節點",
+          "inspectText": "她看到外圈偏左時停了下來。那枚節點是老人依照後世陣式補上的。「這裡…」「怎麼了…？」「不知道喵…線沒有斷，可是這道槽不該朝裡…」她捏住節點，將朝向內環的細槽轉向左側。月之石表面掠過一縷極細的淡藍微光。光沿著晶石邊緣亮起，隨即熄滅。「剛才的光呢…？」老人說項鍊對這次改動有了反應。「至於妳為什麼會轉它，現在還看不出來。」「沒有喵。至少…本姑娘不記得了…」「剛才那一下，也不是照著導師教的東西改的…」「那就先不下結論。」",
+          "journalTitle": "微光一閃即滅",
+          "journalBody": "她把補上的節點細槽轉向左側。月之石掠過極細微光，隨即熄滅。為何會轉，現在還看不出來。",
+          "requiresFlags": [
+            "ch022.placedStone"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.turnedNode"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.arrayMicroglow"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.scrollRecord",
+          "name": "殘卷裡的晶石與記錄者",
+          "inspectText": "老人抽出另一張殘頁。「殘卷沒有留下名稱，只記載它曾經保存過一座陣式的結構。」「很接近，也不代表就是同一件喵。」「對。我只是想確認。」「記載那枚晶石的殘卷裡，同時出現過一位記錄者…」「我要說的不是現在的，而是第七文明末期，裂痕關記載裡的那一位。如果項鏈是同一件，那麼妳的導師也扯上了關連。」她緊緊握住月之石。「…只是長得像…跟我導師有什麼關係喵…？」「至於妳的導師，我大致能推斷出些什麼…但現在還說不了。」「晶石只留下結構。哪裡需要修、又該怎麼修，仍然要靠人判斷。」「記下的是整座陣式，還是只有關鍵節點喵…？」「殘卷沒有寫清楚。」「總共多少人沒有記載，只留下一句——扶老攜幼，盡數得渡。」「支援隊後來去了哪裡，能互相印證的史料到這裡就斷了。」",
+          "journalTitle": "殘卷只留下結構與記錄者",
+          "journalBody": "殘卷記載晶石曾保存陣式結構，並出現過第七文明末期的記錄者。導師身分現在還說不了。史料到支援隊去向就斷了。",
+          "requiresFlags": [
+            "ch022.turnedNode"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.heardScroll"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.arrayKeepsStructure"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.eighteenHundred",
+          "name": "年表上的一千八百年",
+          "inspectText": "「妳說過，導師隨支援隊去過裂痕關。」「項鍊的外形。記錄的用途。剛才的節點。」她的耳朵向後壓了些。「都只是巧合喵。」「嗯。」「接近也不能證明殘卷裡的記錄者就是妳導師。」「不能。」老人翻開年表。指尖停在其中一處。「這段記載，距離現在大約一千八百年。」她的手驟然收緊。「巧合喵…一定是…」過了很久，才又低聲重複。「巧合…」「這段記載，最早是誰寫下來的…？」老人搖頭。「不知道。流傳到我手裡以前，已經轉抄過很多次。」「你能確定殘卷裡那個人是記錄者，不是別的身分…？」「殘卷上是這樣記載的，不是我能確定的。」",
+          "journalTitle": "接近也不能證明",
+          "journalBody": "老人說記載距離現在大約一千八百年。接近也不能證明殘卷裡的記錄者就是她的導師。最初作者不詳。",
+          "requiresFlags": [
+            "ch022.heardScroll"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.heardYears"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.jessicaUnconfirmedStill"
+          ]
+        },
+        {
+          "id": "hotspot.ch022.jessicaName",
+          "name": "殘卷上的名字",
+          "inspectText": "她仍緊緊握著月之石。過了很久，手指才鬆開一點。她慢慢抬起頭，聲音有些發緊。「那個記錄者…叫什麼名字喵？」老人看著她。「傑西卡。」",
+          "journalTitle": "殘卷記載傑西卡",
+          "journalBody": "老人說殘卷裡那位記錄者叫傑西卡。是否即為她的導師，此刻仍不能證明。",
+          "requiresFlags": [
+            "ch022.heardYears"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.heardJessica"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.jessicaNamedInScroll"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch022.finish",
+          "title": "今夜先停在這裡",
+          "resultText": "屋外不知何時落起細雨。她仍握著月之石。殘卷上的名字已經聽見。其餘的，還沒有答案。",
+          "requiresFlags": [
+            "ch022.heardJessica"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch022.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch022.array"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "v1.ch005",
+  "volumeId": "v1",
+  "index": 5,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "遠方的燈火",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.00～Ch.05 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch005.beat.start",
+      "summary": "遠方的燈火"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch005",
+  "outlineCore": [
+    "月蝕短暫緩解飢餓。",
+    "發現月亮位置不變。",
+    "發現巨型機械生命殘骸。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

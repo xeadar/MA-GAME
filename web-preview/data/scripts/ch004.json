@@ -1,0 +1,286 @@
+{
+  "id": "v1.script.ch004",
+  "chapterId": "v1.ch004",
+  "startSceneId": "scene.ch004.mouth",
+  "locations": [
+    {
+      "id": "place.ch004.caveMouth",
+      "arcId": "v1.arc.02",
+      "displayName": "鏡壁洞口",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch004.waste",
+      "arcId": "v1.arc.02",
+      "displayName": "荒原",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch004.gearShade",
+      "arcId": "v1.arc.02",
+      "displayName": "巨型齒輪陰影",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [],
+  "scenes": [
+    {
+      "id": "scene.ch004.mouth",
+      "title": "洞口夜色",
+      "locationId": "place.ch004.caveMouth",
+      "narration": [
+        "皎潔的月亮高懸天穹。即便如此，荒野依舊籠罩在灰白色的朦朧之中。",
+        "她低頭按了按自己的小腹：「完全不餓啊喵。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch004.noHunger",
+          "name": "她仍不餓",
+          "inspectText": "「從剛才在晶柱裡醒過來開始，就一直沒有感覺…」衣料下沒有飢餓翻攪，也沒有任何異樣。",
+          "journalTitle": "仍不餓",
+          "journalBody": "露露說從晶柱裡醒來開始，就一直沒有飢餓的感覺。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.confirmedNoHunger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch004.seekFood",
+          "title": "先找吃的",
+          "resultText": "「不知道先生…我們接下來去哪裡啊喵…？」「不知道。」思考片刻，指了指一個方向：「先找吃的。」她說烹飪是讓肚子不叫的魔法。點頭：「很厲害。」「這不是稱讚啊喵…！」",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.seekingFood"
+          ],
+          "nextSceneId": "scene.ch004.waste",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch004.waste",
+      "title": "荒原",
+      "locationId": "place.ch004.waste",
+      "narration": [
+        "月光鋪滿大地。兩道腳步聲向荒原北部延伸。",
+        "起初，她每隔幾步便會停下來翻找。除了積灰、碎屑與幾根早已空掉的乾莖，什麼都沒有。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch004.silence",
+          "name": "過於安靜的荒野",
+          "inspectText": "「這周圍是不是太安靜了喵…！」她努力回憶：「以前導師說過，只要有植物就一定有蟲子。有蟲子，就一定有鳥。有鳥，就一定有獵食者。可這裡什麼都沒有啊喵。」先前盤旋在灰白天空下的巨大陰影一閃而過。如果那真是某種生物，那麼，牠吃什麼……？",
+          "journalTitle": "荒野太安靜",
+          "journalBody": "周圍太安靜。沒有蟲子，沒有鳥，也沒有獵食者的動靜。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.noticedSilence"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.silentWaste"
+          ]
+        },
+        {
+          "id": "hotspot.ch004.ring",
+          "name": "遠方環狀黑影",
+          "inspectText": "黃沙之中，某種巨大的環狀黑影半埋於地表。即使隔著極遠距離，依舊讓人感到壓迫。更遠的地平線盡頭，大片高低起伏的黑色輪廓沉默地伏在夜幕之下，像山脈，又不像山脈。",
+          "journalTitle": "遠方黑影",
+          "journalBody": "遠方有半埋的環狀黑影，更遠處有高低起伏的黑色輪廓。看不清那是什麼。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.sawRing"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch004.vines",
+          "name": "乾枯藍色藤蔓",
+          "inspectText": "黃沙之中，一抹暗藍色自沙粒縫隙間延伸而出。撥開沙土後，一段段乾枯扭曲的藍色藤蔓顯露出來。藤蔓直接斷裂，碎成細小的藍色粉末。沒有果香，也沒有草木氣息。她說：「我記得藍色果實不是長這樣的。」",
+          "journalTitle": "乾枯藍藤",
+          "journalBody": "沙裡有乾枯的藍色藤蔓，一碰就碎成粉末。她記得藍色果實不是長這樣。",
+          "requiresFlags": [
+            "ch004.noticedSilence"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.sawVines"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch004.recallJessica",
+          "title": "聽她說起藍色果實",
+          "resultText": "「在我們那裡也有一片很神秘的地方。到處都是藍色果實…老師說過，那些果實裡面蘊含著很豐富的能量。」她又說以前常偷偷去摘。問：「誰罵妳…？」某段模糊畫面掠過：一雙手正替她整理額前散亂的頭髮，手腕以上卻藏在一片白霧裡。良久，她才遲疑地開口：「傑西卡…！」名字出口的瞬間，她整個人僵住了。她聽不清聲音，也看不見那張臉，只有那個名字仍停在舌尖。問：「傑西卡…是誰…？」她低下了頭。其後她說：「反正啊…傑西卡肯定是個很厲害的人喵…！」至於這名字與方才所說的老師是何關係，此刻仍接不上。",
+          "requiresFlags": [
+            "ch004.sawVines"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.heardJessica"
+          ],
+          "nextSceneId": "scene.ch004.wreck",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.jessicaName"
+          ]
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch004.wreck",
+      "title": "方形殘骸",
+      "locationId": "place.ch004.waste",
+      "narration": [
+        "再往前，遇見一座半埋在沙丘裡的方形殘骸。外殼裂開數道縫隙，裡面排列著一格格大小相近的空槽。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch004.emptySlots",
+          "name": "空槽",
+          "inspectText": "最高處只帶回厚厚一層灰。薄板後方仍是空的，連蟲殼與乾草都沒有。最後只找到一小截發黑的繩結，捏了捏，便碎在指間。",
+          "journalTitle": "空槽殘骸",
+          "journalBody": "方形殘骸裡的空槽什麼都沒有。沒有找到食物。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.searchedWreck"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch004.keepWalking",
+          "title": "繼續向荒野深處走",
+          "resultText": "時間在荒蕪中失去了刻度。穿過乾涸的戈壁，又邁過起伏的黃沙。飢餓越來越重。她忽然停下：「藍色。」一抹極淡的藍色，正從某塊半塌陷的機械殘骸底部滲透出來。",
+          "requiresFlags": [
+            "ch004.searchedWreck"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.sawBlue"
+          ],
+          "nextSceneId": "scene.ch004.fruit",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch004.fruit",
+      "title": "藍色果實",
+      "locationId": "place.ch004.gearShade",
+      "narration": [
+        "巨型齒輪壓出的陰影裡，一串藍色果實垂在鏽蝕構件之間。",
+        "它們飽滿地垂掛在廢鐵邊緣，在冰冷的月光照映下，散發著幽冷而淡藍色的微光。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch004.fruit",
+          "name": "藍色果實",
+          "inspectText": "沒有草木的清香，只有一股極淡的鐵鏽味。果皮冰冷細膩，敲起來聲音沉悶。她舔了一下，舌尖只剩冰冷與淡淡的鐵鏽味。問能不能吃，她先說應該可以，又說古書寫過這種顏色代表有毒，其後又說那本書後來被證明錯了，最後仍只剩下：「反正…應該…是能吃的喵…吧…？」",
+          "journalTitle": "藍色果實",
+          "journalBody": "齒輪陰影下有一串藍色果實。沒有果香，只有鐵鏽味。能不能吃，她自己也不確定。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.examinedFruit"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch004.noRoot",
+          "name": "果蒂與鋼鐵",
+          "inspectText": "這裡只有這一串藍色果實。四周沒有咬痕，沒有腳印，果串卻完整得一顆都沒少。「這地方…連最基本的食物鏈都不存在。」沒有其他植物，沒有散落的種子，也沒有水。看不見正常植物該有的根系。那串藍色果實與鏽蝕薄板幾乎沒有接合界線。",
+          "journalTitle": "沒有根系",
+          "journalBody": "果實附近沒有食物鏈，也看不見根系。它靠什麼活著，仍不知道。",
+          "requiresFlags": [
+            "ch004.examinedFruit"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.checkedRoot"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.blueFruit"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch004.touchFruit",
+          "title": "伸手觸碰果實",
+          "resultText": "飢餓逼得視野邊緣逐漸發黑。指尖與果實表面接觸的瞬間，右手食指再次劇烈發熱。一聲低鳴在深處炸響，近在咫尺的她卻沒有任何反應。赤紅紋路沿著銀白指骨亮了數次，便重新沉入關節縫隙。食指與掌骨相接的皮膚下，一道細小暗紅仍在緩慢向上延伸。與此同時，荒原極遠方一盞沉寂已久的古老信號燈，毫無徵兆地亮了。",
+          "requiresFlags": [
+            "ch004.checkedRoot"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch004.touchedFruit"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": "ch04.fruitContact",
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.distantLamp"
+          ]
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

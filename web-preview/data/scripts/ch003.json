@@ -1,0 +1,266 @@
+{
+  "id": "v1.script.ch003",
+  "chapterId": "v1.ch003",
+  "startSceneId": "scene.ch003.edge",
+  "locations": [
+    {
+      "id": "place.ch003.mirrorEdge",
+      "arcId": "v1.arc.02",
+      "displayName": "破碎的鏡壁邊緣",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    }
+  ],
+  "records": [],
+  "scenes": [
+    {
+      "id": "scene.ch003.edge",
+      "title": "鏡壁邊緣",
+      "locationId": "place.ch003.mirrorEdge",
+      "narration": [
+        "破碎的鏡壁邊緣。散落一地的碎片在幽暗中泛著森冷的微光。",
+        "「不知道。」",
+        "一番揉捏，金屬指骨並未發生任何異樣。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch003.finger",
+          "name": "金屬食指",
+          "inspectText": "她伸出一根纖細的指尖，在關節處輕輕戳了一下。反饋回來的是徹骨的冰涼。她又捏、又叩，最後抓著那根金屬食指左右晃動。這根手指連一絲顫動都沒有。「喵…！這個到底是什麼東西啊喵！」「之前。這裡…被我用它捅破了。」",
+          "journalTitle": "金屬食指",
+          "journalBody": "露露反覆觸碰金屬食指。指骨冰涼，沒有異樣反應。這根手指曾用來捅破前方。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.examinedFinger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch003.shards",
+          "name": "鏡面碎片",
+          "inspectText": "「所以…這些亮晶晶的碎片。你也不知道是什麼喵…？」「不知道。」她撿起一片相對完整的結晶，翻來覆去地對著光線端詳。「看起來明明像普通的鏡子，但又完全不是。」",
+          "journalTitle": "鏡面碎片",
+          "journalBody": "地上的銀白碎片看起來像鏡子，又不完全是。仍不知道它們是什麼。",
+          "requiresFlags": [
+            "ch003.examinedFinger"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.examinedShards"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch003.explainChange",
+          "title": "說明手指的變化",
+          "resultText": "「它原本不是這樣。」抬起左手食指，指向洞口處散落一地的鏡面碎片。「在觸碰到那東西之後…就變成這樣了。」",
+          "requiresFlags": [
+            "ch003.examinedFinger"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.explainedChange"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch003.lookMoon",
+          "title": "舉起碎片望向月亮",
+          "resultText": "學著她先前的模樣，將碎片慢慢舉過頭頂，朝著月亮的方向看去。視線穿透結晶，除了冰冷的月光，什麼都沒有發生。手腕一抖，碎片化作一道流光，擊中遠處的岩壁，徹底湮滅成齏粉。",
+          "requiresFlags": [
+            "ch003.examinedShards"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.lookedMoon"
+          ],
+          "nextSceneId": "scene.ch003.hands",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch003.hands",
+      "title": "左右手",
+      "locationId": "place.ch003.mirrorEdge",
+      "narration": [
+        "她指了指低垂在身側的右手。「這裡…你這裡不痛嗎喵…？」「不知道。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch003.leftHand",
+          "name": "左手",
+          "inspectText": "她圍著轉了半圈：「你…！該不會是個左撇子吧喵？」目光再次落在左手上時，五指已無聲收攏，虎口先一步繃緊，像是握住了一截並不存在的沉重握柄。「不知道。」",
+          "journalTitle": "左手",
+          "journalBody": "左手比右手更順。是否左撇，起初仍回答不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.noticedLeft"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch003.testHands",
+          "title": "分別用右手與左手投擲",
+          "resultText": "先用金屬食指配合其他手指去撿地上的東西，動作顯得無比笨拙。換回左手後，整套動作行雲流水。「哼…！我就說嘛，你這就是左撇子啊喵…！」點了點頭。",
+          "requiresFlags": [
+            "ch003.noticedLeft"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.confirmedLeft"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.leftHanded"
+          ]
+        },
+        {
+          "id": "action.ch003.tryPull",
+          "title": "試著拔下金屬食指",
+          "resultText": "她說：「拔啊…！直接用左手抓住右手食指，用力往外拉啊喵…！」依言而行。無論如何使勁，金屬指骨與血肉的連接處穩固得如同生長在岩石中的古樹根鬚。",
+          "requiresFlags": [
+            "ch003.confirmedLeft"
+          ],
+          "hiddenIfFlags": [
+            "ch003.triedPull"
+          ],
+          "setsFlags": [
+            "ch003.triedPull"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        },
+        {
+          "id": "action.ch003.shakeHand",
+          "title": "甩動右手",
+          "resultText": "就在右手在空氣中甩動的剎那，耳邊所有的聲音被強行抽離。腦海深處閃過一幅支離破碎的畫面：深不見底的漆黑裡，無數半透明的黃綠色光帶如河流般奔湧。右手金屬食指內部爆發出赤紅，拉出一道半月形的猩紅軌跡。銀白指骨表面浮現赤紅紋路，忽明忽暗地閃動了三下，隨後重新隱沒。再輕輕甩了甩，那股凝固感並沒有出現。",
+          "requiresFlags": [
+            "ch003.triedPull"
+          ],
+          "hiddenIfFlags": [
+            "ch003.sawRedTrail"
+          ],
+          "setsFlags": [
+            "ch003.sawRedTrail"
+          ],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.redTrail"
+          ]
+        },
+        {
+          "id": "action.ch003.rememberName",
+          "title": "回答自己是誰",
+          "resultText": "她問：「你到底是什麼怪物，你又是誰啊喵…？」閉上雙眼。腦海裡空蕩蕩的。可就在她說出「你是誰」的瞬間，一個名字毫無徵兆地抵上舌尖。「希拉達。」其後補上完整的音節：「希拉達・奧克托。」除此之外，仍是一片空白。",
+          "requiresFlags": [
+            "ch003.sawRedTrail"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch03.rememberedName"
+          ],
+          "nextSceneId": "scene.ch003.name",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": [
+            "fact.character.rememberedName"
+          ]
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch003.name",
+      "title": "姓名",
+      "locationId": "place.ch003.mirrorEdge",
+      "narration": [
+        "「希拉達・奧克托…？哇…！這名字聽起來好威風喵…！」",
+        "那幾個音節傳回來時，並不陌生。除此之外，仍是一片空白。",
+        "她總覺得這個名字有些耳熟。可當她試圖追尋那絲熟悉感時，腦海裡卻依舊只剩下一片濃霧。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch003.hungerAsk",
+          "name": "露露的小腹",
+          "inspectText": "「妳…不餓嗎…？」她下意識地摸了摸自己的小肚子，接著又反覆摸了幾下。「好像…真的是不餓耶喵。」從晶柱中脫困到現在，她一次也沒有提過餓。",
+          "journalTitle": "她不餓",
+          "journalBody": "露露從脫困到現在，一次也沒有提過餓。她自己也說好像真的不餓。原因仍不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.noticedNoHunger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.luluNoHunger"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch003.finish",
+          "title": "聽她說完食物的事",
+          "resultText": "她認真說起什麼植物能吃，什麼野獸有毒。說到一半，被問到自己餓不餓。她愣愣地站在原地。",
+          "requiresFlags": [
+            "ch003.noticedNoHunger"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch003.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

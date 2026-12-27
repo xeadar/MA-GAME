@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch022",
+  "chapterId": "v1.ch022",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch022.workshop",
+      "arcId": "v1.arc.03",
+      "displayName": "老人工作桌",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch022.array",
+      "placeId": "place.ch022.workshop",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "縮小陣式。外環缺口。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "殘卷後半沒有寫清晶石由誰拿著"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch022.outline.1",
+      "summary": "查驗月之石。"
+    },
+    {
+      "id": "v1.ch022.outline.2",
+      "summary": "月之石可保存陣式結構。"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "id": "v1.script.ch025",
+  "chapterId": "v1.ch025",
+  "startSceneId": "scene.ch025.canalAlley",
+  "locations": [
+    {
+      "id": "place.ch025.canalAlley",
+      "arcId": "v1.arc.03",
+      "displayName": "水渠邊窄巷",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch025.oldGoods",
+      "arcId": "v1.arc.03",
+      "displayName": "收舊貨攤與拍賣場外",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch025.wolfYard",
+      "arcId": "v1.arc.03",
+      "displayName": "雷狼駐地外院",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包"
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch025.dutyBoard",
+      "placeId": "place.ch025.wolfYard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "輪值牌。東坡哨位空格。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "失蹤者姓名尚未在此寫出"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch025.canalAlley",
+      "title": "水渠邊窄巷",
+      "locationId": "place.ch025.canalAlley",
+      "narration": [
+        "她忽然停下腳步，一把拉住左袖。「讓我看。」「沒事。」「從上午起，你的右手一次都沒有從披風底下出來。」",
+        "「不是問你有沒有事…是讓我看。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch025.showHand",
+          "name": "讓她看右手",
+          "inspectText": "把右手從披風下伸出來，掌心向上。灰布從腕側纏到指根都還完整，指尖那一圈卻只剩幾縷焦捲的線頭。露出來的兩根手指泛著銀白的金屬光澤。她用指背貼了一下指腹。「還是溫的。」「痛嗎？」「現在不痛。」「剛才呢？」「有。一下。」她從背包抽出備用布條，折成雙層，從指根開始一圈一圈壓緊。布條只夠纏兩圈。打完最後一個結，她才抬頭。「下次要先跟本姑娘說喵。」「嗯。」",
+          "journalTitle": "指尖灰布已經焦捲",
+          "journalBody": "右手兩指仍是銀白金屬。指尖灰布只剩焦捲線頭。她用僅剩的布條重新纏上。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.shownHand"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch25.rewrapFingers",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.fingersStillMetal"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.afternoonPlan",
+          "name": "下午再去駐地",
+          "inspectText": "「那個矮冬瓜大叔說，叫我們下午再去喵。」「去。」「他又沒說要收我們喵。」「沒說。」「可是他們今天看起來忙得要命。我們去了，是不是更添麻煩喵？」「是。」「你每次都回答得這麼乾脆喵。」「找隊伍。」「也是。公會走不通，奧瑟爺爺說的就只有這一條。」「可是現在還早，布條也只夠撐到晚上。本姑娘要先買新的。」「好。」「還要棉線、軟皮，要結實的。」她摸向腰間的小袋，只摸到備用針線和一枚拆下的舊銅扣。兩人身上沒有能拿去付錢的吉爾。「……先看看有沒有便宜的喵。」沒有拆穿她。",
+          "journalTitle": "沒有吉爾可買布",
+          "journalBody": "下午再去雷狼駐地。要買布條與棉線，身上沒有吉爾。腰袋裡只有舊銅扣。",
+          "requiresFlags": [
+            "ch025.shownHand"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.needCloth"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.noGilForCloth"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch025.toMarket",
+          "title": "沿水渠往下走",
+          "resultText": "沿水渠往下走，街面漸漸寬了。賣旅行用品的攤子一家挨著一家。",
+          "requiresFlags": [
+            "ch025.needCloth"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.wentMarket"
+          ],
+          "nextSceneId": "scene.ch025.oldGoods",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch025.oldGoods",
+      "title": "舊貨攤與天平門",
+      "locationId": "place.ch025.oldGoods",
+      "narration": [
+        "木牌上寫著「收舊貨」，字被雨水洗得發白。攤邊的籮筐裡，鐵製小物互相壓著。",
+        "再往下，街面忽然開闊成一小片廣場。正對面的石造建築門楣上嵌著一桿黃銅天平。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch025.ironClasp",
+          "name": "舊鐵扣估兩吉爾",
+          "inspectText": "一個老婦人把一枚鐵扣放上攤桌。攤主拿起鐵扣，在掌心掂了一下，用指甲彈了彈邊緣。「舊貨。熔了不值錢，留著扣袋子還行。」「兩吉爾。」老婦人又掏出一枚缺了三齒的小銅輪。攤主看了很久。「缺了三齒。我只給廢銅的價，不騙妳。」她本想指向旁邊的布料，目光卻在秤上停住。摸了摸空空的腰袋，搖頭。「今天沒有喵。」「那就先看。等妳有東西想換成錢，給妳優惠。」舊銅扣沒有出手。",
+          "journalTitle": "鐵扣估價兩吉爾",
+          "journalBody": "攤主給舊鐵扣估兩吉爾。身上沒有東西要出手。舊銅扣仍留在腰袋。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.sawClasp"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.claspTwoGil"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.auctionWatch",
+          "name": "門楣上的黃銅天平",
+          "inspectText": "階前聚了十幾個人。門裡傳出一聲短促的槌響。有人將鐵架上一塊木牌翻了面，露出新寫的數字。她回頭看了一眼。「那些數字是價錢喵？」「像價錢。」「進去的東西，會被很多人搶喵？」「看人數，是。」沒有停步。她又回頭看了兩次，才快步跟上。走出廣場前，又聽見第二記槌聲。那些數字仍無法讀成完整的當代文字。",
+          "journalTitle": "天平門內有槌聲",
+          "journalBody": "廣場石造建築門楣嵌著黃銅天平。木牌上的數字像價錢。沒有進去。",
+          "requiresFlags": [
+            "ch025.sawClasp"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.sawAuction"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.auctionWatched"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch025.toYard",
+          "title": "午後回到雷狼駐地",
+          "resultText": "日影已經縮到屋簷下。回到雷狼駐地時，外院的影子已經斜到了牆根。",
+          "requiresFlags": [
+            "ch025.sawAuction"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.returnedYard"
+          ],
+          "nextSceneId": "scene.ch025.wolfYard",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch025.wolfYard",
+      "title": "雷狼駐地外院",
+      "locationId": "place.ch025.wolfYard",
+      "narration": [
+        "倉棚前，一個灰耳朵的女人正和一名團員對點貨箱。她肩上別著一枚銀灰色的狼牙。",
+        "艾卡爾特已經在登記側的長桌邊等著，面前攤著一本名冊。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch025.grayEarAgain",
+          "name": "再遇灰耳女人",
+          "inspectText": "「酒館的灰耳朵姐姐喵！」女人抬眼，朝這邊點了點頭。「怎麼？又想起自己是哪一支了？」「才沒有喵！」她瞧了瞧女人的灰耳，又回頭摸自己的棕色耳尖。「妳在酒館為什麼那樣問本姑娘？」女人說見過耳色差不多、說話卻完全不一樣的獸靈。她的視線掠過腰帶上的刺繡。「上回是看妳的衣服眼熟，想問問來處。可這針路我認不準，不會亂說是哪家的。」她低頭捻著繡線。「那…本姑娘想起來以後，再告訴妳喵。」「好啊。」「先忙我的，艾卡爾特在那邊。」",
+          "journalTitle": "繡紋來處仍認不準",
+          "journalBody": "再遇灰耳女人。她說腰帶針路認不準，不會亂說是哪一支。想起來以後再告訴她。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.metGrayEar"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.embroideryUnknown"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.register",
+          "name": "訪客登記姓名",
+          "inspectText": "「還真來了。」他把名冊轉過來。外側那本翻到空白頁，把筆推向兩人。「把名字留下，其他的，另算。」用左手握筆，懸在桌前，許久未動。「寫啊！」「不會。」艾卡爾特拿回筆。「名字？」「希拉達。」隨後轉頭看著她。她擠出一個笑容。「露露納德。」艾卡爾特寫完。「先說清楚，雷狼不是找到駐地就能進。」「也不是我一個人說了算。團裡的規矩，先登記，講明你們加入的理由。再跟著跑一趟短差，看手腳，也看聽不聽令。」「明白。」「要等多久喵？」「看人手。」",
+          "journalTitle": "登記為訪客",
+          "journalBody": "不會寫當代文字。報出希拉達與露露納德。先登記，再跑短差。此刻仍是訪客。",
+          "requiresFlags": [
+            "ch025.metGrayEar"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.registered"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.visitorRegistered"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.ginardoAsk",
+          "name": "團長詢問能做什麼",
+          "inspectText": "內院拱門裡走出一個高個子的男人。銀灰短髮，膚色偏深，臉上有幾道細小的舊傷。「團長。」「嗯。」「團、團長喵？」「吉納爾多，叫名字就行。」「艾卡爾特說，你們想找隊伍？」「嗯。」「妳也是？」「本姑娘…」「我們沒錢。」「能做什麼？」「縫補、修皮具、讀一點古代文字喵。」轉向這邊。「你呢？」「沒錢。」「我問的是你能做什麼。」看了一眼倉棚和輪值牌。「搬貨。」他的目光在始終藏著的右臂上停了一瞬。「上午那只箱子，我看過了。」「護角碎了。碎之前，好像亮過一下，紅色的。」艾卡爾特皺起眉。「紅光？」「不知道。」她的耳朵猛地壓平。「紅、紅光？哪有什麼紅光喵！」「那是太陽反光喵！」看著吉納爾多，一動也沒有動。吉納爾多合上文件。「是嗎。」「那大概是我看花了。」",
+          "journalTitle": "吉納爾多提起紅光",
+          "journalBody": "團長吉納爾多詢問能做什麼。他提起護角碎前好像亮過紅光。這邊說不知道。她說是太陽反光。他說大概看花了。",
+          "requiresFlags": [
+            "ch025.registered"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.metGinardo"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.ginardoAskedLight"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.dutyBoard",
+          "name": "輪值牌上的空格",
+          "inspectText": "「說正事。這是今天的牌。」桌角壓著一張街口告示的抄件。他把紙翻到背面。「補哨的人從哪裡來？」「團裡。」「護送也是團裡？」「同一批人。」「一班幾個人？」「平時八個。現在剩五個。」「少的三個呢？」「兩個在護送的路上，一個傷了，躺在後院。」艾卡爾特說商隊這個月已經有兩隊回報少了人。「所以貨車要等到傍晚。」「你們也一樣。」「名冊留下。班排開了後，再談。」",
+          "journalTitle": "一班現在剩五人",
+          "journalBody": "輪值牌上東坡哨位空著。一班平時八人，現在剩五人。名冊留下，班排開了再談。仍未入團。",
+          "requiresFlags": [
+            "ch025.metGinardo"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.sawBoard"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.stillVisitors"
+          ]
+        },
+        {
+          "id": "hotspot.ch025.missingNews",
+          "name": "哨站回報失蹤",
+          "inspectText": "外院裡有一處忽然安靜了。一名穿守軍皮甲的傳令兵穿過外院，靴上帶著關隘的灰土。他手裡拿著一塊封了蠟的回報牌。「雷狼，哨站的回報。」吉納爾多接過牌子，拇指按破封蠟。視線落到牌面，在某一行停住。艾卡爾特看著他。「怎麼了？」吉納爾多沒有回答。傳令兵嚥了一口唾沫。「又有人失蹤了…這次是雷狼傭兵團的人。」",
+          "journalTitle": "雷狼的人失蹤",
+          "journalBody": "守軍傳來哨站回報。又有人失蹤，這次是雷狼傭兵團的人。姓名沒有在此寫出。",
+          "requiresFlags": [
+            "ch025.sawBoard"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.heardMissing"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.wolfMemberMissing"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch025.finish",
+          "title": "第一大章探索暫告段落",
+          "resultText": "名冊已經留下。兩人仍是待考察的訪客。哨站的回報停在失蹤二字上。其後的事，還沒有寫到這裡。",
+          "requiresFlags": [
+            "ch025.heardMissing"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch025.completed",
+            "section.exploration.complete"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch025.dutyBoard"
+      ]
+    }
+  ]
+}

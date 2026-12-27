@@ -1,0 +1,365 @@
+{
+  "id": "v1.script.ch014",
+  "chapterId": "v1.ch014",
+  "startSceneId": "scene.ch014.platformDawn",
+  "locations": [
+    {
+      "id": "place.ch014.highPlatform",
+      "arcId": "v1.arc.02",
+      "displayName": "裂痕關下方高位平台",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch014.pavilion",
+      "arcId": "v1.arc.02",
+      "displayName": "半塌石亭",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch014.mapLines",
+      "placeId": "place.ch014.pavilion",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "平台、霧海、對岸斷崖。遠處實心黑塊。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "最遠小圈未封口，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch014.platformDawn",
+      "title": "天亮前的平台",
+      "locationId": "place.ch014.highPlatform",
+      "narration": [
+        "天色開始變淡。雨沒有停，只是比先前更細。黑霧仍在下方。",
+        "遠方人工黑影比夜裡清楚了一點，看得見，卻還找不到能直接通過的路。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch014.cannotCross",
+          "name": "現在過不去",
+          "inspectText": "殘道確實都指向那裡，只是中間斷得太多。收回視線：「先停一下。」「不過去喵……？」「現在不行。」她也覺得那邊很麻煩。",
+          "journalTitle": "先停一下",
+          "journalBody": "對岸仍遠，中間斷路太多。現在不能過去。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.paused"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch014.findPavilion",
+          "name": "半塌石亭",
+          "inspectText": "舊道在平台旁分出岔口，其中一條貼壁向內，盡頭有半塌石製結構，遠看像矮小石亭。一半屋頂塌掉。「那裡可以坐喵……？」「可以。」",
+          "journalTitle": "半塌石亭",
+          "journalBody": "平台旁有半塌石亭。可以暫時坐下。",
+          "requiresFlags": [
+            "ch014.paused"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.foundPavilion"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch014.enterPavilion",
+          "title": "走進石亭",
+          "resultText": "先沿靠岩壁一側走一圈，鞋尖撥開鬆動碎石。殘留石梁暫時沒有落下碎屑，才在靠外位置停下。",
+          "requiresFlags": [
+            "ch014.foundPavilion"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.inPavilion"
+          ],
+          "nextSceneId": "scene.ch014.pavilion",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch014.pavilion",
+      "title": "石亭裡的方位圖",
+      "locationId": "place.ch014.pavilion",
+      "narration": [
+        "石亭裡並不乾燥。雨水從塌掉的一側斜落進來，地上只剩一道較乾的窄帶。",
+        "牆面上殘留幾道舊刻線，已經磨得很淡。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch014.wallMarks",
+          "name": "牆上的舊刻線",
+          "inspectText": "有些刻線只剩半截，有些沿石縫斷開，拼不成完整字形。她湊近看了一會。沒有讀法浮上來。「看不出來喵……」她沒有替斷線補上缺失，只沿著牆面看過一遍便收回視線。",
+          "journalTitle": "看不出來",
+          "journalBody": "石亭牆面刻線殘缺。她看不出來，也沒有補完。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.sawWallMarks"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch014.drawMap",
+          "name": "石板上的方位圖",
+          "inspectText": "她說不能就這樣忘掉，用鏽蝕金屬片蘸黑泥在石板上畫。先畫平台與邊緣，再抹出下方霧海，接著畫對岸斷崖。看不清的斷口沒有直接連上，只在兩端點下記號。最後在遠處點一個實心黑塊。最遠一側她沒有立刻落筆，只畫了幾個沒有封口的小圈。「那邊可能是島喵。」「可能……？」「太遠了，看不清喵。」「看不清的東西不能直接畫死。先留個空記號，以後看清楚了再補喵。」",
+          "journalTitle": "看不清就留空",
+          "journalBody": "她在石板上畫方位。確認的黑影塗成實心，最遠小圈留著缺口。看不清的沒有畫死。",
+          "requiresFlags": [
+            "ch014.sawWallMarks"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.drewMap"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mapDrawn"
+          ]
+        },
+        {
+          "id": "hotspot.ch014.jessicaName",
+          "name": "導師教過畫地圖",
+          "inspectText": "「妳會畫地圖……？」「當然會喵……以前導師教過本姑娘。」「傑西卡……？」金屬片停住。雨水打淡一小段黑線。她盯著那道線：「……不知道喵……那個名字有時候會自己冒出來……可是認真去想，反而什麼都想不起來了。」沒有追問。",
+          "journalTitle": "傑西卡之名再次浮現",
+          "journalBody": "她說導師教過畫地圖。傑西卡這個名字再次浮現。她說認真去想反而想不起來。身分關係仍不清楚。",
+          "requiresFlags": [
+            "ch014.drewMap"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.heardJessica"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.jessicaUnconfirmed"
+          ]
+        },
+        {
+          "id": "hotspot.ch014.moonStoneRecord",
+          "name": "月之石記下線條",
+          "inspectText": "她屈指碰向胸前月之石。淡藍晶石沉靜一瞬，極細銀紋自石中浮起，交錯一瞬，很快隱去。肩側淡藍流光沒有變亮，也沒有向外擴散。盯著那一閃而逝的銀紋。此前打碎晶柱時，沒有見過這些細線。「這是……？」「在記錄喵。」",
+          "journalTitle": "月之石在記錄",
+          "journalBody": "月之石浮出極細銀紋，她說在記錄。銀紋很快隱去。沒有光芒溢出。",
+          "requiresFlags": [
+            "ch014.heardJessica"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.sawSilverLines"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonStoneRecordsMap"
+          ]
+        },
+        {
+          "id": "hotspot.ch014.recordRules",
+          "name": "記錄也要挑",
+          "inspectText": "她說月之石可以留下文字、圖形和路線的樣子，留下來不等於看得懂，也不是什麼都能收進去。不懂的東西也不能亂改，要照著記下來。問她在觀測塔裡的時候，她耳朵貼到腦後：「……我忘了喵……」",
+          "journalTitle": "留下來不等於看得懂",
+          "journalBody": "她說記錄要挑選，不懂也不能亂改。觀測塔裡她忘了記錄。",
+          "requiresFlags": [
+            "ch014.sawSilverLines"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.heardRecordRules"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.recordSelective"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch014.continueTalk",
+          "title": "聽她說記錄",
+          "resultText": "她繼續補線。檐水暈開一小段時，她先抬頭找回亭外崖角，才重新落筆。遠處沒有封口的小圈，她沒有添上任何一筆。",
+          "requiresFlags": [
+            "ch014.heardRecordRules"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.readyTalk"
+          ],
+          "nextSceneId": "scene.ch014.recorderTalk",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch014.mapLines"
+      ]
+    },
+    {
+      "id": "scene.ch014.recorderTalk",
+      "title": "記錄者",
+      "locationId": "place.ch014.pavilion",
+      "narration": [
+        "石亭外雨水從檐角落下。她低頭看著石板上的線，聲音慢慢輕了下去。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch014.recorderWord",
+          "name": "記錄者",
+          "inspectText": "她說有些東西如果沒有人記下來，就真的沒有了。不是壞掉，也不是丟掉。是從來沒有存在過一樣。「所以……記錄不是把東西寫下來……」「什麼……？」「是把它們留下來，不讓世界忘掉。」「導師說，能做到這件事的人，才叫記錄者。」「記錄者……？」「導師才是記錄者……本姑娘那時候只是研究學徒……」",
+          "journalTitle": "記錄者概念",
+          "journalBody": "她說能把事物留下來、不讓世界忘掉的人，才叫記錄者。她說自己那時只是研究學徒。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.heardRecorder"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.recorderConcept"
+          ]
+        },
+        {
+          "id": "hotspot.ch014.memoryBreak",
+          "name": "送交資料之後中斷",
+          "inspectText": "她說後來導師讓她把一批資料送去……話停住了。再開口，喉嚨裡只有很輕的氣音。金屬片尖端碰上石面，黑泥積成小點。那句沒有說完的話仍停在原處。「送去哪裡……？」「……不知道……」她按住額角。前面的事還能想起一點，後面忽然就沒有了。「這正常……？」同樣的中斷已經見過不止一次。「不知道。」",
+          "journalTitle": "回憶中斷",
+          "journalBody": "她的回憶停在送交資料之後。送去哪裡，不知道。後面想不起來。沒有補完。",
+          "requiresFlags": [
+            "ch014.heardRecorder"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.heardBreak"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.memoryBreak"
+          ]
+        },
+        {
+          "id": "hotspot.ch014.eggOnMap",
+          "name": "蛋形物壓到地圖",
+          "inspectText": "她挪動膝蓋時，蛋形物滑出淺凹，壓在剛畫好的線上。她連忙抱住。看了一眼：「石頭是聽不見的。」她把蛋形物抱回懷裡，仍堅持那是蛋。沒有再爭論太久。被壓到的線糊了一小段。",
+          "journalTitle": "地圖被壓糊",
+          "journalBody": "蛋形物滾出淺凹，壓糊一小段線。系統仍稱蛋形物。",
+          "requiresFlags": [
+            "ch014.heardBreak"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.eggRolled"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch014.redraw",
+          "name": "雨停後重描",
+          "inspectText": "雨已經停了。她把蛋形物抵在兩塊碎石之間，刮掉被壓糊的黑泥，抬頭找回對岸斷崖，把線接回原處。再屈指碰向月之石。晶石內部再次浮出極細銀紋，很快沉下去。沒有聲音，也沒有光芒溢出。蛋形物仍安靜卡在碎石之間。",
+          "journalTitle": "重描後再記錄",
+          "journalBody": "雨停後她重描被壓糊的線。月之石再次浮出銀紋。蛋形物沒有反應。",
+          "requiresFlags": [
+            "ch014.eggRolled"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.redrewMap"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.moonStoneRecordsMap"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch014.finish",
+          "title": "離開半塌石亭",
+          "resultText": "天光從雲層後慢慢滲出。兩人離開石亭，重新踏上濕滑舊道。遠方人工黑影在雨後灰光中露出了更多輪廓。",
+          "requiresFlags": [
+            "ch014.redrewMap"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch014.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch014.mapLines"
+      ]
+    }
+  ]
+}

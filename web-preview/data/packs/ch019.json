@@ -1,0 +1,57 @@
+{
+  "id": "v1.pack.ch019",
+  "chapterId": "v1.ch019",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch019.outerGap",
+      "arcId": "v1.arc.03",
+      "displayName": "裂痕關外牆缺口",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch019.leavePass",
+      "placeId": "place.ch019.outerGap",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "關外。車轍。神庭仍在。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "牆垛上的人影沒有再出現"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch019.outline.1",
+      "summary": "機械化右手暴露。"
+    },
+    {
+      "id": "v1.ch019.outline.2",
+      "summary": "四人走出裂痕關。"
+    }
+  ]
+}

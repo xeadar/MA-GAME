@@ -1,0 +1,61 @@
+{
+  "id": "v1.pack.ch025",
+  "chapterId": "v1.ch025",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch025.wolfYard",
+      "arcId": "v1.arc.03",
+      "displayName": "雷狼駐地外院",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch025.dutyBoard",
+      "placeId": "place.ch025.wolfYard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "輪值牌。東坡哨位空格。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "失蹤者姓名尚未在此寫出"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch025.outline.1",
+      "summary": "訪客登記。"
+    },
+    {
+      "id": "v1.ch025.outline.2",
+      "summary": "章末仍是待考察訪客。"
+    }
+  ]
+}

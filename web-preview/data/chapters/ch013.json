@@ -1,0 +1,26 @@
+{
+  "id": "v1.ch013",
+  "volumeId": "v1",
+  "index": 13,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "登高",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch013.beat.start",
+      "summary": "登高"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch013",
+  "outlineCore": [
+    "發現灰白色蛋形物。",
+    "抵達裂痕關下方的高位平台。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

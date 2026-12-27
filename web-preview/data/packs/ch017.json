@@ -1,0 +1,61 @@
+{
+  "id": "v1.pack.ch017",
+  "chapterId": "v1.ch017",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch017.observeRoom",
+      "arcId": "v1.arc.03",
+      "displayName": "北側外防觀測石室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石"
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物"
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片"
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch017.pottery",
+      "placeId": "place.ch017.observeRoom",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "北側外防。觀測室封存。換防交接。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "陶片其餘字句未能一次錄全"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch017.outline.1",
+      "summary": "發現現代維護痕跡與無法讀懂的薄牌。"
+    },
+    {
+      "id": "v1.ch017.outline.2",
+      "summary": "確認皆能讀祀月文字，卻不識現代文字。"
+    }
+  ]
+}
