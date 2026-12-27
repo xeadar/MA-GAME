@@ -202,6 +202,21 @@ struct PlayView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
+                if snap?.firstSectionComplete == true {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("第一大章探索暫告段落")
+                            .font(.headline)
+                        Text(snap?.firstSectionClosingText ?? "後續章回（Ch.26 起）待原著匯入。存檔已保留。")
+                        Text("Ch.00～Ch.25 皆可於總覽回看。")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.secondary.opacity(0.12))
+                    .accessibilityIdentifier("sectionComplete")
+                }
+
                 if let hotspots = snap?.visibleHotspots, !hotspots.isEmpty {
                     Text("調查")
                         .font(.headline)

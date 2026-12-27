@@ -27,6 +27,15 @@ public struct ErosionTracker: Sendable {
         case "ch20.wrapCloth":
             next.wrappedInCloth = true
             next.notes.append("右手食指與中指已用灰布纏住。")
+        case "ch24.rewrapCloth":
+            next.wrappedInCloth = true
+            next.notes.append("出門前重新纏緊右手灰布。")
+        case "ch24.redLight":
+            next.wrappedInCloth = true
+            next.notes.append("右手抵住木箱時，指根灼痛。赤紅細光穿過灰布。指尖灰布碎裂。")
+        case "ch25.rewrapFingers":
+            next.wrappedInCloth = true
+            next.notes.append("指尖灰布只剩焦捲線頭。已用備用布條重新纏上。")
         case "ch06.detect.1.1":
             next.detectedRateText = "1.1%"
             next.notes.append("石碑亮起時，掌骨深處湧起灼熱。終端顯示「侵蝕反應：1.1%」。")

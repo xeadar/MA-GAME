@@ -645,16 +645,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch021.beat.start",
+          "summary": "裂杯"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch021",
       "outlineCore": [
         "南門進入瓦爾贊。",
         "裂杯酒館落腳。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch022",
@@ -666,16 +671,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch022.beat.start",
+          "summary": "缺失的一角"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch022",
       "outlineCore": [
         "查驗月之石。",
         "月之石可保存陣式結構。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch023",
@@ -687,16 +697,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch023.beat.start",
+          "summary": "門檻"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch023",
       "outlineCore": [
         "初訪冒險者公會。",
         "申請受阻。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch024",
@@ -708,16 +723,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch024.beat.start",
+          "summary": "缺口"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch024",
       "outlineCore": [
         "貨車事故中救下雜役。",
         "暗廊男子事後查驗受損護角。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch025",
@@ -729,16 +749,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch025.beat.start",
+          "summary": "雷狼"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch025",
       "outlineCore": [
         "訪客登記。",
         "章末仍是待考察訪客。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch026",
