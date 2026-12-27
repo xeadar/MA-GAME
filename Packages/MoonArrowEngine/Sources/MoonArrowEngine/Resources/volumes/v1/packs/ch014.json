@@ -2,18 +2,51 @@
   "id": "v1.pack.ch014",
   "chapterId": "v1.ch014",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch014.indexed",
+      "id": "place.ch014.pavilion",
       "arcId": "v1.arc.02",
-      "displayName": "記錄者",
+      "displayName": "半塌石亭",
       "modernAffiliation": null
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch014.mapLines",
+      "placeId": "place.ch014.pavilion",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "平台、霧海、對岸斷崖。遠處實心黑塊。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "最遠小圈未封口，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {

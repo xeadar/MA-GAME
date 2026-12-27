@@ -107,6 +107,26 @@ public enum ChapterProgress {
             save.sceneId = "scene.ch010.controlAfter"
             save.currentPlaceId = "place.ch010.controlRoom"
             save.beatId = "v1.ch010.beat.start"
+        case "v1.ch011":
+            save.sceneId = "scene.ch011.standbyBreak"
+            save.currentPlaceId = "place.ch011.standby"
+            save.beatId = "v1.ch011.beat.start"
+        case "v1.ch012":
+            save.sceneId = "scene.ch012.breakMirror"
+            save.currentPlaceId = "place.ch012.mirrorCliff"
+            save.beatId = "v1.ch012.beat.start"
+        case "v1.ch013":
+            save.sceneId = "scene.ch013.recessMorning"
+            save.currentPlaceId = "place.ch013.rockRecess"
+            save.beatId = "v1.ch013.beat.start"
+        case "v1.ch014":
+            save.sceneId = "scene.ch014.platformDawn"
+            save.currentPlaceId = "place.ch014.highPlatform"
+            save.beatId = "v1.ch014.beat.start"
+        case "v1.ch015":
+            save.sceneId = "scene.ch015.leavePavilion"
+            save.currentPlaceId = "place.ch015.oldRoad"
+            save.beatId = "v1.ch015.beat.start"
         default:
             if save.sceneId.hasPrefix("scene.ch000") || (save.currentPlaceId?.hasPrefix("place.ch000") ?? false) {
                 save.sceneId = ""

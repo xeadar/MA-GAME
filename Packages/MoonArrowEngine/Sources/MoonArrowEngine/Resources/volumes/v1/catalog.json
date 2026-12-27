@@ -384,16 +384,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch011.beat.start",
+          "summary": "逃亡"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch011",
       "outlineCore": [
         "巡檢員因維修流程未完成開始追擊。",
         "逃出觀測塔。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch012",
@@ -405,17 +410,22 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch012.beat.start",
+          "summary": "暴雨"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch012",
       "outlineCore": [
         "破開局部鏡界通道。",
         "右手新增金屬中指。",
         "暴雨降臨。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch013",
@@ -427,16 +437,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch013.beat.start",
+          "summary": "登高"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch013",
       "outlineCore": [
         "發現灰白色蛋形物。",
         "抵達裂痕關下方的高位平台。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch014",
@@ -448,16 +463,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch014.beat.start",
+          "summary": "記錄者"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch014",
       "outlineCore": [
         "月之石記錄石板上的方向與線條。",
         "「記錄者」概念首次浮出。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch015",
@@ -469,16 +489,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch015.beat.start",
+          "summary": "裂痕關"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch015",
       "outlineCore": [
         "說出讀取記錄需要「地方」與「東西」。",
         "抵達裂痕關坍塌巨門。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch016",

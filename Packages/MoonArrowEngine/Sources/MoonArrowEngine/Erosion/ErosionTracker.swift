@@ -11,10 +11,15 @@ public struct ErosionTracker: Sendable {
                 next.metalizedFingers.append("右手食指")
             }
             next.notes.append("右手食指已被銀白結構取代。")
+        case "ch11.cliffReact":
+            next.notes.append("峭壁下方有窄縫。右手食指對岩壁起了反應。灼熱停在指尖。")
         case "ch12.middleFingerMetalized":
             if !next.metalizedFingers.contains("右手中指") {
                 next.metalizedFingers.append("右手中指")
             }
+            next.notes.append("破開鏡界後，右手中指也已金屬化。短刃尚未現形。")
+        case "ch12.gripRock":
+            next.notes.append("兩根金屬手指扣入黑岩，留下兩道細白裂痕。")
         case "ch20.wrapCloth":
             next.wrappedInCloth = true
         case "ch06.detect.1.1":

@@ -168,6 +168,103 @@ enum PlaythroughSupport {
         session.inspect(hotspotId: "hotspot.ch010.wake")
         session.perform(actionId: "action.ch010.finish")
     }
+
+    static func finishChapter11(_ session: GameSession) {
+        session.inspect(hotspotId: "hotspot.ch011.pulledBack")
+        session.inspect(hotspotId: "hotspot.ch011.briefWake")
+        session.inspect(hotspotId: "hotspot.ch011.terminal")
+        session.inspect(hotspotId: "hotspot.ch011.inspectorRise")
+        session.perform(actionId: "action.ch011.leaveStandby")
+        session.inspect(hotspotId: "hotspot.ch011.closedDoors")
+        session.inspect(hotspotId: "hotspot.ch011.notWholeTower")
+        session.inspect(hotspotId: "hotspot.ch011.crystalLamps")
+        session.perform(actionId: "action.ch011.exitTower")
+        session.inspect(hotspotId: "hotspot.ch011.towerLights")
+        session.inspect(hotspotId: "hotspot.ch011.inspectorOut")
+        session.inspect(hotspotId: "hotspot.ch011.toVillage")
+        session.inspect(hotspotId: "hotspot.ch011.clearPath")
+        session.inspect(hotspotId: "hotspot.ch011.halfHouse")
+        session.inspect(hotspotId: "hotspot.ch011.villageRed")
+        session.perform(actionId: "action.ch011.toCliff")
+        session.inspect(hotspotId: "hotspot.ch011.deadEnd")
+        session.inspect(hotspotId: "hotspot.ch011.narrowGap")
+        session.inspect(hotspotId: "hotspot.ch011.mirrorLight")
+        session.perform(actionId: "action.ch011.finish")
+    }
+
+    static func finishChapter12(_ session: GameSession) {
+        session.inspect(hotspotId: "hotspot.ch012.throughBreak")
+        session.inspect(hotspotId: "hotspot.ch012.inspectorBlocked")
+        session.inspect(hotspotId: "hotspot.ch012.stillWall")
+        session.inspect(hotspotId: "hotspot.ch012.middleFinger")
+        session.inspect(hotspotId: "hotspot.ch012.cannotReturn")
+        session.perform(actionId: "action.ch012.toLedge")
+        session.inspect(hotspotId: "hotspot.ch012.dropStone")
+        session.inspect(hotspotId: "hotspot.ch012.rainStarts")
+        session.inspect(hotspotId: "hotspot.ch012.seekShelter")
+        session.inspect(hotspotId: "hotspot.ch012.crossWater")
+        session.inspect(hotspotId: "hotspot.ch012.moonStoneRain")
+        session.inspect(hotspotId: "hotspot.ch012.slipRescue")
+        session.perform(actionId: "action.ch012.toRecess")
+        session.inspect(hotspotId: "hotspot.ch012.cutMarks")
+        session.inspect(hotspotId: "hotspot.ch012.metalStake")
+        session.inspect(hotspotId: "hotspot.ch012.ration")
+        session.inspect(hotspotId: "hotspot.ch012.lightStop")
+        session.perform(actionId: "action.ch012.finish")
+    }
+
+    static func finishChapter13(_ session: GameSession) {
+        session.inspect(hotspotId: "hotspot.ch013.risingWater")
+        session.inspect(hotspotId: "hotspot.ch013.oldPath")
+        session.inspect(hotspotId: "hotspot.ch013.findEgg")
+        session.inspect(hotspotId: "hotspot.ch013.pullEgg")
+        session.perform(actionId: "action.ch013.startClimb")
+        session.inspect(hotspotId: "hotspot.ch013.brokenSteps")
+        session.inspect(hotspotId: "hotspot.ch013.unreadMarks")
+        session.inspect(hotspotId: "hotspot.ch013.handEgg")
+        session.inspect(hotspotId: "hotspot.ch013.fallingRock")
+        session.inspect(hotspotId: "hotspot.ch013.narrowRidge")
+        session.perform(actionId: "action.ch013.toPlatform")
+        session.inspect(hotspotId: "hotspot.ch013.blackFog")
+        session.inspect(hotspotId: "hotspot.ch013.lookBack")
+        session.inspect(hotspotId: "hotspot.ch013.eastView")
+        session.inspect(hotspotId: "hotspot.ch013.darkGate")
+        session.inspect(hotspotId: "hotspot.ch013.silentName")
+        session.perform(actionId: "action.ch013.finish")
+    }
+
+    static func finishChapter14(_ session: GameSession) {
+        session.inspect(hotspotId: "hotspot.ch014.cannotCross")
+        session.inspect(hotspotId: "hotspot.ch014.findPavilion")
+        session.perform(actionId: "action.ch014.enterPavilion")
+        session.inspect(hotspotId: "hotspot.ch014.wallMarks")
+        session.inspect(hotspotId: "hotspot.ch014.drawMap")
+        session.inspect(hotspotId: "hotspot.ch014.jessicaName")
+        session.inspect(hotspotId: "hotspot.ch014.moonStoneRecord")
+        session.inspect(hotspotId: "hotspot.ch014.recordRules")
+        session.perform(actionId: "action.ch014.continueTalk")
+        session.inspect(hotspotId: "hotspot.ch014.recorderWord")
+        session.inspect(hotspotId: "hotspot.ch014.memoryBreak")
+        session.inspect(hotspotId: "hotspot.ch014.eggOnMap")
+        session.inspect(hotspotId: "hotspot.ch014.redraw")
+        session.perform(actionId: "action.ch014.finish")
+    }
+
+    static func finishChapter15(_ session: GameSession) {
+        session.inspect(hotspotId: "hotspot.ch015.lookBack")
+        session.inspect(hotspotId: "hotspot.ch015.twistedStake")
+        session.inspect(hotspotId: "hotspot.ch015.fogFriction")
+        session.perform(actionId: "action.ch015.toApproach")
+        session.inspect(hotspotId: "hotspot.ch015.repairLayers")
+        session.inspect(hotspotId: "hotspot.ch015.nameGate")
+        session.inspect(hotspotId: "hotspot.ch015.placeAndThing")
+        session.inspect(hotspotId: "hotspot.ch015.scorchMarks")
+        session.perform(actionId: "action.ch015.toGate")
+        session.inspect(hotspotId: "hotspot.ch015.gateLook")
+        session.inspect(hotspotId: "hotspot.ch015.innerWall")
+        session.inspect(hotspotId: "hotspot.ch015.eggQuiet")
+        session.perform(actionId: "action.ch015.finish")
+    }
 }
 
 struct ChapterContinuityTests {
@@ -229,11 +326,54 @@ struct ChapterContinuityTests {
 
         PlaythroughSupport.finishChapter10(session)
         #expect(session.save.completedChapterIds.contains("v1.ch010"))
-        #expect(session.save.chapterId == "v1.ch010")
-        #expect(session.lastMessage.contains("互動尚未接入"))
-        #expect(content.chapter(id: "v1.ch011")?.isPlayable == false)
+        #expect(session.save.chapterId == "v1.ch011")
+        #expect(session.save.sceneId == "scene.ch011.standbyBreak")
+        #expect(content.chapter(id: "v1.ch011")?.isPlayable == true)
         #expect(session.save.party.contains("char.lulunarde"))
         #expect(session.save.inventory.contains("item.moonStone"))
+    }
+
+    @Test func chapter00Through15StayContinuous() throws {
+        let content = try BundleContentLoader().loadCatalog()
+        let session = GameSession(content: content)
+        PlaythroughSupport.finishOpening(session)
+        PlaythroughSupport.finishChapter02(session)
+        PlaythroughSupport.finishChapter03(session)
+        PlaythroughSupport.finishChapter04(session)
+        PlaythroughSupport.finishChapter05(session)
+        PlaythroughSupport.finishChapter06(session)
+        PlaythroughSupport.finishChapter07(session)
+        PlaythroughSupport.finishChapter08(session)
+        PlaythroughSupport.finishChapter09(session)
+        PlaythroughSupport.finishChapter10(session)
+        #expect(session.save.chapterId == "v1.ch011")
+        #expect(session.snapshot().viewpointLabel == "視角：希拉達")
+
+        PlaythroughSupport.finishChapter11(session)
+        #expect(session.save.chapterId == "v1.ch012")
+        #expect(session.save.sceneId == "scene.ch012.breakMirror")
+
+        PlaythroughSupport.finishChapter12(session)
+        #expect(session.save.chapterId == "v1.ch013")
+        #expect(session.save.erosionState.metalizedFingers.contains("右手中指"))
+
+        PlaythroughSupport.finishChapter13(session)
+        #expect(session.save.chapterId == "v1.ch014")
+        #expect(session.save.inventory.contains("item.eggShaped"))
+
+        PlaythroughSupport.finishChapter14(session)
+        #expect(session.save.chapterId == "v1.ch015")
+        #expect(session.save.sceneId == "scene.ch015.leavePavilion")
+
+        PlaythroughSupport.finishChapter15(session)
+        #expect(session.save.completedChapterIds.contains("v1.ch015"))
+        #expect(session.save.chapterId == "v1.ch015")
+        #expect(session.lastMessage.contains("互動尚未接入"))
+        #expect(content.chapter(id: "v1.ch016")?.isPlayable == false)
+        #expect(session.save.party.contains("char.lulunarde"))
+        #expect(session.save.inventory.contains("item.moonStone"))
+        #expect(session.save.inventory.contains("item.eggShaped"))
+        #expect(session.snapshot().viewpointLabel == "視角：希拉達")
     }
 
     @Test func luluJoinsOnlyAfterRescue() throws {
