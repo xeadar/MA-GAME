@@ -515,16 +515,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.16～Ch.20 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch016.beat.start",
+          "summary": "邊境之門"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch016",
       "outlineCore": [
         "穿過坍塌巨門進入外層防區。",
         "看見更深處高牆上的守關人。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch017",
@@ -536,16 +541,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.16～Ch.20 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch017.beat.start",
+          "summary": "無人接替"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch017",
       "outlineCore": [
         "發現現代維護痕跡與無法讀懂的薄牌。",
         "確認皆能讀祀月文字，卻不識現代文字。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch018",
@@ -557,16 +567,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.16～Ch.20 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch018.beat.start",
+          "summary": "火光"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch018",
       "outlineCore": [
         "初遇拾荒者夫婦。",
         "確認新世曆1798年。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch019",
@@ -578,16 +593,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.16～Ch.20 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch019.beat.start",
+          "summary": "一半"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch019",
       "outlineCore": [
         "機械化右手暴露。",
         "四人走出裂痕關。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch020",
@@ -599,16 +619,21 @@
       "outlineRecordStatus": "正文完成",
       "contentStatus": "draft",
       "bodyAccess": "draft",
-      "playableState": "indexedNotInteractive",
-      "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+      "playableState": "playable",
+      "sourceRef": "月矢：第八石柱 Ch.16～Ch.20 底稿.docx",
       "unlockFlags": [],
-      "beats": [],
-      "playableScriptPackId": null,
+      "beats": [
+        {
+          "id": "v1.ch020.beat.start",
+          "summary": "懸賞榜"
+        }
+      ],
+      "playableScriptPackId": "v1.script.ch020",
       "outlineCore": [
         "抵達瓦爾贊南門。",
         "以灰布遮住機械化的食指與中指。"
       ],
-      "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+      "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     },
     {
       "id": "v1.ch021",

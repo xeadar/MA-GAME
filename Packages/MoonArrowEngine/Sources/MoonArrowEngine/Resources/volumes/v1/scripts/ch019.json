@@ -1,0 +1,428 @@
+{
+  "id": "v1.script.ch019",
+  "chapterId": "v1.ch019",
+  "startSceneId": "scene.ch019.handSeen",
+  "locations": [
+    {
+      "id": "place.ch019.observeRoom",
+      "arcId": "v1.arc.03",
+      "displayName": "北側外防觀測石室",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch019.outerGap",
+      "arcId": "v1.arc.03",
+      "displayName": "裂痕關外牆缺口",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch019.fork",
+      "arcId": "v1.arc.03",
+      "displayName": "關外岔路",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.rationBox",
+      "playerVisibleName": "黑色包裝乾糧",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch019.leavePass",
+      "placeId": "place.ch019.outerGap",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "關外。車轍。神庭仍在。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "牆垛上的人影沒有再出現"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch019.handSeen",
+      "title": "機械化的手",
+      "locationId": "place.ch019.observeRoom",
+      "narration": [
+        "餘火在碎石間縮成一點暗紅。右手仍按在石臺邊緣。",
+        "珍妮拉起布袋肩帶的動作停住了。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch019.jennySees",
+          "name": "珍妮看見右手",
+          "inspectText": "洛克聞聲抬起身，先是看見珍妮發白的臉，隨後才看見石臺邊緣那一點銀白。他向側前方跨出一步，將珍妮擋在身後。「別動。」沒有再動。滑開的披風只露出一根食指。銀白色的指骨從血肉中延伸出來，表面沒有覆蓋皮膚，也找不到拼接留下的縫隙。珍妮的視線停在那裡。「那是……機械化……？」陌生的詞落進石室。沒有回答。",
+          "journalTitle": "被稱作機械化",
+          "journalBody": "右手食指露出。珍妮說出機械化。這個詞此前沒有聽過。沒有回答。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.heardMechanized"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mechanizedWord"
+          ]
+        },
+        {
+          "id": "hotspot.ch019.canControl",
+          "name": "能否控制",
+          "inspectText": "洛克問能不能控制它。銀白色食指在石臺邊緣緩慢屈起，指尖停了一息，隨後重新落回石面。「能。」洛克扯開綁帶，長柄滑到手里。「遮起來。」用左手拉回披風，將披風邊緣繞過手腕，壓進皮革束帶下方。",
+          "journalTitle": "遮回右手",
+          "journalBody": "表示能控制那根手指。依對方要求，重新用披風遮住右手。",
+          "requiresFlags": [
+            "ch019.heardMechanized"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.coveredHand"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch19.coverHand",
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch019.luluStepsIn",
+          "name": "她擋到中間",
+          "inspectText": "她從石臺旁擠了過來，硬是將半個身子塞進與洛克之間。「他能控制喵……！」左手落在她肩上。「露露。」她抿住嘴，終於抱著蛋形物回到身旁。珍妮重新拉好布袋：「我們帶你們離開關區。只到外面的岔路。」洛克沉默一息：「就到岔路。」",
+          "journalTitle": "只送到岔路",
+          "journalBody": "她想擋在前面。被叫住後回到身旁。對方答應帶離關區，只到外面的岔路。",
+          "requiresFlags": [
+            "ch019.coveredHand"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.agreedFork"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch019.leaveRoom",
+          "title": "離開石室",
+          "resultText": "等右手全部遮蓋好，洛克才示意外面。「走吧。」最後一點餘火被風壓進灰裡。",
+          "requiresFlags": [
+            "ch019.agreedFork"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.leftRoom"
+          ],
+          "nextSceneId": "scene.ch019.leavePass",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch019.leavePass",
+      "title": "走出關區",
+      "locationId": "place.ch019.outerGap",
+      "narration": [
+        "石室外的天光仍是近乎白色。珍妮沿著低牆外側前行。洛克落後她幾步。兩人走在更後方。",
+        "先前的人影沒有再次出現。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch019.paleStones",
+          "name": "踩淺色的地方",
+          "inspectText": "「踩淺色的地方。」洛克用長柄末端點了點泥路邊緣。「右邊的牆底空了。」先踏上白石標出的路痕。靴底壓過時，附近泥層微微下陷，右側牆根隨即滲出一小股黑水。將落腳的位置讓給她。",
+          "journalTitle": "跟著白石走",
+          "journalBody": "洛克要人踩淺色石塊。右側牆底是空的。把落腳處讓給她。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.followedPath"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch019.crossDitch",
+          "name": "扶她過窄溝",
+          "inspectText": "她來到窄溝前。懷裡的蛋形物擋住了她往下看的視線。石頭在泥裡輕晃了一下。伸出左手，托住她的左臂，帶著她跨過斷石。她低頭確認蛋形物沒有碰壞，才小聲嘀咕：「差一點喵……」步幅比先前短了一些。",
+          "journalTitle": "扶過窄溝",
+          "journalBody": "窄溝前以左手扶她過去。蛋形物沒有放下。",
+          "requiresFlags": [
+            "ch019.followedPath"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.crossedDitch"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch019.gear",
+          "name": "缺齒的齒輪",
+          "inspectText": "洛克撥開碎磚時，一枚沾滿濕灰的齒輪滾了出來。珍妮撿起齒輪。外圈的齒尖缺了半圈，中央套環卻仍保持完整。她緩慢轉了一下，沒有卡住。她問都壞成這樣了也要帶走。珍妮又轉了一次：「裡面還能用。」",
+          "journalTitle": "還能用的齒輪",
+          "journalBody": "珍妮撿起缺齒齒輪。她說裡面還能用，便收進布袋。",
+          "requiresFlags": [
+            "ch019.crossedDitch"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.sawGear"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch019.hollowWall",
+          "name": "牆根的空響",
+          "inspectText": "珍妮撥開牆根濕灰，露出一截銀灰色金屬構件。洛克將長柄橫到她身前：「別動。」鐵鉤敲了兩下，牆內傳回相同的空響。珍妮收回手。那截金屬構件仍裸露在碎石下方。四人繼續向前。",
+          "journalTitle": "牆內是空的",
+          "journalBody": "牆根露出金屬構件。敲擊後牆內是空響。沒有繼續挖。",
+          "requiresFlags": [
+            "ch019.sawGear"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.heardHollow"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch019.outside",
+          "name": "走出外牆缺口",
+          "inspectText": "外牆缺口逐漸出現在前方。剛走出牆影，銀色髮絲便被風掀離肩背。向外側挪開半步，擋住缺口最強的一股風。從關外望去，坍塌巨門只剩半道灰黑輪廓。更高處的牆垛之上，那道人影曾經站立的位置，如今只有風。她抱著蛋形物來到身旁：「我們真的出來了喵……」「嗯。」",
+          "journalTitle": "走出裂痕關",
+          "journalBody": "四人走出外牆缺口。關外風大。牆垛上的人影沒有再出現。",
+          "requiresFlags": [
+            "ch019.heardHollow"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.leftPass"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.leftCrackPass"
+          ]
+        },
+        {
+          "id": "hotspot.ch019.templeFar",
+          "name": "關外再看神庭",
+          "inspectText": "那座神庭仍懸在更高處。失去殘垣斷壁的切割後，整座神庭展開在關外天際。她停了下來：「從這裡看，好像更大了喵……」最後看了一眼那片淡金色輪廓。隨後沿著車轍向前。遠方神庭最高層的一列狹窄燈格裡，其中一格忽然由暗轉亮。圓柱深處傳來一聲極輕的構件轉動，很快又止住。最高處的那一格燈，仍然亮著。",
+          "journalTitle": "神庭高處亮了一格",
+          "journalBody": "關外再看神庭。最高處有一格燈由暗轉亮。那一格仍亮著。為何亮起，不知道。",
+          "requiresFlags": [
+            "ch019.leftPass"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.sawTempleLamp"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.templeLamp"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch019.toFork",
+          "title": "走到岔路",
+          "resultText": "路面很快出現一道分岔。其中一條仍保留著兩道很深的車轍。另一條窄得多，斜斜穿入右側低地。",
+          "requiresFlags": [
+            "ch019.sawTempleLamp"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.reachedFork"
+          ],
+          "nextSceneId": "scene.ch019.fork",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch019.leavePass"
+      ]
+    },
+    {
+      "id": "scene.ch019.fork",
+      "title": "關外岔路",
+      "locationId": "place.ch019.fork",
+      "narration": [
+        "珍妮先踏上那條窄路，隨後才停下來。",
+        "洛克用長柄工具的鐵鉤末端指向前方車轍。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch019.mainRoad",
+          "name": "主路通往邊境之城",
+          "inspectText": "「順著這條主路走。半路還會碰上幾條岔道。別離開車轍最深的那一條，它通往邊境之城。」她問他們不去城裡嗎。珍妮說家不在城裡，從這邊回去近很多。",
+          "journalTitle": "主路通往邊境之城",
+          "journalBody": "洛克指向最深的車轍，說它通往邊境之城。洛克與珍妮的家不在城裡。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.heardCityRoad"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.borderCityRoad"
+          ]
+        },
+        {
+          "id": "hotspot.ch019.hideHand",
+          "name": "別讓人看見那隻手",
+          "inspectText": "「還有一件事。」洛克用手背碰了碰自己的右腕。「到了有人的地方，別讓人看見那隻手。」左手壓過腕間束帶，披風仍牢牢覆在右手上。「嗯。」「我至少還問了你。換成別人，看見它，未必肯開口。」再次收緊右腕的束帶。",
+          "journalTitle": "有人處要遮手",
+          "journalBody": "洛克提醒到了有人的地方，別讓人看見那隻手。把束帶重新收緊。",
+          "requiresFlags": [
+            "ch019.heardCityRoad"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.warnedHand"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.hideHandInTown"
+          ]
+        },
+        {
+          "id": "hotspot.ch019.halfRation",
+          "name": "分出一半乾糧",
+          "inspectText": "「等一下。」掀開披風一角，從外套內側暗袋取出黑色包裝。裡面的銀白色方塊互相碰撞。洛克問這是什麼。「食物。」珍妮問能不能吃。「能。」她說只是沒有味道。將方塊逐一取出，分成相同的兩份。左側那一份收進外套內側。剩下的一半重新落回黑色包裝，遞向洛克。「給你們。」洛克沒有立刻接。「你們自己留著。」「還有一半。」「那兩塊餅不用還。」左手沒有收回。「不是還。」洛克最後還是伸出手，接住了它。",
+          "journalTitle": "把一半乾糧給他們",
+          "journalBody": "把黑色包裝裡的乾糧分成兩半。一半留下，一半交給洛克與珍妮。不是還餅。",
+          "requiresFlags": [
+            "ch019.warnedHand"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.gaveHalf"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.halfRation"
+          ]
+        },
+        {
+          "id": "hotspot.ch019.farewell",
+          "name": "在岔路分開",
+          "inspectText": "她向珍妮走近一步：「再見，珍妮。」頓了頓，又朝洛克補了一句。珍妮沉默了一會兒：「路上小心。」已踏上主路。她回身揮了揮尾巴，這才跟上。走到土坡最高處時，步子慢了一拍。隨後，兩人一同消失在土坡另一側。另一條路上，洛克重新打開黑色包裝。珍妮沒有伸手：「先別吃。」他把包裝塞進裝著拾荒物的夾層。",
+          "journalTitle": "岔路分別",
+          "journalBody": "在岔路與洛克、珍妮分開。兩人沿主路走向邊境之城。對方沒有立刻食用那一半乾糧。",
+          "requiresFlags": [
+            "ch019.gaveHalf"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.parted"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch019.finish",
+          "title": "沿主路向前",
+          "resultText": "主路上只剩兩行深淺不同的腳印。前方道路逐漸變寬。",
+          "requiresFlags": [
+            "ch019.parted"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch019.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

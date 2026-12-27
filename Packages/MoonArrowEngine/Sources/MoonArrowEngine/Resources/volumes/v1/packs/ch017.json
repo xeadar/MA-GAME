@@ -2,18 +2,57 @@
   "id": "v1.pack.ch017",
   "chapterId": "v1.ch017",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch017.indexed",
+      "id": "place.ch017.observeRoom",
       "arcId": "v1.arc.03",
-      "displayName": "無人接替",
+      "displayName": "北側外防觀測石室",
       "modernAffiliation": null
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch017.pottery",
+      "placeId": "place.ch017.observeRoom",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "北側外防。觀測室封存。換防交接。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "陶片其餘字句未能一次錄全"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {
