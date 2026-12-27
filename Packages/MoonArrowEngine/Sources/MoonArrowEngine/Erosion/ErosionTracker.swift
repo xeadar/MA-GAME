@@ -19,10 +19,19 @@ public struct ErosionTracker: Sendable {
             next.wrappedInCloth = true
         case "ch06.detect.1.1":
             next.detectedRateText = "1.1%"
+            next.notes.append("石碑亮起時，掌骨深處湧起灼熱。終端顯示「侵蝕反應：1.1%」。")
         case "ch04.fruitContact":
             next.notes.append("觸碰藍色果實後，右手食指劇烈發熱。赤紅紋路亮了數次。食指與掌骨相接的皮膚下，一道細小暗紅緩慢向上延伸。")
         case "ch05.mechResonance":
             next.notes.append("靠近駕駛位時，右手再次發熱。掌骨下方那圈赤紋又向手腕推進了少許。")
+        case "ch08.badgeContact":
+            next.notes.append("銀白食指碰到徽章邊緣後，掌骨深處灼熱。赤紅紋路亮起，隨後黯淡。")
+        case "ch08.observatoryHandle":
+            next.notes.append("靠近觀測裝置時，右手食指灼熱，赤紅紋路亮起。碰觸黑色把手後，眼前只剩無月的天空。")
+        case "ch09.inspectorPass":
+            next.notes.append("那道身影經過身旁時，右手食指灼熱，赤紅紋路隨胸口搏動明滅。")
+        case "ch10.standbySync":
+            next.notes.append("靠近待命艙時，右手食指灼熱。待命艙晶體與胸口赤紅物質依序明滅。")
         default:
             break
         }

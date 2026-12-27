@@ -251,6 +251,124 @@
       ],
       "revealFlag": null,
       "text": "廢棄村莊深處，一點燈光正在移動。"
+    },
+    {
+      "id": "fact.character.emptyHomes",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "屋內沒有遺骸。東西停在使用過的位置，使用它們的人沒有留下。"
+    },
+    {
+      "id": "fact.character.erosionDetect",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "終端曾顯示「侵蝕反應：1.1%」。她認得意思，卻不認得那些字。"
+    },
+    {
+      "id": "fact.character.unknownScriptRead",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她念出「當時間再次停止。」她說自己不認得那些字。"
+    },
+    {
+      "id": "fact.character.observeStation",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "碑文寫著奉觀月塔之命建立第一觀測站。觀月塔是什麼，仍不知道。"
+    },
+    {
+      "id": "fact.character.firstPillarNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "碑文寫著第一石柱恢復正常。第一石柱是什麼，仍不知道。"
+    },
+    {
+      "id": "fact.character.badge30101",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "塔前拾得一枚徽章，凹槽裡是30101。含義仍不知道。"
+    },
+    {
+      "id": "fact.character.peopleLived",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "觸碰徽章後看見廣場上曾有人。他們真的活過。臉看不清。"
+    },
+    {
+      "id": "fact.character.skyWithoutMoon",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "那時候，天空裡沒有月亮。眼前的孤月仍停在原處。"
+    },
+    {
+      "id": "fact.character.inspectorDuty",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "那道身影在檢查設備、校正鏡面，並按下「巡檢完成」。按鍵沒有回應。"
+    },
+    {
+      "id": "fact.character.redCoreSeen",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "它胸口裂口裡有一團赤紅、緩慢搏動的東西。用途仍不知道。"
+    },
+    {
+      "id": "fact.character.standbyRoom",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "中層有隱藏的待命室。巡檢員坐回座艙。它不像在睡覺。"
+    },
+    {
+      "id": "fact.character.mechSync",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "右手、待命艙晶體與胸口赤紅物質依序明滅。它好像不知道該把人當成什麼。"
     }
   ],
   "characters": [
@@ -294,6 +412,12 @@
     {
       "id": "item.moonStone",
       "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
       "trueCategory": null,
       "authorOnly": false
     }

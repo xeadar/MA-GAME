@@ -11,6 +11,11 @@ struct Milestone2BoundaryAndSaveTests {
         PlaythroughSupport.finishChapter03(session)
         PlaythroughSupport.finishChapter04(session)
         PlaythroughSupport.finishChapter05(session)
+        PlaythroughSupport.finishChapter06(session)
+        PlaythroughSupport.finishChapter07(session)
+        PlaythroughSupport.finishChapter08(session)
+        PlaythroughSupport.finishChapter09(session)
+        PlaythroughSupport.finishChapter10(session)
 
         let facts = session.visibleCodexFacts()
         #expect(facts.contains(where: { $0.layer == .author }) == false)
@@ -18,6 +23,10 @@ struct Milestone2BoundaryAndSaveTests {
         #expect(facts.contains(where: { $0.id == "fact.character.azureEyes" }))
         #expect(facts.contains(where: { $0.id == "fact.character.rememberedName" }))
         #expect(facts.contains(where: { $0.id == "fact.character.jessicaName" }))
+        #expect(facts.contains(where: { $0.id == "fact.character.erosionDetect" }))
+        #expect(facts.contains(where: { $0.id == "fact.character.skyWithoutMoon" }))
+        #expect(facts.contains(where: { $0.id == "fact.character.inspectorDuty" }))
+        #expect(facts.contains(where: { $0.id == "fact.character.mechSync" }))
         #expect(facts.contains(where: { $0.text.contains("傑西卡即露露的導師") }) == false)
         #expect(facts.contains(where: { $0.text.contains("露露納德已死") }) == false)
         #expect(facts.contains(where: { $0.text.contains("1998") }) == false)
@@ -133,6 +142,28 @@ struct Milestone2BoundaryAndSaveTests {
         #expect(session.save.chapterId == "v1.ch002")
         #expect(session.save.sceneId == "scene.ch002.dust")
         #expect(session.snapshot().visibleHotspots.contains(where: { $0.id == "hotspot.ch002.cry" }))
+    }
+
+    @Test func completedChapterFiveSaveAdvancesIntoChapterSix() throws {
+        let content = try BundleContentLoader().loadCatalog()
+        var save = SaveGame.newGame()
+        save.chapterId = "v1.ch005"
+        save.sceneId = "scene.ch005.village"
+        save.currentPlaceId = "place.ch005.village"
+        save.completedChapterIds = ["v1.ch000", "v1.ch001", "v1.ch002", "v1.ch003", "v1.ch004", "v1.ch005"]
+        save.flags["ch005.completed"] = true
+        save.flags["ch03.rememberedName"] = true
+        save.flags["lulu.present"] = true
+        save.party = ["char.shirada", "char.lulunarde"]
+        save.inventory = ["item.moonStone"]
+        save.erosionState.metalizedFingers = ["右手食指"]
+        let session = GameSession(content: content)
+        session.restore(save)
+        #expect(session.save.chapterId == "v1.ch006")
+        #expect(session.save.sceneId == "scene.ch006.villageStart")
+        #expect(session.save.inventory.contains("item.moonStone"))
+        #expect(session.snapshot().visibleHotspots.contains(where: { $0.id == "hotspot.ch006.movingLight" }))
+        #expect(session.snapshot().viewpointLabel == "視角：希拉達")
     }
 
     @Test func schemaZeroStillMigratesAndCanReachLaterEntry() throws {

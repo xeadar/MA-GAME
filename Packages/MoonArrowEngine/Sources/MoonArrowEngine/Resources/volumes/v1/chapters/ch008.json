@@ -8,15 +8,20 @@
   "outlineRecordStatus": "正文完成",
   "contentStatus": "draft",
   "bodyAccess": "draft",
-  "playableState": "indexedNotInteractive",
-  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.06～Ch.10 底稿.docx",
   "unlockFlags": [],
-  "beats": [],
-  "playableScriptPackId": null,
+  "beats": [
+    {
+      "id": "v1.ch008.beat.start",
+      "summary": "天空裡沒有月亮"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch008",
   "outlineCore": [
     "抵達第一文明觀測塔。",
     "發現編號30101的金屬徽章。",
     "看見沒有月亮的天空與懸浮神庭。"
   ],
-  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
 }

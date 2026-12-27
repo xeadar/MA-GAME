@@ -1,0 +1,323 @@
+{
+  "id": "v1.script.ch009",
+  "chapterId": "v1.ch009",
+  "startSceneId": "scene.ch009.rooftop",
+  "locations": [
+    {
+      "id": "place.ch009.rooftop",
+      "arcId": "v1.arc.02",
+      "displayName": "塔頂",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch009.controlRoom",
+      "arcId": "v1.arc.02",
+      "displayName": "塔頂控制室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch009.inspectComplete",
+      "placeId": "place.ch009.controlRoom",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "巡檢完成",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "按鍵無回應，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch009.rooftop",
+      "title": "塔頂光源",
+      "locationId": "place.ch009.rooftop",
+      "narration": [
+        "天空中，那輪孤月依舊懸在原處。",
+        "走到塔頂另一側時，遠處那束引導前來的燈光，依舊筆直投向黑暗中的村落。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch009.beam",
+          "name": "投向村落的光柱",
+          "inspectText": "沿著光柱反向望去。一扇不起眼的石門藏在殘破護牆後方，那道光正從門後穿出。",
+          "journalTitle": "光從門後出來",
+          "journalBody": "引導前來的光，來自塔頂一扇石門後方。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.foundDoor"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch009.enterControl",
+          "title": "推開石門",
+          "resultText": "門面沒有把手。以左掌抵住石門，緩緩發力。門後沒有揚起灰塵，只有一股微涼而乾燥的空氣。中央是一座巨大的聚光裝置。深處一顆拳頭大小的晶體持續散發著光芒。",
+          "requiresFlags": [
+            "ch009.foundDoor"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.enteredControl"
+          ],
+          "nextSceneId": "scene.ch009.controlRoom",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch009.controlRoom",
+      "title": "控制室",
+      "locationId": "place.ch009.controlRoom",
+      "narration": [
+        "工作臺上沒有積灰。幾件檢修工具依照長短排列整齊。",
+        "身後忽然傳來一聲悶響，石門自行合攏。牆壁縫隙中的冷光隨之亮起。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch009.tools",
+          "name": "檢修工具",
+          "inspectText": "她用指腹在桌面上輕輕抹過，沒有沾到半點灰塵。抽出其中一件細長器具，又沿著原來的凹槽放了回去。",
+          "journalTitle": "沒有灰塵的工作臺",
+          "journalBody": "控制室工作臺沒有積灰。工具按輪廓嵌在凹槽裡。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.sawTools"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.lockedDoor",
+          "name": "合攏的石門",
+          "inspectText": "雙手扣住門縫，石門仍紋絲不動。內側沒有鎖舌，也看不見能夠拉動的機關。她貼著牆尋找，只傳回沉悶的空響。",
+          "journalTitle": "門關了",
+          "journalBody": "石門自行合攏。向內拉不開。當時還不知道門是向外推的。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.doorLocked"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.footsteps",
+          "name": "門外的腳步",
+          "inspectText": "控制臺角落的指示燈亮起一瞬綠光，隨即熄滅。門外傳來極輕的腳步。每一步的間隔幾乎相同。最後一步落下後，聲音停在門外。",
+          "journalTitle": "門外的腳步",
+          "journalBody": "綠燈閃過之後，門外有規律的腳步。最後停在門外。",
+          "requiresFlags": [
+            "ch009.doorLocked"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.heardSteps"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.inspector",
+          "name": "走進來的身影",
+          "inspectText": "厚重石門緩緩向內推開。最先出現的是一隻握著維修工具的手。部分關節已被冰冷金屬取代。半張蒼老的人臉，另一半被黯淡金屬取代。它沒有看向兩人，徑直朝控制臺走去。她髮絲與手臂表面浮起淡藍流光，本人沒有察覺。",
+          "journalTitle": "巡檢的身影",
+          "journalBody": "一個半人半金屬的身影走進來，沒有看向這邊。它開始檢查設備。",
+          "requiresFlags": [
+            "ch009.heardSteps"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.sawInspector"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.duty",
+          "name": "檢查與校正",
+          "inspectText": "它打開檢修板，調整內部構件，再重新合攏。隨後校正聚光裝置的鏡面。每完成一次調整，便退開半步，望向光柱落入射孔的位置。最後光柱邊緣不再晃動。",
+          "journalTitle": "它在校正",
+          "journalBody": "那道身影按固定順序檢查設備，並校正鏡面。光柱比先前更集中。",
+          "requiresFlags": [
+            "ch009.sawInspector"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.watchedDuty"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.inspectorDuty"
+          ]
+        },
+        {
+          "id": "hotspot.ch009.button",
+          "name": "磨損的按鍵",
+          "inspectText": "它站在地面兩道磨痕之間，食指把中央最深的按鍵壓到底部。按鍵沒有亮起。周圍的指示燈也沒有任何變化。它仍維持著按壓的動作，數息後才抬起。",
+          "journalTitle": "沒有回應的按鍵",
+          "journalBody": "它按下那枚磨損的按鍵。按鍵沒有亮起。它仍完成了這個動作。",
+          "requiresFlags": [
+            "ch009.watchedDuty"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.sawButton"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.core",
+          "name": "胸口的裂口",
+          "inspectText": "它彎腰整理工具時，胸前破敗衣料滑向一側。裂口深處看不見齒輪，也沒有裸露的金屬骨架。只有一團赤紅色的半流體物質，緩慢搏動。",
+          "journalTitle": "胸口的赤紅",
+          "journalBody": "它胸口裂口裡有一團赤紅、緩慢搏動的東西。用途仍不知道。她當時沒有看見。",
+          "requiresFlags": [
+            "ch009.sawButton"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.sawCore"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.redCoreSeen"
+          ]
+        },
+        {
+          "id": "hotspot.ch009.passBy",
+          "name": "經過身旁",
+          "inspectText": "它經過身旁時，右手食指忽然灼熱。赤紅紋路伴隨那具軀殼胸口的搏動一明一滅。以左手扣住右腕。它停下腳步，視線落在發亮的右手上，沒有移向臉。數息後，它重新低下頭，從身旁走過，推開石門離開。",
+          "journalTitle": "它看了右手",
+          "journalBody": "經過時右手亮起。它停下看了那隻手，隨後離開。沒有攻擊。",
+          "requiresFlags": [
+            "ch009.sawCore"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.inspectorLeft"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch09.inspectorPass",
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.voice",
+          "name": "終端合成聲",
+          "inspectText": "控制室角落的終端亮起微弱綠光。「……偵測未知個體……」「……權限核對中……」「……身分驗證失敗。」綠光隨即熄滅。",
+          "journalTitle": "身分驗證失敗",
+          "journalBody": "終端說偵測到未知個體，權限核對後身分驗證失敗。那個「未知個體」是什麼，仍不知道。",
+          "requiresFlags": [
+            "ch009.inspectorLeft"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.heardVoice"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch009.label",
+          "name": "按鍵旁的刻字",
+          "inspectText": "她湊近按鍵旁的刻字，過了片刻才輕聲念出：「巡檢……完成。」「剛才那個……是巡檢員喵。」",
+          "journalTitle": "巡檢完成",
+          "journalBody": "按鍵旁寫著「巡檢完成」。她判斷剛才那個是巡檢員。它為什麼不攻擊，仍不知道。",
+          "requiresFlags": [
+            "ch009.heardVoice"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.readLabel"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.inspectorDuty"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch009.finish",
+          "title": "再等一會兒",
+          "resultText": "「門是向外推的。」她看向門縫，想起那道身影離開時的動作。「所以剛才……我們拉反了喵……？」門外已經聽不見腳步聲。仍決定再等一會兒。",
+          "requiresFlags": [
+            "ch009.readLabel"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch009.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch009.inspectComplete"
+      ]
+    }
+  ]
+}
