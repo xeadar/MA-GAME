@@ -2,18 +2,45 @@
   "id": "v1.pack.ch005",
   "chapterId": "v1.ch005",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch005.indexed",
+      "id": "place.ch005.giantWreck",
       "arcId": "v1.arc.02",
-      "displayName": "遠方的燈火",
+      "displayName": "巨型機械殘骸",
       "modernAffiliation": null
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch005.wreckMarks",
+      "placeId": "place.ch005.giantWreck",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "那些刻痕深淺相近……",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "看不懂，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {

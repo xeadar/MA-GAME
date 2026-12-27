@@ -19,6 +19,10 @@ public struct ErosionTracker: Sendable {
             next.wrappedInCloth = true
         case "ch06.detect.1.1":
             next.detectedRateText = "1.1%"
+        case "ch04.fruitContact":
+            next.notes.append("觸碰藍色果實後，右手食指劇烈發熱。赤紅紋路亮了數次。食指與掌骨相接的皮膚下，一道細小暗紅緩慢向上延伸。")
+        case "ch05.mechResonance":
+            next.notes.append("靠近駕駛位時，右手再次發熱。掌骨下方那圈赤紋又向手腕推進了少許。")
         default:
             break
         }
@@ -30,9 +34,15 @@ public struct ErosionTracker: Sendable {
             return "尚未見金屬化。"
         }
         let fingers = state.metalizedFingers.joined(separator: "、")
+        var summary: String
         if state.wrappedInCloth {
-            return "\(fingers)已金屬化，並以灰布遮掩。"
+            summary = "\(fingers)已金屬化，並以灰布遮掩。"
+        } else {
+            summary = "\(fingers)已金屬化。"
         }
-        return "\(fingers)已金屬化。"
+        if let last = state.notes.last, !last.isEmpty {
+            summary += last
+        }
+        return summary
     }
 }

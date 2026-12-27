@@ -184,6 +184,9 @@ struct PlayView: View {
                 Text(snap?.viewpointLabel ?? "")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Text(snap?.partySummary ?? "")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 Text(snap?.scene?.title ?? snap?.chapter.titleFromOutline ?? "")
                     .font(.title2)
                 ForEach(snap?.narration ?? [], id: \.self) { line in
@@ -220,6 +223,31 @@ struct PlayView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("action-\(action.id)")
+                    }
+                }
+
+                if let recordIds = snap?.visibleRecordIds, !recordIds.isEmpty {
+                    Text("地方＋東西")
+                        .font(.headline)
+                    Text("讀取需要同時滿足場域與錨點。條件不足則中斷，不補完。")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    ForEach(recordIds, id: \.self) { recordId in
+                        Button("以月之石讀取") {
+                            model.attemptRecordRead(recordId)
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("record-\(recordId)")
+                    }
+                    if let result = model.lastReadResult {
+                        Text(result.status == .recorded ? "讀取留下殘句" : "讀取中斷")
+                            .font(.subheadline)
+                        if !result.interruptionReason.isEmpty {
+                            Text(result.interruptionReason)
+                        }
+                        ForEach(result.displayedFragments, id: \.self) { line in
+                            Text(line)
+                        }
                     }
                 }
             }
@@ -288,7 +316,7 @@ struct RecordLabView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("地方＋東西")
                 .font(.title2)
-            Text("此處驗證記錄規則。Ch.02 互動尚未接入；讀取樣本只使用資料包中的殘句，不補完。")
+            Text("此處驗證記錄規則。讀取樣本只使用資料包中的殘句，不補完。")
                 .foregroundStyle(.secondary)
             Button("條件不足：僅有月之石、不在對應場域") {
                 model.attemptSampleRead(

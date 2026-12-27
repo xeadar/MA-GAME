@@ -8,16 +8,21 @@
   "outlineRecordStatus": "正文完成",
   "contentStatus": "draft",
   "bodyAccess": "draft",
-  "playableState": "indexedNotInteractive",
-  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.00～Ch.05 底稿.docx",
   "unlockFlags": [],
-  "beats": [],
-  "playableScriptPackId": null,
+  "beats": [
+    {
+      "id": "v1.ch004.beat.start",
+      "summary": "藍色果實"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch004",
   "outlineCore": [
     "離開鏡壁洞窟。",
     "荒原生態異常加深。",
     "想起傑西卡之名。",
     "發現鋼鐵中生長的藍果。"
   ],
-  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
 }

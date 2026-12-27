@@ -30,6 +30,7 @@ struct PlaythroughAndErosionTests {
         session.inspect(hotspotId: "hotspot.ch001.finger")
         session.perform(actionId: "action.ch001.finish")
         #expect(session.save.completedChapterIds.contains("v1.ch001"))
+        #expect(session.save.chapterId == "v1.ch002")
 
         let journal = session.snapshot().journal.map { $0.title + $0.body }.joined()
         #expect(journal.contains("龍蛋") == false)

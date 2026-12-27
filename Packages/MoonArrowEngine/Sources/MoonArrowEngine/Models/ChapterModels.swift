@@ -192,6 +192,7 @@ public struct SceneAction: Codable, Sendable, Equatable, Identifiable {
     public var nextSceneId: String?
     public var completesChapter: Bool
     public var erosionEvent: String?
+    public var grantsItems: [String]
     /// 行動後角色親歷、可進入圖鑑的事實 ID。
     public var revealsFactIds: [String]
 
@@ -205,6 +206,7 @@ public struct SceneAction: Codable, Sendable, Equatable, Identifiable {
         nextSceneId: String? = nil,
         completesChapter: Bool = false,
         erosionEvent: String? = nil,
+        grantsItems: [String] = [],
         revealsFactIds: [String] = []
     ) {
         self.id = id
@@ -216,6 +218,7 @@ public struct SceneAction: Codable, Sendable, Equatable, Identifiable {
         self.nextSceneId = nextSceneId
         self.completesChapter = completesChapter
         self.erosionEvent = erosionEvent
+        self.grantsItems = grantsItems
         self.revealsFactIds = revealsFactIds
     }
 
@@ -230,6 +233,7 @@ public struct SceneAction: Codable, Sendable, Equatable, Identifiable {
         nextSceneId = try container.decodeIfPresent(String.self, forKey: .nextSceneId)
         completesChapter = try container.decodeIfPresent(Bool.self, forKey: .completesChapter) ?? false
         erosionEvent = try container.decodeIfPresent(String.self, forKey: .erosionEvent)
+        grantsItems = try container.decodeIfPresent([String].self, forKey: .grantsItems) ?? []
         revealsFactIds = try container.decodeIfPresent([String].self, forKey: .revealsFactIds) ?? []
     }
 
@@ -244,12 +248,13 @@ public struct SceneAction: Codable, Sendable, Equatable, Identifiable {
         try container.encodeIfPresent(nextSceneId, forKey: .nextSceneId)
         try container.encode(completesChapter, forKey: .completesChapter)
         try container.encodeIfPresent(erosionEvent, forKey: .erosionEvent)
+        try container.encode(grantsItems, forKey: .grantsItems)
         try container.encode(revealsFactIds, forKey: .revealsFactIds)
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, title, resultText, requiresFlags, hiddenIfFlags, setsFlags
-        case nextSceneId, completesChapter, erosionEvent, revealsFactIds
+        case nextSceneId, completesChapter, erosionEvent, grantsItems, revealsFactIds
     }
 }
 
@@ -260,6 +265,52 @@ public struct SceneDefinition: Codable, Sendable, Equatable, Identifiable {
     public var narration: [String]
     public var hotspots: [HotspotDefinition]
     public var actions: [SceneAction]
+    /// 本場可嘗試的地方＋東西讀取。條件不足則中斷。
+    public var recordIds: [String]
+
+    public init(
+        id: String,
+        title: String,
+        locationId: String,
+        narration: [String],
+        hotspots: [HotspotDefinition],
+        actions: [SceneAction],
+        recordIds: [String] = []
+    ) {
+        self.id = id
+        self.title = title
+        self.locationId = locationId
+        self.narration = narration
+        self.hotspots = hotspots
+        self.actions = actions
+        self.recordIds = recordIds
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        locationId = try container.decode(String.self, forKey: .locationId)
+        narration = try container.decode([String].self, forKey: .narration)
+        hotspots = try container.decode([HotspotDefinition].self, forKey: .hotspots)
+        actions = try container.decode([SceneAction].self, forKey: .actions)
+        recordIds = try container.decodeIfPresent([String].self, forKey: .recordIds) ?? []
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(title, forKey: .title)
+        try container.encode(locationId, forKey: .locationId)
+        try container.encode(narration, forKey: .narration)
+        try container.encode(hotspots, forKey: .hotspots)
+        try container.encode(actions, forKey: .actions)
+        try container.encode(recordIds, forKey: .recordIds)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, title, locationId, narration, hotspots, actions, recordIds
+    }
 }
 
 public struct ScriptPack: Codable, Sendable, Equatable, Identifiable {

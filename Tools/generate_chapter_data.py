@@ -94,14 +94,14 @@ def chapter_record(index: int) -> dict:
     else:
         outline_status = ""
 
-    if index in (0, 1):
+    if index <= 5:
         content_status = "draft"
         body_access = "draft"
         playable_state = "playable"
         script_id = f"v1.script.ch{index:03d}"
         source = "月矢：第八石柱 Ch.00～Ch.05 底稿.docx"
         notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
-    elif 2 <= index <= 25:
+    elif 6 <= index <= 25:
         content_status = "draft"
         body_access = "draft"
         playable_state = "indexedNotInteractive"
@@ -136,7 +136,7 @@ def chapter_record(index: int) -> dict:
         outline_core = []
 
     beats = []
-    if index in (0, 1):
+    if index <= 5:
         beats = [{"id": f"{chapter_id}.beat.start", "summary": title}]
 
     return {
@@ -176,6 +176,11 @@ def pack_for(index: int) -> dict:
             "modernAffiliation": None,
         }
     ]
+    interactive = False
+    status_note = "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。"
+    if 2 <= index <= 5:
+        interactive = True
+        status_note = "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。"
     if index == 2:
         items = [
             {
@@ -206,6 +211,36 @@ def pack_for(index: int) -> dict:
                 "characterVisible": True,
             }
         ]
+    if index == 5:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch005.giantWreck",
+                "arcId": "v1.arc.02",
+                "displayName": "巨型機械殘骸",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch005.wreckMarks",
+                "placeId": "place.ch005.giantWreck",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "那些刻痕深淺相近……", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["看不懂，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
     if index == 13:
         items = [
             {
@@ -219,8 +254,8 @@ def pack_for(index: int) -> dict:
         "id": f"v1.pack.ch{index:03d}",
         "chapterId": chapter_id,
         "formatVersion": 1,
-        "interactive": False,
-        "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+        "interactive": interactive,
+        "statusNote": status_note,
         "locations": locations,
         "items": items,
         "records": records,
@@ -338,6 +373,139 @@ def main() -> None:
                 "knownBy": ["char.lulunarde"],
                 "revealFlag": "ch02.luluSawEyes",
                 "text": "那雙眼睛是蒼藍色。",
+            },
+            {
+                "id": "fact.character.girlInCrystal",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada"],
+                "revealFlag": None,
+                "text": "晶柱裡困著一名長著棕色貓耳的少女。",
+            },
+            {
+                "id": "fact.character.foundPendant",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada"],
+                "revealFlag": None,
+                "text": "晶柱底部挖出一枚淡藍色晶石吊墜。",
+            },
+            {
+                "id": "fact.character.moonStoneNamed",
+                "layer": "character",
+                "knownBy": ["char.lulunarde"],
+                "revealFlag": None,
+                "text": "她稱那枚吊墜為月之石，並說是導師送給她的。",
+            },
+            {
+                "id": "fact.character.luluName",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada"],
+                "revealFlag": None,
+                "text": "她自稱露露納德，大家都叫她露露。",
+            },
+            {
+                "id": "fact.character.luluPaleLight",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada"],
+                "revealFlag": None,
+                "text": "晶體微光能穿過她的髮梢與指尖。她本人毫無察覺。",
+            },
+            {
+                "id": "fact.character.luluSawMetalFinger",
+                "layer": "character",
+                "knownBy": ["char.lulunarde"],
+                "revealFlag": None,
+                "text": "她看見右手食指已成金屬。",
+            },
+            {
+                "id": "fact.character.leftHanded",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "左手比右手更順。",
+            },
+            {
+                "id": "fact.character.redTrail",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "甩動右手時，金屬食指拉出一道猩紅軌跡，隨後隱沒。",
+            },
+            {
+                "id": "fact.character.rememberedName",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": "ch03.rememberedName",
+                "text": "想起的名字是希拉達・奧克托。其餘仍是空白。",
+            },
+            {
+                "id": "fact.character.luluNoHunger",
+                "layer": "character",
+                "knownBy": ["char.unknownTraveler", "char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "露露從脫困到現在，一次也沒有提過餓。",
+            },
+            {
+                "id": "fact.character.silentWaste",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "荒原太安靜。沒有蟲子，沒有鳥，也沒有獵食者的動靜。",
+            },
+            {
+                "id": "fact.character.jessicaName",
+                "layer": "character",
+                "knownBy": ["char.lulunarde", "char.shirada"],
+                "revealFlag": None,
+                "text": "她想起一個名字：傑西卡。她看不見那張臉，也聽不清聲音。",
+            },
+            {
+                "id": "fact.character.blueFruit",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "齒輪陰影下有一串藍色果實。看不見根系。能不能吃，仍不確定。",
+            },
+            {
+                "id": "fact.character.distantLamp",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "觸碰藍色果實之後，遠方有一盞燈亮了。",
+            },
+            {
+                "id": "fact.character.fruitWithered",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "被觸碰過的藍色果實失去藍光，表皮向內塌陷。",
+            },
+            {
+                "id": "fact.character.moonUnmoved",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "走了很遠，月亮仍停在相同高度。",
+            },
+            {
+                "id": "fact.character.halfEmblem",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "殘骸裡有半截徽記。其餘被鏽蝕吞沒，想不起來。",
+            },
+            {
+                "id": "fact.character.wreckResonance",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "靠近駕駛位後，右手發熱，指示燈亮起一瞬綠光。關係仍不清楚。",
+            },
+            {
+                "id": "fact.character.movingLight",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "廢棄村莊深處，一點燈光正在移動。",
             },
         ],
         "characters": [

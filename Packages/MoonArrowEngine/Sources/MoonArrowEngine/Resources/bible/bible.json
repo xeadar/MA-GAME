@@ -60,6 +60,197 @@
       ],
       "revealFlag": "ch02.luluSawEyes",
       "text": "那雙眼睛是蒼藍色。"
+    },
+    {
+      "id": "fact.character.girlInCrystal",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶柱裡困著一名長著棕色貓耳的少女。"
+    },
+    {
+      "id": "fact.character.foundPendant",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶柱底部挖出一枚淡藍色晶石吊墜。"
+    },
+    {
+      "id": "fact.character.moonStoneNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她稱那枚吊墜為月之石，並說是導師送給她的。"
+    },
+    {
+      "id": "fact.character.luluName",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "她自稱露露納德，大家都叫她露露。"
+    },
+    {
+      "id": "fact.character.luluPaleLight",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶體微光能穿過她的髮梢與指尖。她本人毫無察覺。"
+    },
+    {
+      "id": "fact.character.luluSawMetalFinger",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她看見右手食指已成金屬。"
+    },
+    {
+      "id": "fact.character.leftHanded",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "左手比右手更順。"
+    },
+    {
+      "id": "fact.character.redTrail",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "甩動右手時，金屬食指拉出一道猩紅軌跡，隨後隱沒。"
+    },
+    {
+      "id": "fact.character.rememberedName",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": "ch03.rememberedName",
+      "text": "想起的名字是希拉達・奧克托。其餘仍是空白。"
+    },
+    {
+      "id": "fact.character.luluNoHunger",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "露露從脫困到現在，一次也沒有提過餓。"
+    },
+    {
+      "id": "fact.character.silentWaste",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "荒原太安靜。沒有蟲子，沒有鳥，也沒有獵食者的動靜。"
+    },
+    {
+      "id": "fact.character.jessicaName",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "她想起一個名字：傑西卡。她看不見那張臉，也聽不清聲音。"
+    },
+    {
+      "id": "fact.character.blueFruit",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "齒輪陰影下有一串藍色果實。看不見根系。能不能吃，仍不確定。"
+    },
+    {
+      "id": "fact.character.distantLamp",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "觸碰藍色果實之後，遠方有一盞燈亮了。"
+    },
+    {
+      "id": "fact.character.fruitWithered",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "被觸碰過的藍色果實失去藍光，表皮向內塌陷。"
+    },
+    {
+      "id": "fact.character.moonUnmoved",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "走了很遠，月亮仍停在相同高度。"
+    },
+    {
+      "id": "fact.character.halfEmblem",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "殘骸裡有半截徽記。其餘被鏽蝕吞沒，想不起來。"
+    },
+    {
+      "id": "fact.character.wreckResonance",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "靠近駕駛位後，右手發熱，指示燈亮起一瞬綠光。關係仍不清楚。"
+    },
+    {
+      "id": "fact.character.movingLight",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "廢棄村莊深處，一點燈光正在移動。"
     }
   ],
   "characters": [
