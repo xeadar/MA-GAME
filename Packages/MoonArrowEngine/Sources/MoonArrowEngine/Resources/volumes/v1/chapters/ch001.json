@@ -1,0 +1,29 @@
+{
+  "id": "v1.ch001",
+  "volumeId": "v1",
+  "index": 1,
+  "arcId": "v1.arc.01",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "甦醒",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.00～Ch.05 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch001.beat.start",
+      "summary": "甦醒"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch001",
+  "outlineCore": [
+    "自金色繭體甦醒。",
+    "完全失去過去記憶。",
+    "穿越死亡骨原。",
+    "求救聲引向鏡壁。",
+    "右手食指月蝕化。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "v1.ch005",
+  "volumeId": "v1",
+  "index": 5,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "遠方的燈火",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "indexedNotInteractive",
+  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [
+    "月蝕短暫緩解飢餓。",
+    "發現月亮位置不變。",
+    "發現巨型機械生命殘骸。"
+  ],
+  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+}

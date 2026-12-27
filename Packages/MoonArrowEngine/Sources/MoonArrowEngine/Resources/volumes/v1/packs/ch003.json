@@ -1,0 +1,36 @@
+{
+  "id": "v1.pack.ch003",
+  "chapterId": "v1.ch003",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch003.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "不知道先生",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch003.outline.1",
+      "summary": "研究月蝕與鏡片。"
+    },
+    {
+      "id": "v1.ch003.outline.2",
+      "summary": "確認慣用左手。"
+    },
+    {
+      "id": "v1.ch003.outline.3",
+      "summary": "月蝕首次讀取記憶殘像。"
+    },
+    {
+      "id": "v1.ch003.outline.4",
+      "summary": "想起完整姓名。"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "id": "v1.script.ch001",
+  "chapterId": "v1.ch001",
+  "startSceneId": "scene.ch001.cocoon",
+  "locations": [
+    {
+      "id": "place.ch001.void",
+      "arcId": "v1.arc.01",
+      "displayName": "虛無",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch001.bonePlain",
+      "arcId": "v1.arc.01",
+      "displayName": "骨原",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch001.cliff",
+      "arcId": "v1.arc.01",
+      "displayName": "峭壁前",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch001.mirrorWall",
+      "arcId": "v1.arc.01",
+      "displayName": "鏡壁",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [
+    {
+      "id": "scene.ch001.cocoon",
+      "title": "甦醒",
+      "locationId": "place.ch001.void",
+      "narration": [
+        "躁動。",
+        "嘈雜。",
+        "無數模糊的囈語如潮水般從意識的最深處湧現，尖銳地撕扯著感知。",
+        "他不知自己沉睡了多久，甚至遺忘了自己是誰。",
+        "當意識重新聚焦，他感到自己正漂浮在虛無之中。四周是一片深邃的湛藍，沒有天空，沒有大地，更沒有生命的痕跡。",
+        "道道半透明的黃綠色光帶緩緩環繞著他旋轉，而在更深處，無數赤紅色光流如同活物般穿梭，反覆貫穿他的軀體。",
+        "不知過了多久，赤紅光流漸次消散。環繞身側的黃綠色光帶開始收縮，最終凝結成實質般的金屬光澤，將他嚴絲合縫地包裹。",
+        "忽然，金色的繭體輕顫了一下。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch001.lightBands",
+          "name": "黃綠色光帶",
+          "inspectText": "光帶收縮後凝成金屬光澤，將身體包裹。除此之外，想不起更多。",
+          "journalTitle": "繭中光帶",
+          "journalBody": "黃綠色光帶環繞，其後凝成金屬光澤。名字與來處仍是空白。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawCocoon"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": ["fact.character.noMemory"]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch001.wake",
+          "title": "睜開眼",
+          "resultText": "一股刺鼻的、令人作嘔的腐臭味率先侵入鼻腔。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.awake"],
+          "nextSceneId": "scene.ch001.bonePlain",
+          "completesChapter": false,
+          "erosionEvent": null
+        }
+      ]
+    },
+    {
+      "id": "scene.ch001.bonePlain",
+      "title": "骨原",
+      "locationId": "place.ch001.bonePlain",
+      "narration": [
+        "睜開眼時，銀髮濕漉漉地貼在額前。幾滴水沿著髮梢落進骸骨縫隙，發出空洞的輕響。",
+        "掌下不是泥土，而是一層碎裂的骨片。",
+        "更遠處，森白骸骨堆過幾株枯木根部，濁水正沿著骨堆低處緩慢流動。",
+        "名字、來處、醒來以前的事，全是空白。",
+        "胃部忽然抽緊。",
+        "「餓。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch001.bones",
+          "name": "碎裂骨片",
+          "inspectText": "掌下是碎裂的骨片。有些骨頭已經風化，有些仍黏著發黑的血肉。",
+          "journalTitle": "骨原",
+          "journalBody": "醒來時身在骨原。掌下是碎裂骨片，遠處骸骨成堆。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawBones"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        },
+        {
+          "id": "hotspot.ch001.hands",
+          "name": "自己的雙手",
+          "inspectText": "雙手蒼白、修長，力量感隱藏在皮膚之下，卻陌生得彷彿不屬於自己。名字。記憶。過去。皆如幻影般消散。",
+          "journalTitle": "空白",
+          "journalBody": "名字、記憶、過去，皆想不起來。只剩飢餓。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.checkedHands"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": ["fact.character.noMemory"]
+        },
+        {
+          "id": "hotspot.ch001.metalScraps",
+          "name": "發黑金屬殘片",
+          "inspectText": "撥開骨屑，下方壓著幾塊發黑的金屬殘片。先前包裹身體的黃綠光帶早已消失，衣料上只剩尚未乾透的水痕。",
+          "journalTitle": "金屬殘片",
+          "journalBody": "骨堆下壓著發黑的金屬殘片。光帶已消失。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawMetal"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        },
+        {
+          "id": "hotspot.ch001.beast",
+          "name": "高空巨影",
+          "inspectText": "一頭形似鷹隼的巨獸沿骨原盤旋。雙翼轉向時，翼根掠過一道不似羽毛的冷光。",
+          "journalTitle": "高空巨獸",
+          "journalBody": "巨獸在骨原上空盤旋搜尋。鳴叫退向遠方後才敢起身。",
+          "requiresFlags": ["ch001.hidFromBeast"],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawBeast"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch001.hide",
+          "title": "躲進倒扣肋骨",
+          "resultText": "沒有往空曠處跑，而是側身鑽進一副倒扣的巨大肋骨下方，讓交錯的骨架與枯木根部遮住身體。直到鳴叫聲退向遠方，才從骨架下起身。「差一點。」",
+          "requiresFlags": [],
+          "hiddenIfFlags": ["ch001.hidFromBeast"],
+          "setsFlags": ["ch001.hidFromBeast"],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": null
+        },
+        {
+          "id": "action.ch001.walk",
+          "title": "沿遮蔽前行",
+          "resultText": "途中沒有水源，沒有可食用的血肉，頭頂的灰光也始終沒有變化。最後，一堵高聳入雲、怪石嶙峋的峭壁截斷了去路。",
+          "requiresFlags": ["ch001.hidFromBeast"],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.reachedCliff"],
+          "nextSceneId": "scene.ch001.cliff",
+          "completesChapter": false,
+          "erosionEvent": null
+        }
+      ]
+    },
+    {
+      "id": "scene.ch001.cliff",
+      "title": "峭壁",
+      "locationId": "place.ch001.cliff",
+      "narration": [
+        "「到此為止了嗎…？」",
+        "就在話音落下的瞬間，一道聲音毫無預兆地響起。",
+        "「救命…誰來…救救我…！」",
+        "聲音沒有因按住耳廓而減弱。轉過身，遠近也沒有改變。",
+        "四周空無一人，唯有寒風刮過峭壁。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch001.cry",
+          "name": "求救聲",
+          "inspectText": "「救命…誰來…救救我…！」沒有回應。幾息過後，聲音再度響起。來源大致在峭壁。",
+          "journalTitle": "鏡前求救聲",
+          "journalBody": "峭壁前聽見求救聲。看不見呼救的人。其後聲音帶著急促尾音，隨即中斷。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.heardCry"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch001.approachMirror",
+          "title": "走向峭壁",
+          "resultText": "原本怪石嶙峋的峭壁上，不知何時漾開無數面圓形的鏡面。銀色的鏡面大小不一，赤紅色波紋在鏡面深處緩緩蕩漾，映照不出任何倒影。",
+          "requiresFlags": ["ch001.heardCry"],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawMirrors"],
+          "nextSceneId": "scene.ch001.mirrorWall",
+          "completesChapter": false,
+          "erosionEvent": null
+        }
+      ]
+    },
+    {
+      "id": "scene.ch001.mirrorWall",
+      "title": "鏡壁",
+      "locationId": "place.ch001.mirrorWall",
+      "narration": [
+        "銀色的鏡面密密麻麻地鑲嵌在粗糙的岩表上。",
+        "他從地上撿起一截石塊，碰向一片鏡面。石塊前端沒入銀光，又在鬆手後被緩慢推出。",
+        "鏡面不是岩石。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch001.mirrors",
+          "name": "圓形鏡面",
+          "inspectText": "鏡面映照不出任何倒影。石塊前端沒入銀光，鬆手後又被緩慢推出。",
+          "journalTitle": "鏡壁",
+          "journalBody": "峭壁上出現大小不一的銀色鏡面。石塊能沒入，鏡面不是岩石。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.testedMirror"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        },
+        {
+          "id": "hotspot.ch001.finger",
+          "name": "右手食指",
+          "inspectText": "原本的食指已被銀白色結構完全取代。金屬一直延伸至食指根部，與掌指關節邊緣的血肉咬合在一起。幾道赤紅微光藏在關節縫隙裡，隨著脈搏明滅。那不是套在外面的鎧甲。它已經成了右手的一部分。",
+          "journalTitle": "右手食指",
+          "journalBody": "觸碰鏡面之後，右手食指被銀白結構取代。關節縫隙裡有赤紅微光。疼痛沿著指節向內切割。",
+          "requiresFlags": ["ch001.touchedMirror"],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.sawMetalFinger"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch001.touchMirror",
+          "title": "以右手食指觸碰鏡面",
+          "resultText": "左手留在身側，抬起用來試險的右手。食指碰上鏡面的瞬間，冰冷的銀光吞沒了指尖。無數面水鏡同時崩碎。碎石落下時，側向衝出，翻進岩脊後方。震動平息後，一股灼痛陡然從右手食指內部炸開。",
+          "requiresFlags": ["ch001.testedMirror"],
+          "hiddenIfFlags": ["ch001.touchedMirror"],
+          "setsFlags": ["ch001.touchedMirror", "weapon.form.moonEclipse.fragment"],
+          "nextSceneId": null,
+          "completesChapter": false,
+          "erosionEvent": "ch01.indexFingerMetalized"
+        },
+        {
+          "id": "action.ch001.finish",
+          "title": "結束本章",
+          "resultText": "銀白金屬取代了右手食指。",
+          "requiresFlags": ["ch001.touchedMirror"],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch001.completed"],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null
+        }
+      ]
+    }
+  ]
+}

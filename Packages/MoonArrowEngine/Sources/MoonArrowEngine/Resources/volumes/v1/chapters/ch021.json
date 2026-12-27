@@ -1,0 +1,21 @@
+{
+  "id": "v1.ch021",
+  "volumeId": "v1",
+  "index": 21,
+  "arcId": "v1.arc.03",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "裂杯",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "indexedNotInteractive",
+  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [
+    "南門進入瓦爾贊。",
+    "裂杯酒館落腳。"
+  ],
+  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+}

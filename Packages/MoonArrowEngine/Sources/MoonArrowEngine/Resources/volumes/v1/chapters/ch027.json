@@ -1,0 +1,18 @@
+{
+  "id": "v1.ch027",
+  "volumeId": "v1",
+  "index": 27,
+  "arcId": "v1.arc.03",
+  "gameSectionId": null,
+  "titleFromOutline": "補路",
+  "outlineRecordStatus": "進行中",
+  "contentStatus": "draft",
+  "bodyAccess": "unavailable",
+  "playableState": "bodyUnavailable",
+  "sourceRef": "第一卷_總綱",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [],
+  "notes": "總綱有進度標記，本輪指定路徑未取得正文。不補正文，不假裝可玩。"
+}

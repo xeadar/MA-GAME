@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch009",
+  "chapterId": "v1.ch009",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch009.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "巡檢完成",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch009.outline.1",
+      "summary": "首次遭遇人形機械生命。"
+    },
+    {
+      "id": "v1.ch009.outline.2",
+      "summary": "巡檢員按下失效的「巡檢完成」按鍵。"
+    }
+  ]
+}

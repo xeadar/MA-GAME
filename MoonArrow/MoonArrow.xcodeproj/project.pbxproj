@@ -1,0 +1,385 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		72B79999F6A197CD147124DE /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D62DCDAABC80718E8B852B2 /* AppModel.swift */; };
+		8A553375D7CE91A278D08B80 /* MoonArrowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BB90A5D573EDE8260AB699D /* MoonArrowApp.swift */; };
+		96AB659DD178713473C423FE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427A88D92F46CCC1138AB6AE /* RootView.swift */; };
+		B630BA26C2860D064C516472 /* MoonArrowEngine in Frameworks */ = {isa = PBXBuildFile; productRef = C1EA1E10869F4974AAD89DBF /* MoonArrowEngine */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1BB90A5D573EDE8260AB699D /* MoonArrowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonArrowApp.swift; sourceTree = "<group>"; };
+		427A88D92F46CCC1138AB6AE /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		635D680DDA164DF16AB76F55 /* MoonArrowEngine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MoonArrowEngine; path = ../Packages/MoonArrowEngine; sourceTree = SOURCE_ROOT; };
+		9D62DCDAABC80718E8B852B2 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A20810F4E6580A4C08255543 /* MoonArrow.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoonArrow.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		985641FB88636D2C97713462 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B630BA26C2860D064C516472 /* MoonArrowEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3CA18529601D47CE7EF84495 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4506EB463C32EDEDD3302E1B /* MoonArrow */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4506EB463C32EDEDD3302E1B /* MoonArrow */ = {
+			isa = PBXGroup;
+			children = (
+				9D62DCDAABC80718E8B852B2 /* AppModel.swift */,
+				1BB90A5D573EDE8260AB699D /* MoonArrowApp.swift */,
+				427A88D92F46CCC1138AB6AE /* RootView.swift */,
+			);
+			path = MoonArrow;
+			sourceTree = "<group>";
+		};
+		45690D1DE03A36212E2D1E38 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				635D680DDA164DF16AB76F55 /* MoonArrowEngine */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		558209F64974E1AFC485C3BF /* MA-GAME */ = {
+			isa = PBXGroup;
+			children = (
+				3CA18529601D47CE7EF84495 /* App */,
+			);
+			name = "MA-GAME";
+			path = ..;
+			sourceTree = "<group>";
+		};
+		CA4EBDAAAB8767031832FC76 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A20810F4E6580A4C08255543 /* MoonArrow.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		ED3127D6E881A5302DF79CE8 = {
+			isa = PBXGroup;
+			children = (
+				558209F64974E1AFC485C3BF /* MA-GAME */,
+				45690D1DE03A36212E2D1E38 /* Packages */,
+				CA4EBDAAAB8767031832FC76 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		ADF1466A369E7CB827A04287 /* MoonArrow */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8782837EC9B13742831010D4 /* Build configuration list for PBXNativeTarget "MoonArrow" */;
+			buildPhases = (
+				57A8A797D482E6FC67FB8B17 /* Sources */,
+				B0583D642492F746A3264B6E /* Copy GameData */,
+				985641FB88636D2C97713462 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoonArrow;
+			packageProductDependencies = (
+				C1EA1E10869F4974AAD89DBF /* MoonArrowEngine */,
+			);
+			productName = MoonArrow;
+			productReference = A20810F4E6580A4C08255543 /* MoonArrow.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		87228871AFE40AE5EF7A0D42 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 647AF75A6B793C54BCE775C8 /* Build configuration list for PBXProject "MoonArrow" */;
+			developmentRegion = "zh-Hant";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hant",
+			);
+			mainGroup = ED3127D6E881A5302DF79CE8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				95486ACCF7C1E3526FAA3237 /* XCLocalSwiftPackageReference "../Packages/MoonArrowEngine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CA4EBDAAAB8767031832FC76 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ADF1466A369E7CB827A04287 /* MoonArrow */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B0583D642492F746A3264B6E /* Copy GameData */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy GameData";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "SRC=\"${SRCROOT}/../Packages/MoonArrowEngine/Sources/MoonArrowEngine/Resources\"\nAPP=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}\"\nrm -rf \"$APP/GameData\" \"$APP/Resources\"\nmkdir -p \"$APP/GameData\"\ncp -R \"$SRC/.\" \"$APP/GameData/\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		57A8A797D482E6FC67FB8B17 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72B79999F6A197CD147124DE /* AppModel.swift in Sources */,
+				8A553375D7CE91A278D08B80 /* MoonArrowApp.swift in Sources */,
+				96AB659DD178713473C423FE /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F40EDA21DC6C296C2B389EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		65A30191B026FF8CA86D02D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6F4426A13C45E10D75C976E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "月矢";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.adventure-games";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.magame.MoonArrow;
+				PRODUCT_NAME = MoonArrow;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8032718B405132A119D8349B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "月矢";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.adventure-games";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.magame.MoonArrow;
+				PRODUCT_NAME = MoonArrow;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		647AF75A6B793C54BCE775C8 /* Build configuration list for PBXProject "MoonArrow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0F40EDA21DC6C296C2B389EF /* Debug */,
+				65A30191B026FF8CA86D02D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8782837EC9B13742831010D4 /* Build configuration list for PBXNativeTarget "MoonArrow" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8032718B405132A119D8349B /* Debug */,
+				6F4426A13C45E10D75C976E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		95486ACCF7C1E3526FAA3237 /* XCLocalSwiftPackageReference "../Packages/MoonArrowEngine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/MoonArrowEngine;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C1EA1E10869F4974AAD89DBF /* MoonArrowEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MoonArrowEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 87228871AFE40AE5EF7A0D42 /* Project object */;
+}

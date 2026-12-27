@@ -1,0 +1,18 @@
+{
+  "id": "v1.ch032",
+  "volumeId": "v1",
+  "index": 32,
+  "arcId": "v1.arc.03",
+  "gameSectionId": null,
+  "titleFromOutline": "守關者",
+  "outlineRecordStatus": "綱要規劃",
+  "contentStatus": "outline",
+  "bodyAccess": "outlineOnly",
+  "playableState": "outlineSlot",
+  "sourceRef": "第一卷_總綱",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [],
+  "notes": "僅綱要槽。不寫成可玩劇本。"
+}

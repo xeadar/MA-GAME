@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch022",
+  "chapterId": "v1.ch022",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch022.indexed",
+      "arcId": "v1.arc.03",
+      "displayName": "缺失的一角",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch022.outline.1",
+      "summary": "查驗月之石。"
+    },
+    {
+      "id": "v1.ch022.outline.2",
+      "summary": "月之石可保存陣式結構。"
+    }
+  ]
+}

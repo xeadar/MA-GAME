@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch020",
+  "chapterId": "v1.ch020",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch020.indexed",
+      "arcId": "v1.arc.03",
+      "displayName": "懸賞榜",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch020.outline.1",
+      "summary": "抵達瓦爾贊南門。"
+    },
+    {
+      "id": "v1.ch020.outline.2",
+      "summary": "以灰布遮住機械化的食指與中指。"
+    }
+  ]
+}

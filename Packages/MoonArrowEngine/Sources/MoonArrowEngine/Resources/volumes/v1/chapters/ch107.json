@@ -1,0 +1,18 @@
+{
+  "id": "v1.ch107",
+  "volumeId": "v1",
+  "index": 107,
+  "arcId": "v1.arc.06",
+  "gameSectionId": null,
+  "titleFromOutline": "月瞳",
+  "outlineRecordStatus": "綱要規劃",
+  "contentStatus": "outline",
+  "bodyAccess": "outlineOnly",
+  "playableState": "outlineSlot",
+  "sourceRef": "第一卷_總綱",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [],
+  "notes": "僅綱要槽。不寫成可玩劇本。"
+}

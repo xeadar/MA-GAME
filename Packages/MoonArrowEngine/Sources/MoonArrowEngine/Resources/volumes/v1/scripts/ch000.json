@@ -1,0 +1,114 @@
+{
+  "id": "v1.script.ch000",
+  "chapterId": "v1.ch000",
+  "startSceneId": "scene.ch000.wedge",
+  "locations": [
+    {
+      "id": "place.ch000.wedge",
+      "arcId": "v1.arc.01",
+      "displayName": "楔子",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch000.front",
+      "arcId": "v1.arc.01",
+      "displayName": "卷首",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [
+    {
+      "id": "scene.ch000.wedge",
+      "title": "楔子",
+      "locationId": "place.ch000.wedge",
+      "narration": [
+        "未知，即是恐怖。",
+        "當文明彼此相遇時，戰爭便不再需要理由。",
+        "紛爭從來不是善惡的對立，而是不同生命對生存的爭奪。",
+        "當第八根石柱自黑暗中甦醒時，沒有人知道，那究竟是毀滅的開端，還是文明的重生。",
+        "一段被埋藏的歷史，也再次開始轉動。",
+        "當那些能夠剝奪載體的存在接連降臨大陸時，所有生命都開始發生無法解釋的變化。",
+        "他們窮盡一生追逐自由，最後卻發現，自由本身也是囚籠。",
+        "而囚籠之外，還有更浩瀚的黑暗。",
+        "當生命試圖跨越自身的極限時，代價便已悄然降臨。",
+        "月，是光陰流逝，亦是歲月沉澱。",
+        "矢，是貫穿命運的軌跡。",
+        "月矢——",
+        "劃破未知的第一道鋒芒。",
+        "「生命不對等。」",
+        "「我就殺死生命。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch000.eighthPillar",
+          "name": "甦醒的石柱",
+          "inspectText": "當第八根石柱自黑暗中甦醒時，沒有人知道，那究竟是毀滅的開端，還是文明的重生。",
+          "journalTitle": "第八根石柱",
+          "journalBody": "楔子寫道：當第八根石柱自黑暗中甦醒時，沒有人知道，那究竟是毀滅的開端，還是文明的重生。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch000.sawPillar"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch000.toFront",
+          "title": "讀卷首",
+          "resultText": "卷首只留下石碑殘文。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [],
+          "nextSceneId": "scene.ch000.front",
+          "completesChapter": false,
+          "erosionEvent": null
+        }
+      ]
+    },
+    {
+      "id": "scene.ch000.front",
+      "title": "卷首",
+      "locationId": "place.ch000.front",
+      "narration": [
+        "【石柱記錄歷史。】",
+        "【而歷史從不說謊。】",
+        "【至少所有人都這麼認為。】",
+        "—無名石碑殘文。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch000.stele",
+          "name": "無名石碑殘文",
+          "inspectText": "殘文只留下三句。其後沒有更多可讀內容。",
+          "journalTitle": "無名石碑殘文",
+          "journalBody": "【石柱記錄歷史。】【而歷史從不說謊。】【至少所有人都這麼認為。】",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch000.readStele"],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch000.finish",
+          "title": "進入甦醒",
+          "resultText": "楔子至此結束。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": ["ch000.completed"],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null
+        }
+      ]
+    }
+  ]
+}

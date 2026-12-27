@@ -1,0 +1,32 @@
+{
+  "id": "v1.pack.ch012",
+  "chapterId": "v1.ch012",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch012.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "暴雨",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch012.outline.1",
+      "summary": "破開局部鏡界通道。"
+    },
+    {
+      "id": "v1.ch012.outline.2",
+      "summary": "右手新增金屬中指。"
+    },
+    {
+      "id": "v1.ch012.outline.3",
+      "summary": "暴雨降臨。"
+    }
+  ]
+}

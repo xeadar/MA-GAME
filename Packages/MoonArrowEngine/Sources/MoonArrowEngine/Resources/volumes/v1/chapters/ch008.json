@@ -1,0 +1,22 @@
+{
+  "id": "v1.ch008",
+  "volumeId": "v1",
+  "index": 8,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "天空裡沒有月亮",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "indexedNotInteractive",
+  "sourceRef": "第一卷_總綱；對應底稿僅作脈絡",
+  "unlockFlags": [],
+  "beats": [],
+  "playableScriptPackId": null,
+  "outlineCore": [
+    "抵達第一文明觀測塔。",
+    "發現編號30101的金屬徽章。",
+    "看見沒有月亮的天空與懸浮神庭。"
+  ],
+  "notes": "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+}

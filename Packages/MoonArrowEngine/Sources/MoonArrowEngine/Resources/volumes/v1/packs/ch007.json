@@ -1,0 +1,28 @@
+{
+  "id": "v1.pack.ch007",
+  "chapterId": "v1.ch007",
+  "formatVersion": 1,
+  "interactive": false,
+  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "locations": [
+    {
+      "id": "place.ch007.indexed",
+      "arcId": "v1.arc.02",
+      "displayName": "最後的石碑",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [],
+  "records": [],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch007.outline.1",
+      "summary": "清理被黃沙掩埋的碑文。"
+    },
+    {
+      "id": "v1.ch007.outline.2",
+      "summary": "讀出第一句未知古文。"
+    }
+  ]
+}
