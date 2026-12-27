@@ -1,0 +1,357 @@
+{
+  "id": "v1.script.ch015",
+  "chapterId": "v1.ch015",
+  "startSceneId": "scene.ch015.leavePavilion",
+  "locations": [
+    {
+      "id": "place.ch015.oldRoad",
+      "arcId": "v1.arc.02",
+      "displayName": "雨後舊道",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch015.approach",
+      "arcId": "v1.arc.02",
+      "displayName": "裂痕關外圍殘牆",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch015.giantGate",
+      "arcId": "v1.arc.02",
+      "displayName": "裂痕關坍塌巨門",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch015.mapRecall",
+      "placeId": "place.ch014.pavilion",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "平台、霧海、對岸斷崖。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "離開石亭後，讀取條件不足"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch015.leavePavilion",
+      "title": "雨後舊道",
+      "locationId": "place.ch015.oldRoad",
+      "narration": [
+        "雨過之後，黑岩泛著冷冽濕光。半塌石亭很快被拋在身後。",
+        "蛋形物依舊安靜。灰白外殼被天光照亮，邊緣泛著一層很淡的冷色。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch015.lookBack",
+          "name": "回望石亭",
+          "inspectText": "她回頭看了一眼。石亭裡被雨水沖花的方位圖已經看不清。她收回視線，抱著蛋形物繼續往前。",
+          "journalTitle": "方位圖看不清了",
+          "journalBody": "離開石亭後，石板上的方位圖已被雨水沖花。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.lookedBack"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch015.twistedStake",
+          "name": "新近扭曲的金屬樁",
+          "inspectText": "舊道短暫收窄。一根金屬樁中段有被向外折扭的痕跡，折口邊緣殘留向外翻起的毛刺。旁邊黑岩有刮痕，雨水還沒完全沖掉碎屑。鏽層裂開處露出更亮的金屬。幾粒細屑仍卡在樁與岩的接縫裡。",
+          "journalTitle": "新近的刮痕",
+          "journalBody": "金屬樁被向外折扭，旁邊有刮痕與未沖走的碎屑。痕跡看起來不久。是誰留下的，仍不知道。",
+          "requiresFlags": [
+            "ch015.lookedBack"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.sawStake"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.recentMarks"
+          ]
+        },
+        {
+          "id": "hotspot.ch015.fogFriction",
+          "name": "霧下的輕微摩擦",
+          "inspectText": "她剛要開口，斷崖下方迷霧裡忽然傳來一聲極輕的摩擦，像什麼東西擦過濕冷岩面。兩人同時安靜。水珠落下後，那道聲音沒有再出現。抬手示意她先別出聲。霧面始終看不見更深處。「走。」",
+          "journalTitle": "霧下有聲音",
+          "journalBody": "迷霧下傳來極輕摩擦，隨後不再出現。霧下是什麼，看不見。",
+          "requiresFlags": [
+            "ch015.sawStake"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.heardFriction"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.fogFriction"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch015.toApproach",
+          "title": "繼續向前",
+          "resultText": "舊道逐漸離開貼崖窄處，路面變寬。石階連成能供多人並行的道路。前方牆影已經高過兩人身形。",
+          "requiresFlags": [
+            "ch015.heardFriction"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.roadWidened"
+          ],
+          "nextSceneId": "scene.ch015.approach",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch015.mapRecall"
+      ]
+    },
+    {
+      "id": "scene.ch015.approach",
+      "title": "多層修補的殘牆",
+      "locationId": "place.ch015.approach",
+      "narration": [
+        "兩側開始出現厚重牆基。有些早已塌成黑石堆，有些又被更深色石材與金屬樁重新壓住。",
+        "新舊石料的接縫彼此錯開。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch015.repairLayers",
+          "name": "不同時代的修補層",
+          "inspectText": "最底層石材已被雨水磨白，上方補強石切面仍清楚。幾根金屬樁穿過更早的補強層，斜嵌進下方牆基。她的目光始終落在越來越清楚的牆影上。",
+          "journalTitle": "塌了又修",
+          "journalBody": "殘牆有多層修補。不同時代的石料與金屬樁疊在一起。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.sawRepairs"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.repairLayers"
+          ]
+        },
+        {
+          "id": "hotspot.ch015.nameGate",
+          "name": "裂痕關",
+          "inspectText": "斷裂高台、橫倒石梁、半掩門柱與向兩側延伸的殘牆逐漸分開層次。她忽然停下：「裂痕關……」又更慢地念了一遍。嘴唇動了兩次，始終沒有下一個音節。她按住額角。名字仍在，再往後只剩空白。「不知道為什麼……可是這裡應該叫這個名字。」「本姑娘應該知道更多才對……可是想不起來。」",
+          "journalTitle": "她叫出裂痕關",
+          "journalBody": "她無意識叫出裂痕關。為什麼叫這個名字、以前有沒有來過，她想不起來。",
+          "requiresFlags": [
+            "ch015.sawRepairs"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.heardName"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.crackPassNamed"
+          ]
+        },
+        {
+          "id": "hotspot.ch015.placeAndThing",
+          "name": "地方，還要有東西",
+          "inspectText": "想起石亭裡月之石曾浮起銀紋。問她月之石裡的記錄能不能看。她摸了摸吊墜。月之石安靜貼在衣襟上，沒有銀紋，也沒有亮起。「記錄不是不能看……只是要有地方……還要有東西。」等著。她說：「想不起來。」又低聲念了「地方……」「東西……」第二個詞之後便沒有了。最後鬆開月之石。",
+          "journalTitle": "地方＋東西",
+          "journalBody": "她說記錄不是不能看，只是要有地方，還要有東西。後面想不起來。月之石沒有亮起。",
+          "requiresFlags": [
+            "ch015.heardName"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.heardPlaceThing"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.placeAndThing"
+          ]
+        },
+        {
+          "id": "hotspot.ch015.scorchMarks",
+          "name": "牆基焦痕與擦傷",
+          "inspectText": "牆基下有幾道不大的黑色焦痕，藏在補強石下方。旁邊金屬樁有扭曲與不規則擦傷，凹痕裡卡著淺色石粉。她問是不是被燒過。沒有回答。拂開積水後，水下露出更細痕跡，像尖銳硬物從牆根刮過。",
+          "journalTitle": "焦痕與擦傷",
+          "journalBody": "牆基有焦痕與刮痕。是否被燒過，沒有下結論。",
+          "requiresFlags": [
+            "ch015.heardPlaceThing"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.sawScorch"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.scorchMarks"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch015.toGate",
+          "title": "穿過石梁下的窄縫",
+          "resultText": "石道轉過緩彎，斷裂石梁壓在中央，底部被清出勉強能通過的縫。先俯身穿過。她把蛋形物壓緊，側身鑽過。等她站穩，前方忽然敞開。",
+          "requiresFlags": [
+            "ch015.sawScorch"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.passedBeam"
+          ],
+          "nextSceneId": "scene.ch015.giantGate",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch015.mapRecall"
+      ]
+    },
+    {
+      "id": "scene.ch015.giantGate",
+      "title": "坍塌巨門",
+      "locationId": "place.ch015.giantGate",
+      "narration": [
+        "兩側殘牆向外坍開，露出被灰白天光填滿的空地。風從開闊處迎面吹來。",
+        "一座巨大的關門出現在前方。它比遠處看見時還要大。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch015.gateLook",
+          "name": "巨大關門",
+          "inspectText": "門樓塌去半邊，斷裂石柱斜插在石道兩旁。另一側門柱仍立著。門洞下方沒有完全堵死，坍塌石梁之間被清出一條通路。她仰頭：「這門好大……」",
+          "journalTitle": "坍塌巨門",
+          "journalBody": "前方是坍塌巨門。門洞下仍有清出的通路。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.sawGate"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch015.innerWall",
+          "name": "門後更深的牆影",
+          "inspectText": "最古老石材沉在底部。深色補強層疊在上方。門後道路向內折去。更深處橫著一道較低牆影，沒有外門高大，牆體卻更厚，貼著裂痕邊緣延伸，直到沒入霧裡。",
+          "journalTitle": "更深層防線",
+          "journalBody": "巨門後方還有更低、更厚的牆影。更深之處被斷梁遮住。",
+          "requiresFlags": [
+            "ch015.sawGate"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.sawInnerWall"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.arrivedCrackPass"
+          ]
+        },
+        {
+          "id": "hotspot.ch015.eggQuiet",
+          "name": "安靜的蛋形物",
+          "inspectText": "她把蛋形物又托高一點。灰白外殼仍舊安靜，沒有孵化，也沒有反應。",
+          "journalTitle": "蛋形物沒有反應",
+          "journalBody": "抵達巨門前，蛋形物依舊安靜。沒有反應。",
+          "requiresFlags": [
+            "ch015.sawInnerWall"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.eggQuiet"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch015.finish",
+          "title": "走向門洞",
+          "resultText": "一滴水從門樓缺口落下。收回視線，沿著碎石間清出的通路走向門洞。她抱著蛋形物跟在後面。前方是裂痕關，像另一段路的開始。",
+          "requiresFlags": [
+            "ch015.eggQuiet"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch015.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "id": "v1.script.ch013",
+  "chapterId": "v1.ch013",
+  "startSceneId": "scene.ch013.recessMorning",
+  "locations": [
+    {
+      "id": "place.ch013.rockRecess",
+      "arcId": "v1.arc.02",
+      "displayName": "黑岩凹陷",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch013.oldClimb",
+      "arcId": "v1.arc.02",
+      "displayName": "斷崖上行舊道",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch013.highPlatform",
+      "arcId": "v1.arc.02",
+      "displayName": "裂痕關下方高位平台",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch013.brokenMarks",
+      "placeId": "place.ch013.oldClimb",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "",
+          "missing": true
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "刻線殘缺，讀法沒有浮上來"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch013.recessMorning",
+      "title": "雨勢轉細",
+      "locationId": "place.ch013.rockRecess",
+      "narration": [
+        "雨沒有停，只是從轟然砸落變成細密雨絲。凹陷裡的水已漫過靴底。",
+        "她肩側淡藍流光比暴雨之前淡了許多。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch013.risingWater",
+          "name": "越來越多的積水",
+          "inspectText": "「不知道先生……」「嗯。」「這裡水越來越多了喵……」沒有回答。目光沿著外側岩壁掃過。黑岩仍然濕滑。",
+          "journalTitle": "積水漫過靴底",
+          "journalBody": "凹陷積水上升。外面仍不安全。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawWater"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.oldPath",
+          "name": "不屬於天然岩壁的痕跡",
+          "inspectText": "岩壁高處有削平過的邊角、腐蝕金屬樁，以及一個接一個的落腳位，像一條被歲月啃斷的路。她起初只覺得岩壁亂，看久了也察覺痕跡太整齊。「以前真的有人會走這裡喵……？」一截殘階斜露出來。「上面有路。」「你管那個叫路喵……？」「應該是。」",
+          "journalTitle": "上面有路",
+          "journalBody": "岩壁上有人工落腳位與殘階。判斷上面有路。是否可靠，只說應該是。",
+          "requiresFlags": [
+            "ch013.sawWater"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawOldPath"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.oldClimbPath"
+          ]
+        },
+        {
+          "id": "hotspot.ch013.findEgg",
+          "name": "岩縫裡的灰白物",
+          "inspectText": "她鞋尖碰到積水下的硬物。黑岩縫裡卡著一顆灰白色的東西，只有上半截露出水面，外殼有細密紋路，約半個腦袋大小。她眼睛亮了，立刻蹲下要抱出來，試了幾次紋絲不動。「幫我弄出來喵……」",
+          "journalTitle": "岩縫裡的蛋形物",
+          "journalBody": "岩縫裡有一顆灰白色蛋形物。她想取出，卻搬不動。",
+          "requiresFlags": [
+            "ch013.sawOldPath"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.foundEgg"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eggFound"
+          ]
+        },
+        {
+          "id": "hotspot.ch013.pullEgg",
+          "name": "以金屬雙指取出",
+          "inspectText": "左手扣住弧面用力一拽，沒有動。右手食指與中指抵進石縫。黑岩裂響後，那顆灰白色東西鬆脫滾落，原處留下半圓凹坑。用左手掂量，隨手遞給她。她說好重。平靜看著她：「石頭。」她側頭瞪過來。灰白外殼沒有苔痕、沒有腐蝕，也沒有聲音、沒有熱度。看了一會，仍說：「石頭。」",
+          "journalTitle": "石頭，還是蛋形物",
+          "journalBody": "以金屬雙指取出蛋形物。自己稱它石頭。她堅持那是蛋。外殼沒有聲音，也沒有熱度。物種與來源仍不知道。",
+          "requiresFlags": [
+            "ch013.foundEgg"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.tookEgg"
+          ],
+          "grantsItems": [
+            "item.eggShaped"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eggFound"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch013.startClimb",
+          "title": "沿舊痕往上走",
+          "resultText": "她把蛋形物抱緊。沒有繼續爭論。轉身沿著岩壁舊痕往上走。她跟了上去。",
+          "requiresFlags": [
+            "ch013.tookEgg"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.startedClimb"
+          ],
+          "nextSceneId": "scene.ch013.oldClimb",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch013.oldClimb",
+      "title": "殘破上行舊道",
+      "locationId": "place.ch013.oldClimb",
+      "narration": [
+        "所謂的路，比她想像中還要糟糕。有些只剩半截石階，有些只留下金屬樁，更多地方只剩鑿出的落腳位。",
+        "走得並不快。每到斷口都會先停半息。左手始終貼著岩壁。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch013.brokenSteps",
+          "name": "半截石階",
+          "inspectText": "她問以前的人為什麼把通道修在這種地方。「不知道。」她視線落到外側缺了一大塊的石階。下方沒有地面，只有黑暗。她把話吞回去。",
+          "journalTitle": "殘破舊道",
+          "journalBody": "舊道殘破。為何修在這裡，不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawBrokenSteps"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.unreadMarks",
+          "name": "拼不成字形的刻線",
+          "inspectText": "斷階外沿殘留粗淺刻線。她想湊近，左手已攔在身前。「我只是想看一下喵……」「走。」經過時刻線她仍回頭看。那些線不像觀測塔文字，也不像石碑碑文。她說不出任何一筆的含義。沒有聲音。",
+          "journalTitle": "看不懂的刻線",
+          "journalBody": "舊道上有殘缺刻線。她說不出讀法。沒有補完。",
+          "requiresFlags": [
+            "ch013.sawBrokenSteps"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawUnreadMarks"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.unreadClimbMarks"
+          ]
+        },
+        {
+          "id": "hotspot.ch013.handEgg",
+          "name": "高差前遞過蛋形物",
+          "inspectText": "前方落腳位比她膝蓋還高。她抱著東西試了兩次都爬不上去。伸出左手。她說不准扔，才把蛋形物遞過來。手臂微微下沉。「很重。」把東西放到平整石面，她才抓住手爬上去，立刻抱回懷裡。",
+          "journalTitle": "先放下蛋形物",
+          "journalBody": "高差前她把蛋形物遞過來。先放到石面，再拉她上來。",
+          "requiresFlags": [
+            "ch013.sawUnreadMarks"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.helpedClimb"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.fallingRock",
+          "name": "上方崩落的黑岩",
+          "inspectText": "上方傳來極輕碎裂聲。「靠裡。」將她連同懷裡的東西扯向岩壁內側。碎石擦著外側殘階滾落，墜向下方。很久都沒有聲音傳回來。「它是不是還在掉喵……？！」片刻後：「嗯。」「跟緊。」從那之後她沒有再往下看。",
+          "journalTitle": "碎石沒有回聲",
+          "journalBody": "上方黑岩崩落。碎石墜下後很久沒有回聲。下方真相仍看不清。",
+          "requiresFlags": [
+            "ch013.helpedClimb"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.dodgedRock"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.narrowRidge",
+          "name": "外側石脊",
+          "inspectText": "舊道繞過突出黑岩，只剩被雨水沖亮的石脊。避開中央，靴底落在靠近岩壁的舊凹槽。「照著踩。」她髮絲糊住臉，騰不出手。「看腳下。」「我看不見喵……！」伸出左手替她撥開髮絲。她踩進凹槽挪過轉角。",
+          "journalTitle": "照著踩",
+          "journalBody": "窄脊上讓她照著落腳。替她撥開擋眼的髮絲。蛋形物始終沒有放下。",
+          "requiresFlags": [
+            "ch013.dodgedRock"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.crossedRidge"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch013.toPlatform",
+          "title": "踏上斷層平台",
+          "resultText": "向上傾斜的黑岩忽然轉平。靴底踩過破碎石板，聲音比先前沉悶。那是一片相對平整的斷層平台。",
+          "requiresFlags": [
+            "ch013.crossedRidge"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.onPlatform"
+          ],
+          "nextSceneId": "scene.ch013.highPlatform",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch013.brokenMarks"
+      ]
+    },
+    {
+      "id": "scene.ch013.highPlatform",
+      "title": "高位平台",
+      "locationId": "place.ch013.highPlatform",
+      "narration": [
+        "破碎石板邊緣立著幾根斷掉的金屬柱，排列成弧線，像早已失去作用的護欄。",
+        "她剛想鬆一口氣，卻發現人停住了。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch013.blackFog",
+          "name": "下方的黑霧",
+          "inspectText": "不是一片霧，而是一整片吞沒下方世界的黑色霧海。斷崖一層壓著一層沉進霧裡。霧線之上，一座塔身般的巨大殘骸斜插在遠方崖壁間。再往下，什麼都看不清。",
+          "journalTitle": "黑霧下方看不清",
+          "journalBody": "平台下是黑霧。更遠處有巨大殘骸斜插。霧下真相暫不揭露。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawFog"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.lookBack",
+          "name": "回望來路",
+          "inspectText": "她回頭望向來時方向。沒有觀測塔，沒有村落，沒有荒原，也沒有鏡面峭壁。只有雲霧、黑岩與雨後灰白天光。她耳朵垂下：「真的回不去了喵……」",
+          "journalTitle": "回不去了",
+          "journalBody": "來路已被雲霧與黑岩隔開。觀測塔與村落都看不見了。",
+          "requiresFlags": [
+            "ch013.sawFog"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.lookedBack"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch013.eastView",
+          "name": "東方的遠景",
+          "inspectText": "更遠的東方，雲層壓得很低。海霧與灰光之間似乎有一座孤島黑影。再遠些，一道彎月般輪廓橫在天與海交界，像山，也像被折斷後留下的東西。海平線盡頭還有幾點極小白影，像帆，又太遠。「那邊也是陸地喵……？！」「不知道。」",
+          "journalTitle": "看不清的遠景",
+          "journalBody": "東方似有島影、彎月輪廓與極小白影。是不是陸地，不知道。",
+          "requiresFlags": [
+            "ch013.lookedBack"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawEast"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.distantEast"
+          ]
+        },
+        {
+          "id": "hotspot.ch013.darkGate",
+          "name": "斷崖間的人工黑影",
+          "inspectText": "黑霧對岸較近一處斷崖間，有一片巨大人工黑影。它像城牆，也像斷橋，更像嵌進懸崖邊緣的古老門戶。殘道都朝那裡匯聚。「那裡有路。」她說也可能有更大的麻煩。「嗯。」「那我們還要去喵……？」「沒有別的路。」",
+          "journalTitle": "那裡有路",
+          "journalBody": "遠方人工黑影是舊道匯聚之處。沒有別的路。那裡是什麼，尚未確認。",
+          "requiresFlags": [
+            "ch013.sawEast"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawDarkGate"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.highPlatform"
+          ]
+        },
+        {
+          "id": "hotspot.ch013.silentName",
+          "name": "她無聲動了嘴唇",
+          "inspectText": "她望著那片人工黑影，嘴唇忽然動了一下。沒有聲音。停了片刻，又無聲地動了一次。最後仍然什麼都沒有說。那個名字停在舌尖，沒有出口。",
+          "journalTitle": "名字沒有出口",
+          "journalBody": "她望著遠方黑影，嘴唇動了兩次，沒有發出聲音。那個名字沒有說出來。",
+          "requiresFlags": [
+            "ch013.sawDarkGate"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.sawSilentName"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch013.finish",
+          "title": "停在平台上",
+          "resultText": "遠方那片伏在斷崖之間的人工黑影，在雨後灰光中沉默地等待著。",
+          "requiresFlags": [
+            "ch013.sawSilentName"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch013.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

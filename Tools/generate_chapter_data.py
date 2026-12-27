@@ -108,7 +108,14 @@ def chapter_record(index: int) -> dict:
         script_id = f"v1.script.ch{index:03d}"
         source = "月矢：第八石柱 Ch.06～Ch.10 底稿.docx"
         notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
-    elif 11 <= index <= 25:
+    elif 11 <= index <= 15:
+        content_status = "draft"
+        body_access = "draft"
+        playable_state = "playable"
+        script_id = f"v1.script.ch{index:03d}"
+        source = "月矢：第八石柱 Ch.11～Ch.15 底稿.docx"
+        notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+    elif 16 <= index <= 25:
         content_status = "draft"
         body_access = "draft"
         playable_state = "indexedNotInteractive"
@@ -143,7 +150,7 @@ def chapter_record(index: int) -> dict:
         outline_core = []
 
     beats = []
-    if index <= 10:
+    if index <= 15:
         beats = [{"id": f"{chapter_id}.beat.start", "summary": title}]
 
     return {
@@ -185,7 +192,7 @@ def pack_for(index: int) -> dict:
     ]
     interactive = False
     status_note = "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。"
-    if 2 <= index <= 10:
+    if 2 <= index <= 15:
         interactive = True
         status_note = "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。"
     if index == 2:
@@ -405,13 +412,172 @@ def pack_for(index: int) -> dict:
                 "characterVisible": True,
             }
         ]
+    if index == 11:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch011.standby",
+                "arcId": "v1.arc.02",
+                "displayName": "巡檢待命室",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch011.evacuate",
+                "placeId": "place.ch011.standby",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "撤離觀測區。外部關口、身份校正。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["終端後半聽不清，中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 12:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch012.rockRecess",
+                "arcId": "v1.arc.02",
+                "displayName": "黑岩凹陷",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch012.cutMarks",
+                "placeId": "place.ch012.rockRecess",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "有人修過。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["修整痕跡的來歷中斷"],
+                "characterVisible": True,
+            }
+        ]
     if index == 13:
         items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
             {
                 "id": "item.eggShaped",
                 "playerVisibleName": "蛋形物",
                 "trueCategory": None,
                 "authorOnly": False,
+            },
+        ]
+        locations = [
+            {
+                "id": "place.ch013.oldClimb",
+                "arcId": "v1.arc.02",
+                "displayName": "斷崖上行舊道",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch013.brokenMarks",
+                "placeId": "place.ch013.oldClimb",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "", "missing": True},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["刻線殘缺，讀法沒有浮上來"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 14:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.eggShaped",
+                "playerVisibleName": "蛋形物",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+        ]
+        locations = [
+            {
+                "id": "place.ch014.pavilion",
+                "arcId": "v1.arc.02",
+                "displayName": "半塌石亭",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch014.mapLines",
+                "placeId": "place.ch014.pavilion",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "平台、霧海、對岸斷崖。遠處實心黑塊。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["最遠小圈未封口，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 15:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.eggShaped",
+                "playerVisibleName": "蛋形物",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+        ]
+        locations = [
+            {
+                "id": "place.ch015.approach",
+                "arcId": "v1.arc.02",
+                "displayName": "裂痕關外圍殘牆",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch015.mapRecall",
+                "placeId": "place.ch014.pavilion",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "平台、霧海、對岸斷崖。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["離開石亭後，讀取條件不足"],
+                "characterVisible": True,
             }
         ]
     return {
@@ -754,6 +920,202 @@ def main() -> None:
                 "knownBy": ["char.shirada", "char.lulunarde"],
                 "revealFlag": None,
                 "text": "右手、待命艙晶體與胸口赤紅物質依序明滅。它好像不知道該把人當成什麼。",
+            },
+            {
+                "id": "fact.character.partialWake",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "周圍座艙短暫亮起又熄滅。唯有巡檢員胸口那一道仍在搏動。",
+            },
+            {
+                "id": "fact.character.evacuateCall",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "終端說出撤離觀測區。其後只辨出外部關口、身份校正。後半聽不清。",
+            },
+            {
+                "id": "fact.character.inspectorChase",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "巡檢員離開待命艙並追出塔外。它還沒修完。",
+            },
+            {
+                "id": "fact.character.clearPath",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "巡檢員用維修工具清路。如何讓它停止，仍不知道。",
+            },
+            {
+                "id": "fact.character.mirrorCliff",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "村落北方峭壁深處浮出淡淡鏡光。兩側沒有門。",
+            },
+            {
+                "id": "fact.character.middleFingerMetal",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "破開鏡界後，右手中指也已金屬化。短刃尚未現形。",
+            },
+            {
+                "id": "fact.character.closedMirror",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "閉合後的鏡界無法立即再次開啟。原路返回失敗。",
+            },
+            {
+                "id": "fact.character.whiteRockMarks",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "兩根金屬手指扣入黑岩，留下兩道細白裂痕。原因仍不清楚。",
+            },
+            {
+                "id": "fact.character.luluLightPause",
+                "layer": "character",
+                "knownBy": ["char.shirada"],
+                "revealFlag": None,
+                "text": "雨水落到月之石時，她身上的淡藍流光短暫停住。她本人沒有察覺。",
+            },
+            {
+                "id": "fact.character.workedStone",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "黑岩凹陷裡有平行切痕與金屬樁。判斷有人修過。誰修的，仍不知道。",
+            },
+            {
+                "id": "fact.character.oldClimbPath",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "岩壁上有人工落腳位與殘階。上面有路。",
+            },
+            {
+                "id": "fact.character.eggFound",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "岩縫裡取出一顆灰白色蛋形物。沒有聲音，也沒有熱度。",
+            },
+            {
+                "id": "fact.character.unreadClimbMarks",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "舊道上有殘缺刻線。她說不出讀法。",
+            },
+            {
+                "id": "fact.character.distantEast",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "東方似有島影、彎月輪廓與極小白影。是不是陸地，不知道。",
+            },
+            {
+                "id": "fact.character.highPlatform",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "抵達高位平台。舊道指向遠方人工黑影。那裡是什麼，尚未確認。",
+            },
+            {
+                "id": "fact.character.mapDrawn",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她在石板上畫出方位。看不清的遠景只留缺口記號。",
+            },
+            {
+                "id": "fact.character.jessicaUnconfirmed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "傑西卡這個名字再次浮現。她認真去想反而想不起來。身分關係仍不清楚。",
+            },
+            {
+                "id": "fact.character.moonStoneRecordsMap",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石以極細銀紋記下石板上的方向與線條。銀紋很快隱去。",
+            },
+            {
+                "id": "fact.character.recordSelective",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她說記錄要挑選。留下來不等於看得懂，不懂也不能亂改。",
+            },
+            {
+                "id": "fact.character.recorderConcept",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她說能把事物留下來、不讓世界忘掉的人，才叫記錄者。她說自己那時只是研究學徒。",
+            },
+            {
+                "id": "fact.character.memoryBreak",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她的回憶停在送交資料之後。送去哪裡，想不起來。",
+            },
+            {
+                "id": "fact.character.recentMarks",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "舊道上有新近扭曲的金屬樁與刮痕。是誰留下的，仍不知道。",
+            },
+            {
+                "id": "fact.character.fogFriction",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "斷崖迷霧下傳來極輕摩擦。霧下是什麼，看不見。",
+            },
+            {
+                "id": "fact.character.repairLayers",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "殘牆有多層修補。不同時代的石料與金屬樁疊在一起。",
+            },
+            {
+                "id": "fact.character.crackPassNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她無意識叫出裂痕關。為什麼叫這個名字，她想不起來。",
+            },
+            {
+                "id": "fact.character.placeAndThing",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她說記錄不是不能看，只是要有地方，還要有東西。後面想不起來。",
+            },
+            {
+                "id": "fact.character.scorchMarks",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "牆基有焦痕與刮痕。是否被燒過，沒有下結論。",
+            },
+            {
+                "id": "fact.character.arrivedCrackPass",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "兩人抵達裂痕關坍塌巨門。門後仍有更深的牆影。",
             },
         ],
         "characters": [
