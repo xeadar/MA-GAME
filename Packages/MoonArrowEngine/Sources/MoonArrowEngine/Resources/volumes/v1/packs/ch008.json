@@ -2,18 +2,51 @@
   "id": "v1.pack.ch008",
   "chapterId": "v1.ch008",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch008.indexed",
+      "id": "place.ch008.towerApproach",
       "arcId": "v1.arc.02",
-      "displayName": "天空裡沒有月亮",
+      "displayName": "觀測塔前",
       "modernAffiliation": null
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch008.badge30101",
+      "placeId": "place.ch008.towerApproach",
+      "anchorItemId": "item.badge30101",
+      "fragments": [
+        {
+          "text": "30101",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "徽章含義想不起，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {

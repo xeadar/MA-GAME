@@ -101,7 +101,14 @@ def chapter_record(index: int) -> dict:
         script_id = f"v1.script.ch{index:03d}"
         source = "月矢：第八石柱 Ch.00～Ch.05 底稿.docx"
         notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
-    elif 6 <= index <= 25:
+    elif 6 <= index <= 10:
+        content_status = "draft"
+        body_access = "draft"
+        playable_state = "playable"
+        script_id = f"v1.script.ch{index:03d}"
+        source = "月矢：第八石柱 Ch.06～Ch.10 底稿.docx"
+        notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+    elif 11 <= index <= 25:
         content_status = "draft"
         body_access = "draft"
         playable_state = "indexedNotInteractive"
@@ -136,7 +143,7 @@ def chapter_record(index: int) -> dict:
         outline_core = []
 
     beats = []
-    if index <= 5:
+    if index <= 10:
         beats = [{"id": f"{chapter_id}.beat.start", "summary": title}]
 
     return {
@@ -178,7 +185,7 @@ def pack_for(index: int) -> dict:
     ]
     interactive = False
     status_note = "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。"
-    if 2 <= index <= 5:
+    if 2 <= index <= 10:
         interactive = True
         status_note = "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。"
     if index == 2:
@@ -238,6 +245,163 @@ def pack_for(index: int) -> dict:
                     {"text": "", "missing": True},
                 ],
                 "missingMask": ["看不懂，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 6:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch006.plaza",
+                "arcId": "v1.arc.02",
+                "displayName": "廢棄聚落廣場",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch006.terminal",
+                "placeId": "place.ch006.plaza",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "侵蝕反應：1.1%", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["終端文字崩碎，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 7:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch007.plaza",
+                "arcId": "v1.arc.02",
+                "displayName": "最後的石碑",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch007.lastStele",
+                "placeId": "place.ch007.plaza",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "當時間再次停止。", "missing": False},
+                    {"text": "曙光歷1872年。月面出現大量", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["碑面剝落，缺字不補"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 8:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.badge30101",
+                "playerVisibleName": "編號30101徽章",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+        ]
+        locations = [
+            {
+                "id": "place.ch008.towerApproach",
+                "arcId": "v1.arc.02",
+                "displayName": "觀測塔前",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch008.badge30101",
+                "placeId": "place.ch008.towerApproach",
+                "anchorItemId": "item.badge30101",
+                "fragments": [
+                    {"text": "30101", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["徽章含義想不起，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 9:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch009.controlRoom",
+                "arcId": "v1.arc.02",
+                "displayName": "塔頂控制室",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch009.inspectComplete",
+                "placeId": "place.ch009.controlRoom",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "巡檢完成", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["按鍵無回應，後半中斷"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 10:
+        items = [
+            {
+                "id": "item.moonStone",
+                "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            }
+        ]
+        locations = [
+            {
+                "id": "place.ch010.standby",
+                "arcId": "v1.arc.02",
+                "displayName": "巡檢待命室",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch010.inspectorDuty",
+                "placeId": "place.ch010.standby",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "確認、校正、按下、等待。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["職責殘響後半中斷"],
                 "characterVisible": True,
             }
         ]
@@ -507,6 +671,90 @@ def main() -> None:
                 "revealFlag": None,
                 "text": "廢棄村莊深處，一點燈光正在移動。",
             },
+            {
+                "id": "fact.character.emptyHomes",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "屋內沒有遺骸。東西停在使用過的位置，使用它們的人沒有留下。",
+            },
+            {
+                "id": "fact.character.erosionDetect",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "終端曾顯示「侵蝕反應：1.1%」。她認得意思，卻不認得那些字。",
+            },
+            {
+                "id": "fact.character.unknownScriptRead",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她念出「當時間再次停止。」她說自己不認得那些字。",
+            },
+            {
+                "id": "fact.character.observeStation",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "碑文寫著奉觀月塔之命建立第一觀測站。觀月塔是什麼，仍不知道。",
+            },
+            {
+                "id": "fact.character.firstPillarNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "碑文寫著第一石柱恢復正常。第一石柱是什麼，仍不知道。",
+            },
+            {
+                "id": "fact.character.badge30101",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "塔前拾得一枚徽章，凹槽裡是30101。含義仍不知道。",
+            },
+            {
+                "id": "fact.character.peopleLived",
+                "layer": "character",
+                "knownBy": ["char.shirada"],
+                "revealFlag": None,
+                "text": "觸碰徽章後看見廣場上曾有人。他們真的活過。臉看不清。",
+            },
+            {
+                "id": "fact.character.skyWithoutMoon",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "那時候，天空裡沒有月亮。眼前的孤月仍停在原處。",
+            },
+            {
+                "id": "fact.character.inspectorDuty",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "那道身影在檢查設備、校正鏡面，並按下「巡檢完成」。按鍵沒有回應。",
+            },
+            {
+                "id": "fact.character.redCoreSeen",
+                "layer": "character",
+                "knownBy": ["char.shirada"],
+                "revealFlag": None,
+                "text": "它胸口裂口裡有一團赤紅、緩慢搏動的東西。用途仍不知道。",
+            },
+            {
+                "id": "fact.character.standbyRoom",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "中層有隱藏的待命室。巡檢員坐回座艙。它不像在睡覺。",
+            },
+            {
+                "id": "fact.character.mechSync",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "右手、待命艙晶體與胸口赤紅物質依序明滅。它好像不知道該把人當成什麼。",
+            },
         ],
         "characters": [
             {
@@ -543,6 +791,12 @@ def main() -> None:
             {
                 "id": "item.moonStone",
                 "playerVisibleName": "月之石",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.badge30101",
+                "playerVisibleName": "編號30101徽章",
                 "trueCategory": None,
                 "authorOnly": False,
             },

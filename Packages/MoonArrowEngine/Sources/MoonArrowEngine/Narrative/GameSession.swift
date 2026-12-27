@@ -288,8 +288,8 @@ public final class GameSession: @unchecked Sendable {
             save.chapterId = nextId
             enterCurrentChapterIfPlayable()
             lastMessage = "〈\(finishedTitle)〉已讀。進入〈\(nextTitle)〉。"
-        } else if finishedId == "v1.ch005" {
-            lastMessage = "〈遠方的燈火〉暫告一段。其後章節已掛索引，互動尚未接入。"
+        } else if finishedId == "v1.ch010" {
+            lastMessage = "〈機械共鳴〉暫告一段。其後章節已掛索引，互動尚未接入。"
         }
     }
 

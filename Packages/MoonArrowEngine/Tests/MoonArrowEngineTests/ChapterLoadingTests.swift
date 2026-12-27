@@ -24,23 +24,29 @@ struct ChapterLoadingTests {
         #expect(section?.chapterStart == 0)
         #expect(section?.chapterEnd == 25)
         let playable = content.catalog.chapters.filter(\.isPlayable).map(\.id)
-        #expect(playable == ["v1.ch000", "v1.ch001", "v1.ch002", "v1.ch003", "v1.ch004", "v1.ch005"])
+        #expect(playable == [
+            "v1.ch000", "v1.ch001", "v1.ch002", "v1.ch003", "v1.ch004",
+            "v1.ch005", "v1.ch006", "v1.ch007", "v1.ch008", "v1.ch009", "v1.ch010"
+        ])
     }
 
     @Test func laterChaptersStayHonestlyUnplayable() throws {
         let content = try BundleContentLoader().loadCatalog()
-        #expect(content.chapter(id: "v1.ch006")?.playableState == .indexedNotInteractive)
+        #expect(content.chapter(id: "v1.ch011")?.playableState == .indexedNotInteractive)
         #expect(content.chapter(id: "v1.ch025")?.playableState == .indexedNotInteractive)
         #expect(content.chapter(id: "v1.ch026")?.playableState == .bodyUnavailable)
         #expect(content.chapter(id: "v1.ch027")?.playableState == .bodyUnavailable)
         #expect(content.chapter(id: "v1.ch028")?.contentStatus == .outline)
-        #expect(content.scripts["v1.script.ch006"] == nil)
-        #expect(content.dataPacks["v1.pack.ch006"]?.interactive == false)
+        #expect(content.scripts["v1.script.ch011"] == nil)
+        #expect(content.dataPacks["v1.pack.ch011"]?.interactive == false)
+        #expect(content.dataPacks["v1.pack.ch006"]?.interactive == true)
         #expect(content.dataPacks["v1.pack.ch013"]?.items.first?.playerVisibleName == "蛋形物")
         #expect(content.chapter(id: "v1.ch002")?.titleFromOutline == "鏡中的求救聲")
         #expect(content.chapter(id: "v1.ch003")?.titleFromOutline == "不知道先生")
         #expect(content.chapter(id: "v1.ch004")?.titleFromOutline == "藍色果實")
         #expect(content.chapter(id: "v1.ch005")?.titleFromOutline == "遠方的燈火")
+        #expect(content.chapter(id: "v1.ch006")?.titleFromOutline == "侵蝕")
+        #expect(content.chapter(id: "v1.ch010")?.titleFromOutline == "機械共鳴")
     }
 
     @Test func playableScriptsLoadForOpeningChapters() throws {
@@ -54,5 +60,11 @@ struct ChapterLoadingTests {
         #expect(content.script(for: ch002)?.startSceneId == "scene.ch002.dust")
         #expect(content.script(for: ch005)?.startSceneId == "scene.ch005.afterFruit")
         #expect(content.script(for: ch002)?.records.first?.id == "record.ch002.moonStone.sample")
+        let ch006 = try #require(content.chapter(id: "v1.ch006"))
+        let ch008 = try #require(content.chapter(id: "v1.ch008"))
+        let ch010 = try #require(content.chapter(id: "v1.ch010"))
+        #expect(content.script(for: ch006)?.startSceneId == "scene.ch006.villageStart")
+        #expect(content.script(for: ch010)?.startSceneId == "scene.ch010.controlAfter")
+        #expect(content.script(for: ch008)?.records.first?.anchorItemId == "item.badge30101")
     }
 }
