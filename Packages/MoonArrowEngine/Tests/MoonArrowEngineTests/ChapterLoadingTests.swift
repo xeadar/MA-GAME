@@ -28,19 +28,21 @@ struct ChapterLoadingTests {
             "v1.ch000", "v1.ch001", "v1.ch002", "v1.ch003", "v1.ch004",
             "v1.ch005", "v1.ch006", "v1.ch007", "v1.ch008", "v1.ch009", "v1.ch010",
             "v1.ch011", "v1.ch012", "v1.ch013", "v1.ch014", "v1.ch015",
-            "v1.ch016", "v1.ch017", "v1.ch018", "v1.ch019", "v1.ch020"
+            "v1.ch016", "v1.ch017", "v1.ch018", "v1.ch019", "v1.ch020",
+            "v1.ch021", "v1.ch022", "v1.ch023", "v1.ch024", "v1.ch025"
         ])
     }
 
     @Test func laterChaptersStayHonestlyUnplayable() throws {
         let content = try BundleContentLoader().loadCatalog()
-        #expect(content.chapter(id: "v1.ch021")?.playableState == .indexedNotInteractive)
-        #expect(content.chapter(id: "v1.ch025")?.playableState == .indexedNotInteractive)
+        #expect(content.chapter(id: "v1.ch021")?.playableState == .playable)
+        #expect(content.chapter(id: "v1.ch025")?.playableState == .playable)
         #expect(content.chapter(id: "v1.ch026")?.playableState == .bodyUnavailable)
         #expect(content.chapter(id: "v1.ch027")?.playableState == .bodyUnavailable)
         #expect(content.chapter(id: "v1.ch028")?.contentStatus == .outline)
-        #expect(content.scripts["v1.script.ch021"] == nil)
-        #expect(content.dataPacks["v1.pack.ch021"]?.interactive == false)
+        #expect(content.scripts["v1.script.ch021"] != nil)
+        #expect(content.dataPacks["v1.pack.ch021"]?.interactive == true)
+        #expect(content.dataPacks["v1.pack.ch025"]?.interactive == true)
         #expect(content.dataPacks["v1.pack.ch016"]?.interactive == true)
         #expect(content.dataPacks["v1.pack.ch006"]?.interactive == true)
         #expect(content.dataPacks["v1.pack.ch011"]?.interactive == true)
@@ -91,5 +93,12 @@ struct ChapterLoadingTests {
         #expect(content.script(for: ch018)?.records.first?.placeId == "place.ch018.plaque")
         #expect(content.script(for: ch020)?.startSceneId == "scene.ch020.cityRoad")
         #expect(content.script(for: ch020)?.records.first?.id == "record.ch020.bounty")
+        let ch021 = try #require(content.chapter(id: "v1.ch021"))
+        let ch023 = try #require(content.chapter(id: "v1.ch023"))
+        let ch025 = try #require(content.chapter(id: "v1.ch025"))
+        #expect(content.script(for: ch021)?.startSceneId == "scene.ch021.southGate")
+        #expect(content.script(for: ch023)?.startSceneId == "scene.ch023.morningHouse")
+        #expect(content.script(for: ch025)?.startSceneId == "scene.ch025.canalAlley")
+        #expect(content.script(for: ch025)?.records.first?.id == "record.ch025.dutyBoard")
     }
 }

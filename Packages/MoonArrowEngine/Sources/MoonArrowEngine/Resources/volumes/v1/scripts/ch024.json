@@ -1,0 +1,482 @@
+{
+  "id": "v1.script.ch024",
+  "chapterId": "v1.ch024",
+  "startSceneId": "scene.ch024.leaveGuild",
+  "locations": [
+    {
+      "id": "place.ch024.valzanStreet",
+      "arcId": "v1.arc.03",
+      "displayName": "瓦爾贊街道",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch024.dinner",
+      "arcId": "v1.arc.03",
+      "displayName": "奧瑟維恩住處餐桌",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch024.wolfYard",
+      "arcId": "v1.arc.03",
+      "displayName": "雷狼駐地外院",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch024.canalAlley",
+      "arcId": "v1.arc.03",
+      "displayName": "水渠邊窄巷",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch024.nodeChart",
+      "placeId": "place.ch024.dinner",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "節點圖。導槽方向。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "導師記憶中間少了什麼，想不起來"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch024.leaveGuild",
+      "title": "公會門外",
+      "locationId": "place.ch024.valzanStreet",
+      "narration": [
+        "走出冒險者公會時，午後的光仍照在門前的石階上。",
+        "「現在回去喵…？」看了看天色。「還早。我們四處走走。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch024.walkCity",
+          "name": "在城裡走走",
+          "inspectText": "她一會兒留意門口掛著的奇形招牌，一會兒湊近櫥窗裡的小物件。走過一間點心鋪，她停在櫥窗前：「這家本姑娘記住了喵！」「路也記住了？」她看看身後兩條相接的街道，抬手指向其中一邊，猶豫片刻，又換了方向。「下次你再帶我來！」",
+          "journalTitle": "點心鋪記住了，路還沒",
+          "journalBody": "她記住一間點心鋪。相接的街道她還分不清方向。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.walked"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch024.templeFar",
+          "name": "暮色裡的曙光神庭",
+          "inspectText": "經過街口時，屋脊間露出一小片灰白的天空。更遠處，曙光神庭依舊懸在高空，淡金色的輪廓隱約浮在暮色裡。路上又聽見幾個人談起東坡。新換的懸賞似乎傳得很快。",
+          "journalTitle": "神庭仍懸在高空",
+          "journalBody": "街口遠望曙光神庭。淡金色輪廓隱約浮在暮色裡。東坡的新懸賞傳得很快。",
+          "requiresFlags": [
+            "ch024.walked"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.sawTemple"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.templeAtDusk"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch024.toDinner",
+          "title": "回到住處晚餐",
+          "resultText": "直到走進巷子，她才忽然停下腳步。「好香喵…」窗內透出溫暖的燈光。",
+          "requiresFlags": [
+            "ch024.sawTemple"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.returnedHouse"
+          ],
+          "nextSceneId": "scene.ch024.dinner",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch024.dinner",
+      "title": "住處晚餐與殘拓",
+      "locationId": "place.ch024.dinner",
+      "narration": [
+        "奧瑟維恩正將一鍋燉肉從火爐旁移開。桌上已有切好的麵包、乾酪與幾只餐盤。",
+        "她先把背包放到客房裡。灰白色的蛋形物仍安靜地待在背包中，沒有任何動靜。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch024.dinnerTalk",
+          "name": "公會要推薦信",
+          "inspectText": "重新整理覆在右臂上的布料，確認灰布仍遮住那兩根銀白色的手指，才走到桌旁。「公會那邊怎麼樣？」「要推薦信。」左手接過餐具。「或者其他公會的轉籍文件喵…我們兩樣都沒有。」「那你們打算怎麼辦？」「不知道。」「新告示說異常範圍被調整到什麼外圍。」「應該是瓦爾贊東區的裂痕關外圍。」「嗯。」",
+          "journalTitle": "兩樣文件都沒有",
+          "journalBody": "公會要推薦信或轉籍文件，兩樣都沒有。新告示的外圍，奧瑟維恩說應是裂痕關外圍。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.toldGuild"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.noLetterNoTransfer"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.nodeTurn",
+          "name": "導槽為何轉向側面",
+          "inspectText": "晚餐後，奧瑟維恩取來兩份古陣殘拓。「昨天妳提到的那一處，我重新驗證過了。」他將其中一枚節點轉了半圈。「確實能夠接上。」「後世仿製的陣式，大多將這類導槽朝向中心。妳為什麼認為它應該轉向側面？」「因為這座陣不是把力量全部收進中心的喵。」「這裡有入口，也有出口。」「如果前一段也有缺失呢？」「那就不能直接相信這個方向了喵。」「找其他還完整的地方。先確定哪一段沒有錯，再往前面推。」「導師以前教過我，整理資料也是這樣。不能因為兩塊碎片看起來接得上，就當作它們原本在一起。」",
+          "journalTitle": "碎片接得上也不等於原本在一起",
+          "journalBody": "她說這座陣有入口也有出口，導槽不該全部朝向中心。碎片看起來接得上，也不能當作原本在一起。",
+          "requiresFlags": [
+            "ch024.toldGuild"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.explainedNode"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch024.recordChart",
+          "name": "月之石記下節點圖",
+          "inspectText": "她取出月之石，將桌上的節點圖記錄下來。淡藍色的晶石在她掌心浮起細微光澤，很快又恢復平靜。",
+          "journalTitle": "節點圖已記下",
+          "journalBody": "她以月之石記錄節點圖。晶石浮起細微光澤，很快恢復平靜。",
+          "requiresFlags": [
+            "ch024.explainedNode"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.recordedChart"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.nodeChartRecorded"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.askJessica",
+          "name": "傑西卡是否就是導師",
+          "inspectText": "「昨晚殘卷裡，支援隊有一名記錄者。」「傑西卡。」她的手指忽然停住。「有沒有可能，傑西卡就是妳的導師？」她沒有回答。過了好一會兒，才低聲重複。「傑西卡…」奧瑟維恩說目前能確認的，只有第七文明末期的支援隊中，確實存在一位叫傑西卡的記錄者。「但關於她的來歷，以及是否曾有隨從或學徒，都找不到完整的記載。」她抬起左手停在殘陣旁，右手移向攤開的記錄。「我記得導師教過的東西…都在這裡。」「可是無法把它連繫到一起。」「中間好像少了什麼…」「妳最後一次見到導師，是什麼時候？」她的耳朵微微垂下。「送資料的時候。」「送去哪裡…？」「我…」她閉上眼睛。「想不起來。」「本姑娘真的想不起來。」「別問了。」",
+          "journalTitle": "想不起最後一次見面",
+          "journalBody": "問傑西卡是否就是她的導師。她沒有回答。來歷與學徒記載不完整。最後一次見面是送資料，送去哪裡想不起來。",
+          "requiresFlags": [
+            "ch024.recordedChart"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.askedJessica"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mentorMemoryGap"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.thunderWolf",
+          "name": "雷狼不照公會規矩",
+          "inspectText": "「公會暫時走不通。」「那倒不一定非得從公會找起。」「瓦爾贊有一支歷史很久的傭兵團，叫雷狼。」「雷狼喵…？」「這是一個獨立登記的民間傭兵組織。」「雷狼團平時承接委託，也參與裂痕關的契約協防。」「也需要推薦信？」「他們不照公會那套規矩。」「但怎麼收人，我並不清楚。我跟他們沒有可以替陌生人作保的交情。」「在哪裡？」「明早我再告訴你們駐地在哪裡。」「你們今天在公會，有沒有遇見一名矮人騎士？」「有喵！！」「艾卡爾特。」「那就對了，他也是雷狼團的人。」「原來矮冬瓜叔叔是雷狼團的喵！」「明天去。」「本姑娘也去喵。」",
+          "journalTitle": "雷狼不照公會收人",
+          "journalBody": "奧瑟維恩提到雷狼傭兵團。他們不照公會推薦制度收人，但他不清楚細節，也不能作保。艾卡爾特是雷狼團的人。",
+          "requiresFlags": [
+            "ch024.askedJessica"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.heardWolves"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.thunderWolfNamed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch024.toMorning",
+          "title": "等到翌日清晨",
+          "resultText": "一夜過去。翌日清晨，瓦爾贊的街道仍帶著夜間留下的濕氣。",
+          "requiresFlags": [
+            "ch024.heardWolves"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.nextMorning"
+          ],
+          "nextSceneId": "scene.ch024.morningRoad",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch024.nodeChart"
+      ]
+    },
+    {
+      "id": "scene.ch024.morningRoad",
+      "title": "前往雷狼駐地",
+      "locationId": "place.ch024.valzanStreet",
+      "narration": [
+        "她在出門前，重新替右手檢查了灰布。",
+        "奧瑟維恩已經等在門旁，說明水渠、鐘樓、石牆與狼牙徽記。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch024.rewrap",
+          "name": "重新纏緊灰布",
+          "inspectText": "她將有些鬆動的部分拆開，避開指節重新纏緊，再把末端固定在腕側。「動一下喵。」依次屈起食指與中指。「可以。」「這樣就不容易露出來了。」她確認右臂被遮得妥當，才背起背包。",
+          "journalTitle": "灰布重新纏緊",
+          "journalBody": "出門前重新纏緊右手灰布。屈指後仍遮得妥當。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.rewrapped"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch24.rewrapCloth",
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch024.directions",
+          "name": "記住駐地方向",
+          "inspectText": "「出了巷子往右，沿水渠走到第三個路口。再往前會看見一座頂部殘缺的鐘樓，從那裡轉向西側的石牆。」「然後呢？」「雷狼團的駐地就在那附近。牆上有一枚很大的狼牙徽記，不難認。」她扳著手指數過去。「水渠、鐘樓、石牆、狼牙喵！」「回來的時候，鍋裡會有東西。」「知道了喵！」",
+          "journalTitle": "水渠、鐘樓、石牆、狼牙",
+          "journalBody": "奧瑟維恩指出雷狼駐地：沿水渠到第三個路口，見殘缺鐘樓後轉向西側石牆。牆上有狼牙徽記。",
+          "requiresFlags": [
+            "ch024.rewrapped"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.gotDirections"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch024.escortPrice",
+          "name": "護送漲到六十吉爾",
+          "inspectText": "幾名商人討論護送價格。「以前二十吉爾就有人接的護送，現在開到六十都找不著隊伍。」「誰敢去？最新那張懸賞連外圍都算進去了。」走到街道另一端時，她注意到一張帶紅色邊框的告示。上面畫著人形輪廓，其中一條手臂被大片深色陰影覆蓋。她的耳朵慢慢垂下。視線落在披風下的右臂上。",
+          "journalTitle": "護送開到六十吉爾",
+          "journalBody": "商人說護送從二十吉爾漲到六十仍找不著隊伍。紅框告示畫著被陰影覆蓋的手臂。",
+          "requiresFlags": [
+            "ch024.gotDirections"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.heardEscort"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.escortSixty"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.wolfBadge",
+          "name": "石牆上的狼牙徽記",
+          "inspectText": "深色石牆上那枚巨大的銀灰色狼牙徽記映入眼簾，下方的大門敞開著。走進大門，先觀察了一圈。外側院落相當寬闊。更深處是一道通往內院的拱門。",
+          "journalTitle": "抵達雷狼駐地",
+          "journalBody": "石牆上有巨大的銀灰狼牙徽記。駐地大門敞開。",
+          "requiresFlags": [
+            "ch024.heardEscort"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.arrivedYard"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch024.toYard",
+          "title": "進入外院接洽",
+          "resultText": "來到接洽處。「我們想找一支隊伍同行。」「有介紹人嗎？」「沒有。」「以前的委託紀錄呢？」「也沒有。」「那得先確認你們的情況。等一下吧。」兩人被安排在訪客區等候。",
+          "requiresFlags": [
+            "ch024.arrivedYard"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.waited"
+          ],
+          "nextSceneId": "scene.ch024.wolfYard",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch024.wolfYard",
+      "title": "雷狼駐地外院",
+      "locationId": "place.ch024.wolfYard",
+      "narration": [
+        "右側車道盡頭停著一輛外來貨車。幾名承運人正與雷狼團員爭執。",
+        "她忽然看見一個熟悉的矮壯身影從內院走出來。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch024.thirdMeet",
+          "name": "第三次遇見艾卡爾特",
+          "inspectText": "「矮冬瓜叔叔喵！」矮人腳步一頓。「怎麼又是你們？」「我們又見面了喵！」「第三次了。」「你們怎麼找到這裡的？」「奧瑟維恩介紹的。」將公會受阻、尋找同行隊伍的事情簡單說明。「想進雷狼團，可不是找到駐地就行。」「知道。」「那你們還來？」「想試試。」「倒是乾脆。」提起昨日公會裡的東坡情報。「一份目擊說，傍晚看見鐵基獸往西移動。另一份卻說，中午牠還在東坡。兩邊的時間和位置，至少得再對一遍。」「至少你還知道不能把傳聞當成事實。」「不過，看得仔細不等於有能力出任務。」「明白。」艾卡爾特伸出右手。以左手與他相握。矮人的目光在始終藏於披風下的右臂上停了一瞬。「左撇子？」「嗯。」",
+          "journalTitle": "第三次見面，左手相握",
+          "journalBody": "在駐地第三次遇見艾卡爾特。說明公會受阻。以左手握手。入團不是找到駐地就行。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.metThird"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eckhartThirdMeet"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.saveWorker",
+          "name": "拉開雜役",
+          "inspectText": "車道方向突然傳來怒吼。車夫將楔木抽了出來。上層木箱向內側滑去。一名雜役正背對著木箱，彎腰拾取掉落的繩頭。「後面！」從車尾跨進內側通道，左手抓住雜役肩後的衣料，將人猛地拉向廊道。轉身，右手本能地伸向箱體。灰布覆住的手指抵上木板。下一瞬，指根深處突然傳來一陣灼痛。一道細窄的赤紅光芒從食指位置穿過灰布，射向木箱內側的鐵製護角。護角邊緣悄然缺了一小塊。咬緊牙關，勉強阻住木箱繼續滑落。「固定繩！」幾名團員抓住鬆脫的繩索。木箱終於重新穩住。收回右手，披風再次垂落，但指尖的灰布已然碎裂。",
+          "journalTitle": "救人時亮起赤光",
+          "journalBody": "左手拉開雜役。右手抵住木箱時，赤紅細光穿過灰布。護角缺了一小塊。指尖灰布碎裂。不知其原理。",
+          "requiresFlags": [
+            "ch024.metThird"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.savedWorker"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch24.redLight",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.redLightRescue"
+          ]
+        },
+        {
+          "id": "hotspot.ch024.afterSave",
+          "name": "救人歸救人",
+          "inspectText": "被救下的雜役坐在石階旁：「謝、謝謝…」「嗯。」艾卡爾特檢查完固定裝置。「反應挺快。」沒有回答。「謝了。」他拍了拍左肩。「不過，救人歸救人，入團的事還是得照規矩來。」「明白。」「今天這裡夠亂了。你們先回去，下午再來也行。」點頭。她走到身旁。「受傷了喵？」「沒有。」她不太放心地看了一會兒，最後還是沒有在眾人面前掀開布料。離開駐地時，她悄悄換到右側，一隻手輕輕拉住披風下緣。「看路喵…」",
+          "journalTitle": "下午再來，仍未入團",
+          "journalBody": "艾卡爾特道謝，但救人不能代替入團規矩。先回去，下午再來。沒有在眾人面前掀開布料。",
+          "requiresFlags": [
+            "ch024.savedWorker"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.leftYard"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.rescueNotJoin"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch024.finish",
+          "title": "先離開駐地",
+          "resultText": "外院的喧鬧漸漸留在身後。右手仍藏在披風下。下午是否再來，已經答應。",
+          "requiresFlags": [
+            "ch024.leftYard"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch024.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

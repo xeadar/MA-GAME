@@ -2,18 +2,57 @@
   "id": "v1.pack.ch024",
   "chapterId": "v1.ch024",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch024.indexed",
+      "id": "place.ch024.dinner",
       "arcId": "v1.arc.03",
-      "displayName": "缺口",
-      "modernAffiliation": null
+      "displayName": "奧瑟維恩住處餐桌",
+      "modernAffiliation": "弗里"
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch024.nodeChart",
+      "placeId": "place.ch024.dinner",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "節點圖。導槽方向。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "導師記憶中間少了什麼，想不起來"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {

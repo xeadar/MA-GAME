@@ -13,6 +13,8 @@ public struct SessionSnapshot: Sendable, Equatable {
     public var viewpointLabel: String
     public var partySummary: String
     public var visibleRecordIds: [String]
+    public var firstSectionComplete: Bool
+    public var firstSectionClosingText: String
 }
 
 public final class GameSession: @unchecked Sendable {
@@ -69,7 +71,10 @@ public final class GameSession: @unchecked Sendable {
             erosionSummary: erosion.visibleSummary(save.erosionState),
             viewpointLabel: viewpointLabel(),
             partySummary: partySummary(),
-            visibleRecordIds: scene?.recordIds ?? []
+            visibleRecordIds: scene?.recordIds ?? [],
+            firstSectionComplete: save.completedChapterIds.contains("v1.ch025")
+                || save.flags["section.exploration.complete"] == true,
+            firstSectionClosingText: firstSectionClosingText()
         )
     }
 
@@ -288,8 +293,8 @@ public final class GameSession: @unchecked Sendable {
             save.chapterId = nextId
             enterCurrentChapterIfPlayable()
             lastMessage = "〈\(finishedTitle)〉已讀。進入〈\(nextTitle)〉。"
-        } else if finishedId == "v1.ch020" {
-            lastMessage = "〈懸賞榜〉暫告一段。其後章節已掛索引，互動尚未接入。"
+        } else if finishedId == "v1.ch025" {
+            lastMessage = firstSectionClosingText()
         }
     }
 
@@ -312,6 +317,10 @@ public final class GameSession: @unchecked Sendable {
         case .reservedSlot:
             return "卷末保留，內容尚未定稿。"
         }
+    }
+
+    private func firstSectionClosingText() -> String {
+        "第一大章探索暫告段落。後續章回（Ch.26 起）待原著匯入。存檔已保留。"
     }
 
     private func viewpointLabel() -> String {

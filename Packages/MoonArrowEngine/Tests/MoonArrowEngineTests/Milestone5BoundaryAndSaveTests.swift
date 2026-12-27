@@ -14,8 +14,8 @@ struct Milestone5BoundaryAndSaveTests {
             #expect(pack.formatVersion == 1)
             #expect(!pack.records.isEmpty)
         }
-        #expect(content.chapter(id: "v1.ch021")?.isPlayable == false)
-        #expect(content.dataPacks["v1.pack.ch021"]?.interactive == false)
+        #expect(content.chapter(id: "v1.ch021")?.isPlayable == true)
+        #expect(content.dataPacks["v1.pack.ch021"]?.interactive == true)
         #expect(content.dataPacks["v1.pack.ch016"]?.items.contains(where: { $0.id == "item.eggShaped" && $0.playerVisibleName == "蛋形物" }) == true)
         #expect(content.dataPacks["v1.pack.ch017"]?.items.contains(where: { $0.id == "item.potteryShards" }) == true)
         #expect(content.dataPacks["v1.pack.ch020"]?.items.contains(where: { $0.id == "item.travelPack" }) == true)

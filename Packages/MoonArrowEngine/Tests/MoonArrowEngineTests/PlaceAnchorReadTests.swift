@@ -70,7 +70,10 @@ struct PlaceAnchorReadTests {
         #expect(stillPlayable.interactive == true)
         #expect(stillPlayable.records.first?.id == "record.ch016.templeRecall")
         let afterPlayable = try #require(content.dataPacks["v1.pack.ch021"])
-        #expect(afterPlayable.interactive == false)
+        #expect(afterPlayable.interactive == true)
+        #expect(afterPlayable.records.first?.id == "record.ch021.menu")
+        let lastPlayable = try #require(content.dataPacks["v1.pack.ch025"])
+        #expect(lastPlayable.interactive == true)
     }
 
     @Test func sampleReadDoesNotMutatePlayerSessionOrSaveSlot() throws {

@@ -125,10 +125,10 @@ def chapter_record(index: int) -> dict:
     elif 21 <= index <= 25:
         content_status = "draft"
         body_access = "draft"
-        playable_state = "indexedNotInteractive"
-        script_id = None
-        source = "第一卷_總綱；對應底稿僅作脈絡"
-        notes = "資料包格式已掛載。互動尚未接入，不提供替代對白。"
+        playable_state = "playable"
+        script_id = f"v1.script.ch{index:03d}"
+        source = "月矢：第八石柱 Ch.21～Ch.25 底稿.docx"
+        notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
     elif index in (26, 27):
         content_status = "draft" if index == 27 else "sealed"
         body_access = "unavailable"
@@ -157,7 +157,7 @@ def chapter_record(index: int) -> dict:
         outline_core = []
 
     beats = []
-    if index <= 20:
+    if index <= 25:
         beats = [{"id": f"{chapter_id}.beat.start", "summary": title}]
 
     return {
@@ -199,7 +199,7 @@ def pack_for(index: int) -> dict:
     ]
     interactive = False
     status_note = "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。"
-    if 2 <= index <= 20:
+    if 2 <= index <= 25:
         interactive = True
         status_note = "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。"
     if index == 2:
@@ -716,6 +716,140 @@ def pack_for(index: int) -> dict:
                     {"text": "", "missing": True},
                 ],
                 "missingMask": ["榜上文字仍無法閱讀"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 21:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+            {"id": "item.travelPack", "playerVisibleName": "灰褐色背包", "trueCategory": None, "authorOnly": False},
+            {"id": "item.grayCloth", "playerVisibleName": "灰布", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch021.crackedCup",
+                "arcId": "v1.arc.03",
+                "displayName": "裂杯酒館",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch021.menu",
+                "placeId": "place.ch021.crackedCup",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "裂杯。木牌上的數字。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["牌上文字仍無法閱讀"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 22:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch022.workshop",
+                "arcId": "v1.arc.03",
+                "displayName": "老人工作桌",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch022.array",
+                "placeId": "place.ch022.workshop",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "縮小陣式。外環缺口。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["殘卷後半沒有寫清晶石由誰拿著"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 23:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch023.guildBoard",
+                "arcId": "v1.arc.03",
+                "displayName": "公會告示木板",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch023.guildNotice",
+                "placeId": "place.ch023.guildBoard",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "公會木板。圓形圖案。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["告示文字仍無法閱讀"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 24:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+            {"id": "item.grayCloth", "playerVisibleName": "灰布", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch024.dinner",
+                "arcId": "v1.arc.03",
+                "displayName": "奧瑟維恩住處餐桌",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch024.nodeChart",
+                "placeId": "place.ch024.dinner",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "節點圖。導槽方向。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["導師記憶中間少了什麼，想不起來"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 25:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+            {"id": "item.grayCloth", "playerVisibleName": "灰布", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch025.wolfYard",
+                "arcId": "v1.arc.03",
+                "displayName": "雷狼駐地外院",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch025.dutyBoard",
+                "placeId": "place.ch025.wolfYard",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "輪值牌。東坡哨位空格。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["失蹤者姓名尚未在此寫出"],
                 "characterVisible": True,
             }
         ]
@@ -1535,6 +1669,300 @@ def main() -> None:
                 "knownBy": ["char.shirada", "char.lulunarde"],
                 "revealFlag": None,
                 "text": "月之石對準懸賞榜時浮出極細銀光。榜上文字仍無法閱讀。",
+            },
+            {
+                "id": "fact.character.enteredValzan",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "從南門進入瓦爾贊。無法閱讀的告示可以先記住。",
+            },
+            {
+                "id": "fact.character.unreadCitySigns",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "瓦爾贊主街的招牌一個字也認不出。",
+            },
+            {
+                "id": "fact.character.beastkinBranchUnknown",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "灰耳女人問她是哪一支獸靈。她說不知道。",
+            },
+            {
+                "id": "fact.character.mealPriceFour",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "裂杯雙人餐要四吉爾。身上沒有錢。",
+            },
+            {
+                "id": "fact.character.sewedForMeal",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她以縫補換得兩碗燉肉與一份麵餅。",
+            },
+            {
+                "id": "fact.character.heardRecommendation",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "酒館裡有人說沒有推薦信進不了弗里公會。",
+            },
+            {
+                "id": "fact.character.oldManRecorderTalk",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "裂杯裡的老人說，是不是記錄者留下的，不是看一張告示就能斷定。",
+            },
+            {
+                "id": "fact.character.moonStoneGleamCup",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石從衣襟滑出半截，反光只亮了一瞬。",
+            },
+            {
+                "id": "fact.character.oldManIsElf",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "那位老人是精靈族。他說沒有久到什麼都能親眼見過。",
+            },
+            {
+                "id": "fact.character.eggStillQuiet",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "蛋形物仍固定在背包裡，沒有任何動靜。",
+            },
+            {
+                "id": "fact.character.moonStoneFromMentor",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她說月之石是導師送的成人禮物。",
+            },
+            {
+                "id": "fact.character.unreadRubbing",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "拓本上的古字她沒見過。殘缺陣圖她看得懂一部分。",
+            },
+            {
+                "id": "fact.character.arrayMicroglow",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "節點轉向後，月之石掠過極細微光，隨即熄滅。",
+            },
+            {
+                "id": "fact.character.arrayKeepsStructure",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "殘卷記載晶石曾保存陣式結構，不為古陣供能。",
+            },
+            {
+                "id": "fact.character.jessicaUnconfirmedStill",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "接近也不能證明殘卷裡的記錄者就是她的導師。",
+            },
+            {
+                "id": "fact.character.jessicaNamedInScroll",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "殘卷記載那位記錄者叫傑西卡。是否即為她的導師，此刻仍不能證明。",
+            },
+            {
+                "id": "fact.character.autherveinNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "老人自報奧瑟維恩。公會的事他幫不上忙。",
+            },
+            {
+                "id": "fact.character.dwarfSawArm",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "路口的矮人看過收攏的右臂，沒有追問。",
+            },
+            {
+                "id": "fact.character.guildNeedsLetter",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "正式接委託需要推薦信或轉籍文件。現在不能受理。",
+            },
+            {
+                "id": "fact.character.jobsCannotSwap",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "大廳裡各職各管一段。開鎖、解封、治療不能互換。",
+            },
+            {
+                "id": "fact.character.guildNoticeUnread",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "公會告示文字仍看不懂。先記下。",
+            },
+            {
+                "id": "fact.character.eckhartNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "矮人自報艾卡爾特。她報露露納德。當時沒有報出這邊的姓名。",
+            },
+            {
+                "id": "fact.character.sightingsDiffer",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "鐵基獸目擊的時間與位置對不上。",
+            },
+            {
+                "id": "fact.character.bountyRangeExpanded",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "新告示換上後，旁人說異常範圍擴到外圍。文字仍讀不懂。",
+            },
+            {
+                "id": "fact.character.templeAtDusk",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "暮色裡仍能遠望曙光神庭的淡金色輪廓。",
+            },
+            {
+                "id": "fact.character.noLetterNoTransfer",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "推薦信與轉籍文件兩樣都沒有。",
+            },
+            {
+                "id": "fact.character.nodeChartRecorded",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石記下節點圖。晶石浮起細微光澤，很快恢復平靜。",
+            },
+            {
+                "id": "fact.character.mentorMemoryGap",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "傑西卡是否就是她的導師，此刻仍不能證明。最後一次見面送去哪裡，她想不起來。",
+            },
+            {
+                "id": "fact.character.thunderWolfNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "雷狼是獨立登記的民間傭兵團。他們不照公會推薦制度收人。",
+            },
+            {
+                "id": "fact.character.escortSixty",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "護送從二十吉爾漲到六十，仍找不著隊伍。",
+            },
+            {
+                "id": "fact.character.eckhartThirdMeet",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "在雷狼駐地第三次遇見艾卡爾特。以左手握手。",
+            },
+            {
+                "id": "fact.character.redLightRescue",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "救人時右手亮起赤紅細光。護角缺了一小塊。不知其原理。",
+            },
+            {
+                "id": "fact.character.rescueNotJoin",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "救人不能代替入團規矩。下午再來。",
+            },
+            {
+                "id": "fact.character.fingersStillMetal",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "右手兩指仍是銀白金屬。指尖灰布已經焦捲。",
+            },
+            {
+                "id": "fact.character.noGilForCloth",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "要買布條，身上沒有吉爾。",
+            },
+            {
+                "id": "fact.character.claspTwoGil",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "舊鐵扣被估兩吉爾。舊銅扣沒有出手。",
+            },
+            {
+                "id": "fact.character.auctionWatched",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "廣場建築門楣嵌著黃銅天平。沒有進去。",
+            },
+            {
+                "id": "fact.character.embroideryUnknown",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "灰耳女人說腰帶針路認不準，不會亂說是哪一支。",
+            },
+            {
+                "id": "fact.character.visitorRegistered",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "在雷狼名冊留下姓名。先登記，再跑短差。",
+            },
+            {
+                "id": "fact.character.ginardoAskedLight",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "吉納爾多提起護角碎前好像亮過紅光。尚未確認那是什麼。",
+            },
+            {
+                "id": "fact.character.stillVisitors",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "名冊留下。班排開了再談。此刻仍是訪客，尚未入團。",
+            },
+            {
+                "id": "fact.character.wolfMemberMissing",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "哨站回報又有人失蹤。這次是雷狼傭兵團的人。",
             },
         ],
         "characters": [

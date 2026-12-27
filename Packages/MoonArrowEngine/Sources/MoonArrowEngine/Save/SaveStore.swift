@@ -147,6 +147,26 @@ public enum ChapterProgress {
             save.sceneId = "scene.ch020.cityRoad"
             save.currentPlaceId = "place.ch020.cityRoad"
             save.beatId = "v1.ch020.beat.start"
+        case "v1.ch021":
+            save.sceneId = "scene.ch021.southGate"
+            save.currentPlaceId = "place.ch021.southGate"
+            save.beatId = "v1.ch021.beat.start"
+        case "v1.ch022":
+            save.sceneId = "scene.ch022.afterCup"
+            save.currentPlaceId = "place.ch022.crackedCup"
+            save.beatId = "v1.ch022.beat.start"
+        case "v1.ch023":
+            save.sceneId = "scene.ch023.morningHouse"
+            save.currentPlaceId = "place.ch023.morningHouse"
+            save.beatId = "v1.ch023.beat.start"
+        case "v1.ch024":
+            save.sceneId = "scene.ch024.leaveGuild"
+            save.currentPlaceId = "place.ch024.valzanStreet"
+            save.beatId = "v1.ch024.beat.start"
+        case "v1.ch025":
+            save.sceneId = "scene.ch025.canalAlley"
+            save.currentPlaceId = "place.ch025.canalAlley"
+            save.beatId = "v1.ch025.beat.start"
         default:
             if save.sceneId.hasPrefix("scene.ch000") || (save.currentPlaceId?.hasPrefix("place.ch000") ?? false) {
                 save.sceneId = ""
