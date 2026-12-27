@@ -58,9 +58,10 @@ struct PlaceAnchorReadTests {
         let content = try BundleContentLoader().loadCatalog()
         let pack = try #require(content.dataPacks["v1.pack.ch002"])
         #expect(pack.formatVersion == 1)
-        #expect(pack.interactive == false)
         #expect(pack.records.first?.placeId == "place.ch002.crystalCave")
         #expect(pack.records.first?.anchorItemId == "item.moonStone")
+        let later = try #require(content.dataPacks["v1.pack.ch006"])
+        #expect(later.interactive == false)
     }
 
     @Test func sampleReadDoesNotMutatePlayerSessionOrSaveSlot() throws {

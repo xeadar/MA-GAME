@@ -2,8 +2,8 @@
   "id": "v1.pack.ch002",
   "chapterId": "v1.ch002",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
       "id": "place.ch002.crystalCave",

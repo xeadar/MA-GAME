@@ -11,6 +11,8 @@ public struct SessionSnapshot: Sendable, Equatable {
     public var journal: [JournalEntry]
     public var erosionSummary: String
     public var viewpointLabel: String
+    public var partySummary: String
+    public var visibleRecordIds: [String]
 }
 
 public final class GameSession: @unchecked Sendable {
@@ -65,7 +67,9 @@ public final class GameSession: @unchecked Sendable {
             lastMessage: lastMessage,
             journal: knowledge.visibleJournal(save.records),
             erosionSummary: erosion.visibleSummary(save.erosionState),
-            viewpointLabel: viewpointLabel()
+            viewpointLabel: viewpointLabel(),
+            partySummary: partySummary(),
+            visibleRecordIds: scene?.recordIds ?? []
         )
     }
 
@@ -83,9 +87,8 @@ public final class GameSession: @unchecked Sendable {
         markExperienced(hotspot.id)
         revealFacts(hotspot.revealsFactIds)
         applyFlags(hotspot.setsFlags)
-        for item in hotspot.grantsItems where !save.inventory.contains(item) {
-            save.inventory.append(item)
-        }
+        grantItems(hotspot.grantsItems)
+        ChapterProgress.syncParty(into: &save)
         if let event = hotspot.erosionEvent {
             save.erosionState = erosion.apply(event: event, to: save.erosionState)
         }
@@ -107,6 +110,8 @@ public final class GameSession: @unchecked Sendable {
         lastMessage = action.resultText
         revealFacts(action.revealsFactIds)
         applyFlags(action.setsFlags)
+        grantItems(action.grantsItems)
+        ChapterProgress.syncParty(into: &save)
         if let event = action.erosionEvent {
             save.erosionState = erosion.apply(event: event, to: save.erosionState)
         }
@@ -270,17 +275,27 @@ public final class GameSession: @unchecked Sendable {
     }
 
     private func completeCurrentChapter() {
-        if !save.completedChapterIds.contains(save.chapterId) {
-            save.completedChapterIds.append(save.chapterId)
+        let finishedId = save.chapterId
+        if !save.completedChapterIds.contains(finishedId) {
+            save.completedChapterIds.append(finishedId)
         }
-        if save.chapterId == "v1.ch000" {
-            save.chapterId = "v1.ch001"
-            save.flags["ch000.completed"] = true
+        if let chapter = content.chapter(id: finishedId) {
+            save.flags[String(format: "ch%03d.completed", chapter.index)] = true
+        }
+        if let nextId = ChapterProgress.nextPlayableChapterId(after: finishedId, content: content) {
+            let finishedTitle = content.chapter(id: finishedId)?.titleFromOutline ?? finishedId
+            let nextTitle = content.chapter(id: nextId)?.titleFromOutline ?? nextId
+            save.chapterId = nextId
             enterCurrentChapterIfPlayable()
-            lastMessage = "楔子已讀。進入〈甦醒〉。"
-        } else if save.chapterId == "v1.ch001" {
-            save.flags["ch001.completed"] = true
-            lastMessage = "〈甦醒〉暫告一段。其後章節已掛索引，互動尚未接入。"
+            lastMessage = "〈\(finishedTitle)〉已讀。進入〈\(nextTitle)〉。"
+        } else if finishedId == "v1.ch005" {
+            lastMessage = "〈遠方的燈火〉暫告一段。其後章節已掛索引，互動尚未接入。"
+        }
+    }
+
+    private func grantItems(_ items: [String]) {
+        for item in items where !save.inventory.contains(item) {
+            save.inventory.append(item)
         }
     }
 
@@ -304,6 +319,16 @@ public final class GameSession: @unchecked Sendable {
             return "視角：希拉達"
         }
         return "視角：無名旅者"
+    }
+
+    private func partySummary() -> String {
+        if save.flags["lulu.present"] == true {
+            if save.flags["ch03.rememberedName"] == true {
+                return "同行：希拉達、露露"
+            }
+            return "同行：無名旅者、露露"
+        }
+        return "同行：無名旅者"
     }
 
     private func allRecords() -> [RecordDefinition] {

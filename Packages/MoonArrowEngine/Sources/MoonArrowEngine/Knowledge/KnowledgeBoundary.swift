@@ -22,14 +22,17 @@ public struct KnowledgeBoundary: Sendable {
             if let reveal = fact.revealFlag, flags[reveal] != true {
                 return false
             }
-            if !fact.knownBy.isEmpty && !fact.knownBy.contains(viewpointCharacterId) && !fact.knownBy.contains("char.unknownTraveler") {
+            if !fact.knownBy.isEmpty
+                && !fact.knownBy.contains(viewpointCharacterId)
+                && !fact.knownBy.contains("char.unknownTraveler")
+                && !fact.knownBy.contains("char.shirada") {
                 // 露露感知輔助：若條目標 knownBy 含露露且同行旗標成立，仍須角色層且已親歷。
                 let luluAssist = flags["lulu.present"] == true && fact.knownBy.contains("char.lulunarde")
                 if !luluAssist {
                     return false
                 }
             }
-            return experiencedFactIds.contains(fact.id) || fact.revealFlag == nil && experiencedFactIds.contains(fact.id)
+            return experiencedFactIds.contains(fact.id)
         }
     }
 

@@ -74,6 +74,12 @@ final class AppModel {
         refresh()
     }
 
+    func attemptRecordRead(_ recordId: String) {
+        lastReadResult = session?.attemptRecordRead(recordId: recordId)
+        persistIfPossible()
+        refresh()
+    }
+
     func perform(_ id: String) {
         session?.perform(actionId: id)
         persistIfPossible()
@@ -93,17 +99,16 @@ final class AppModel {
     func openChapter(_ chapter: ChapterRecord) {
         if chapter.isPlayable {
             if session?.save.chapterId != chapter.id {
-                // 僅允許進入已可玩且進度允許的開場章。
-                if chapter.id == "v1.ch000" || session?.save.completedChapterIds.contains("v1.ch000") == true || chapter.id == session?.save.chapterId {
+                let completed = session?.save.completedChapterIds ?? []
+                let previousId = chapter.index == 0 ? nil : String(format: "v1.ch%03d", chapter.index - 1)
+                let allowed = chapter.id == "v1.ch000"
+                    || chapter.id == session?.save.chapterId
+                    || completed.contains(chapter.id)
+                    || (previousId != nil && completed.contains(previousId!))
+                if allowed {
                     var save = session?.save ?? .newGame()
                     save.chapterId = chapter.id
-                    if chapter.id == "v1.ch000" {
-                        save.sceneId = "scene.ch000.wedge"
-                        save.currentPlaceId = "place.ch000.wedge"
-                    } else if chapter.id == "v1.ch001" {
-                        save.sceneId = "scene.ch001.cocoon"
-                        save.currentPlaceId = "place.ch001.void"
-                    }
+                    ChapterProgress.applyDefaultEntry(to: &save)
                     session?.restore(save)
                 }
             }

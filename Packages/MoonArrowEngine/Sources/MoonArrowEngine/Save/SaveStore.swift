@@ -71,6 +71,22 @@ public enum ChapterProgress {
             save.sceneId = "scene.ch001.cocoon"
             save.currentPlaceId = "place.ch001.void"
             save.beatId = "v1.ch001.beat.start"
+        case "v1.ch002":
+            save.sceneId = "scene.ch002.dust"
+            save.currentPlaceId = "place.ch002.crystalCave"
+            save.beatId = "v1.ch002.beat.start"
+        case "v1.ch003":
+            save.sceneId = "scene.ch003.edge"
+            save.currentPlaceId = "place.ch003.mirrorEdge"
+            save.beatId = "v1.ch003.beat.start"
+        case "v1.ch004":
+            save.sceneId = "scene.ch004.mouth"
+            save.currentPlaceId = "place.ch004.caveMouth"
+            save.beatId = "v1.ch004.beat.start"
+        case "v1.ch005":
+            save.sceneId = "scene.ch005.afterFruit"
+            save.currentPlaceId = "place.ch005.gearShade"
+            save.beatId = "v1.ch005.beat.start"
         default:
             if save.sceneId.hasPrefix("scene.ch000") || (save.currentPlaceId?.hasPrefix("place.ch000") ?? false) {
                 save.sceneId = ""
@@ -81,6 +97,11 @@ public enum ChapterProgress {
     }
 
     public static func normalize(_ save: inout SaveGame, content: LoadedContent) {
+        if save.completedChapterIds.contains(save.chapterId),
+           let nextId = nextPlayableChapterId(after: save.chapterId, content: content) {
+            save.chapterId = nextId
+            applyDefaultEntry(to: &save)
+        }
         guard let chapter = content.chapter(id: save.chapterId) else { return }
         guard let script = content.script(for: chapter) else { return }
         let sceneExists = script.scenes.contains { $0.id == save.sceneId }
@@ -89,6 +110,26 @@ public enum ChapterProgress {
         }
         if let scene = script.scenes.first(where: { $0.id == save.sceneId }) {
             save.currentPlaceId = scene.locationId
+        }
+        syncParty(into: &save)
+    }
+
+    public static func nextPlayableChapterId(after chapterId: String, content: LoadedContent) -> String? {
+        guard let chapter = content.chapter(id: chapterId) else { return nil }
+        let next = content.catalog.chapters.first { $0.index == chapter.index + 1 }
+        guard let next, next.isPlayable else { return nil }
+        return next.id
+    }
+
+    public static func syncParty(into save: inout SaveGame) {
+        if save.flags["ch03.rememberedName"] == true {
+            save.party.removeAll { $0 == "char.unknownTraveler" }
+            if !save.party.contains("char.shirada") {
+                save.party.insert("char.shirada", at: 0)
+            }
+        }
+        if save.flags["lulu.present"] == true, !save.party.contains("char.lulunarde") {
+            save.party.append("char.lulunarde")
         }
     }
 }
