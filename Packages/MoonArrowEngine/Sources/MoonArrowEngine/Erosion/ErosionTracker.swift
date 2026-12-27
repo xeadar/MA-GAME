@@ -20,8 +20,13 @@ public struct ErosionTracker: Sendable {
             next.notes.append("破開鏡界後，右手中指也已金屬化。短刃尚未現形。")
         case "ch12.gripRock":
             next.notes.append("兩根金屬手指扣入黑岩，留下兩道細白裂痕。")
+        case "ch17.potteryTouch":
+            next.notes.append("金屬雙指碰上陶面後，指根傳來細微割裂痛。痛感停了數息才散去。")
+        case "ch19.coverHand":
+            next.notes.append("依對方要求，重新用披風遮住右手。")
         case "ch20.wrapCloth":
             next.wrappedInCloth = true
+            next.notes.append("右手食指與中指已用灰布纏住。")
         case "ch06.detect.1.1":
             next.detectedRateText = "1.1%"
             next.notes.append("石碑亮起時，掌骨深處湧起灼熱。終端顯示「侵蝕反應：1.1%」。")

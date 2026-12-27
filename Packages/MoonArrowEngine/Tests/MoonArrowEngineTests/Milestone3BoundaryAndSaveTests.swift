@@ -16,8 +16,10 @@ struct Milestone3BoundaryAndSaveTests {
         }
         #expect(content.chapter(id: "v1.ch011")?.isPlayable == true)
         #expect(content.dataPacks["v1.pack.ch011"]?.interactive == true)
-        #expect(content.chapter(id: "v1.ch016")?.isPlayable == false)
-        #expect(content.dataPacks["v1.pack.ch016"]?.interactive == false)
+        #expect(content.chapter(id: "v1.ch016")?.isPlayable == true)
+        #expect(content.dataPacks["v1.pack.ch016"]?.interactive == true)
+        #expect(content.chapter(id: "v1.ch021")?.isPlayable == false)
+        #expect(content.dataPacks["v1.pack.ch021"]?.interactive == false)
     }
 
     @Test func knowledgeBoundaryHoldsThroughChapter10() throws {

@@ -115,7 +115,14 @@ def chapter_record(index: int) -> dict:
         script_id = f"v1.script.ch{index:03d}"
         source = "月矢：第八石柱 Ch.11～Ch.15 底稿.docx"
         notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
-    elif 16 <= index <= 25:
+    elif 16 <= index <= 20:
+        content_status = "draft"
+        body_access = "draft"
+        playable_state = "playable"
+        script_id = f"v1.script.ch{index:03d}"
+        source = "月矢：第八石柱 Ch.16～Ch.20 底稿.docx"
+        notes = "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+    elif 21 <= index <= 25:
         content_status = "draft"
         body_access = "draft"
         playable_state = "indexedNotInteractive"
@@ -150,7 +157,7 @@ def chapter_record(index: int) -> dict:
         outline_core = []
 
     beats = []
-    if index <= 15:
+    if index <= 20:
         beats = [{"id": f"{chapter_id}.beat.start", "summary": title}]
 
     return {
@@ -192,7 +199,7 @@ def pack_for(index: int) -> dict:
     ]
     interactive = False
     status_note = "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。"
-    if 2 <= index <= 15:
+    if 2 <= index <= 20:
         interactive = True
         status_note = "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。"
     if index == 2:
@@ -577,6 +584,138 @@ def pack_for(index: int) -> dict:
                     {"text": "", "missing": True},
                 ],
                 "missingMask": ["離開石亭後，讀取條件不足"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 16:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch016.outerDefense",
+                "arcId": "v1.arc.03",
+                "displayName": "外層防區狹長空地",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch016.templeRecall",
+                "placeId": "place.ch016.outerDefense",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "懸浮神庭。淡金色輪廓。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["觀測塔裡那一次的後半看不清"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 17:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+            {"id": "item.potteryShards", "playerVisibleName": "五枚陶片", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch017.observeRoom",
+                "arcId": "v1.arc.03",
+                "displayName": "北側外防觀測石室",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch017.pottery",
+                "placeId": "place.ch017.observeRoom",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "北側外防。觀測室封存。換防交接。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["陶片其餘字句未能一次錄全"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 18:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch018.plaque",
+                "arcId": "v1.arc.03",
+                "displayName": "石室外薄牌",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch018.plaque",
+                "placeId": "place.ch018.plaque",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "薄牌兩行。筆畫陌生。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["只記錄字形，未能讀出含義"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 19:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch019.outerGap",
+                "arcId": "v1.arc.03",
+                "displayName": "裂痕關外牆缺口",
+                "modernAffiliation": None,
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch019.leavePass",
+                "placeId": "place.ch019.outerGap",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "關外。車轍。神庭仍在。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["牆垛上的人影沒有再出現"],
+                "characterVisible": True,
+            }
+        ]
+    if index == 20:
+        items = [
+            {"id": "item.moonStone", "playerVisibleName": "月之石", "trueCategory": None, "authorOnly": False},
+            {"id": "item.eggShaped", "playerVisibleName": "蛋形物", "trueCategory": None, "authorOnly": False},
+            {"id": "item.travelPack", "playerVisibleName": "灰褐色背包", "trueCategory": None, "authorOnly": False},
+        ]
+        locations = [
+            {
+                "id": "place.ch020.bountyBoard",
+                "arcId": "v1.arc.03",
+                "displayName": "南門懸賞榜",
+                "modernAffiliation": "弗里",
+            }
+        ]
+        records = [
+            {
+                "id": "record.ch020.bounty",
+                "placeId": "place.ch020.bountyBoard",
+                "anchorItemId": "item.moonStone",
+                "fragments": [
+                    {"text": "懸賞榜。數字八百。", "missing": False},
+                    {"text": "", "missing": True},
+                ],
+                "missingMask": ["榜上文字仍無法閱讀"],
                 "characterVisible": True,
             }
         ]
@@ -1117,6 +1256,286 @@ def main() -> None:
                 "revealFlag": None,
                 "text": "兩人抵達裂痕關坍塌巨門。門後仍有更深的牆影。",
             },
+            {
+                "id": "fact.character.defenseHoles",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "外層防區的孔洞與深槽都朝向坍塌巨門。用途仍不清楚。",
+            },
+            {
+                "id": "fact.character.sawTempleAgain",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "內牆缺口外再次看見懸浮神庭。蛋形物沒有反應。",
+            },
+            {
+                "id": "fact.character.memoryRecallName",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她把觸碰古物後看見舊事暫稱為記憶回溯，並說不一定對。",
+            },
+            {
+                "id": "fact.character.innerWallDamage",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "內牆有近期擦痕。金屬樁被整根壓入牆體。",
+            },
+            {
+                "id": "fact.character.possibleBarracks",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "半塌建築裡有成排石床。是否曾是軍營，只能說可能。",
+            },
+            {
+                "id": "fact.character.wallFigure",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "更深處高牆上有一道身影。距離太遠，看不清模樣。",
+            },
+            {
+                "id": "fact.character.blackWall",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "外層修補停在一道黑色牆體之外。黑牆是誰建的，不知道。",
+            },
+            {
+                "id": "fact.character.corridorFigure",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "狹縫後的長廊上有人走過。對方或許察覺了這邊，卻沒有過來。",
+            },
+            {
+                "id": "fact.character.unreadablePlaque",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "低牆上的薄牌兩人都看不懂。字跡不算舊。",
+            },
+            {
+                "id": "fact.character.blackWallSealed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "黑牆上看得到門的輪廓，卻沒有鎖孔與把手。如何進入，不知道。",
+            },
+            {
+                "id": "fact.character.potteryFound",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "雨水沖開灰泥後，暗格裡有五枚陶片。",
+            },
+            {
+                "id": "fact.character.readOldScript",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "兩人都能讀陶片上的祀月文字。認得這些字，卻想不起在哪裡見過。",
+            },
+            {
+                "id": "fact.character.noSuccessor",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "陶片寫著後任未至。若無人接替，勿使記錄留在雨中。",
+            },
+            {
+                "id": "fact.character.twoCalendars",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "石碑與陶片用了不同紀年。中間過了多久，不知道。",
+            },
+            {
+                "id": "fact.character.moonStoneSilverPottery",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石以極細銀紋記下陶片。銀紋隨後沉下。",
+            },
+            {
+                "id": "fact.character.metScavengers",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "在北側外防遇見兩名拾荒者。他們說自己只是來拾荒。",
+            },
+            {
+                "id": "fact.character.newEraYear",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "對方說薄牌是新世通用文字，並念出當代年號。筆畫仍然不認識。",
+            },
+            {
+                "id": "fact.character.oldCalendarUnused",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "對方說陶片上的舊曆早就不用了。牆裡的字能讀，薄牌的字不能讀。",
+            },
+            {
+                "id": "fact.character.plaqueRecorded",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石浮起極細銀紋，把薄牌文字短暫映了一遍。含義仍讀不出。",
+            },
+            {
+                "id": "fact.character.eggStillUnnamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她堅持那顆灰白之物是蛋。對方說像石頭。物種與來源仍不知道。",
+            },
+            {
+                "id": "fact.character.lockeJenny",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "拾荒的兩人名叫洛克與珍妮。",
+            },
+            {
+                "id": "fact.character.fingerExposed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "起身時披風滑開，銀白色食指露了出來。",
+            },
+            {
+                "id": "fact.character.mechanizedWord",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "珍妮把露出的手指稱作機械化。這個詞此前沒有聽過。",
+            },
+            {
+                "id": "fact.character.leftCrackPass",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "四人走出裂痕關外牆缺口。牆垛上的人影沒有再出現。",
+            },
+            {
+                "id": "fact.character.templeLamp",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "關外看見神庭最高處有一格燈亮起。為何亮起，不知道。",
+            },
+            {
+                "id": "fact.character.borderCityRoad",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "最深的車轍通往邊境之城。洛克與珍妮的家不在城裡。",
+            },
+            {
+                "id": "fact.character.hideHandInTown",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "洛克提醒到了有人的地方，別讓人看見那隻手。",
+            },
+            {
+                "id": "fact.character.halfRation",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "把乾糧分成兩半。一半留下，一半交給洛克與珍妮。",
+            },
+            {
+                "id": "fact.character.wagonParts",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "貨車上的金屬殘件，構造和觀測塔裡見過的很像。",
+            },
+            {
+                "id": "fact.character.gilNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "城外攤販說背包要兩吉爾，並稱吉爾是金幣。身上沒有。",
+            },
+            {
+                "id": "fact.character.packByRepair",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "她修好護袋與肩帶，換到一只灰褐色背包。蛋形物改放進背包。",
+            },
+            {
+                "id": "fact.character.clothWrapped",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "右手食指與中指已用灰布纏住。風吹開披風時，看起來像受傷的手。",
+            },
+            {
+                "id": "fact.character.manyRaces",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "南門前看見矮人、獸耳守衛與精靈。",
+            },
+            {
+                "id": "fact.character.valzanNamed",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "守衛喊出瓦爾贊南門。城門石牌仍然讀不懂。",
+            },
+            {
+                "id": "fact.character.eastSlopeBounty",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "旁人轉述東坡兩頭機械生命的懸賞合計八百吉爾。榜上文字仍讀不懂。",
+            },
+            {
+                "id": "fact.character.ironBeastPoster",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "舊榜上畫著鐵基獸。旁人說那是上一次百年暴走留下的東西。",
+            },
+            {
+                "id": "fact.character.erosionNotice",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "紅框告示被稱作侵蝕通報。旁人叫孩子別碰。",
+            },
+            {
+                "id": "fact.character.noGuildYet",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "沒有隊伍，也沒有公會登記。只是在旅行。",
+            },
+            {
+                "id": "fact.character.freeGuildAndCup",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "旁人提到弗里公會，並指向掛裂杯木牌的酒館。尚未進城。",
+            },
+            {
+                "id": "fact.character.bountyRecorded",
+                "layer": "character",
+                "knownBy": ["char.shirada", "char.lulunarde"],
+                "revealFlag": None,
+                "text": "月之石對準懸賞榜時浮出極細銀光。榜上文字仍無法閱讀。",
+            },
         ],
         "characters": [
             {
@@ -1159,6 +1578,24 @@ def main() -> None:
             {
                 "id": "item.badge30101",
                 "playerVisibleName": "編號30101徽章",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.potteryShards",
+                "playerVisibleName": "五枚陶片",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.travelPack",
+                "playerVisibleName": "灰褐色背包",
+                "trueCategory": None,
+                "authorOnly": False,
+            },
+            {
+                "id": "item.grayCloth",
+                "playerVisibleName": "灰布",
                 "trueCategory": None,
                 "authorOnly": False,
             },

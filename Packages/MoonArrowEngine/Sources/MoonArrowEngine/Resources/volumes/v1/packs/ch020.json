@@ -2,18 +2,57 @@
   "id": "v1.pack.ch020",
   "chapterId": "v1.ch020",
   "formatVersion": 1,
-  "interactive": false,
-  "statusNote": "統一資料包格式範例。正文尚未做成完整互動，狀態誠實標示為尚未可玩。不編造對白。",
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
   "locations": [
     {
-      "id": "place.ch020.indexed",
+      "id": "place.ch020.bountyBoard",
       "arcId": "v1.arc.03",
-      "displayName": "懸賞榜",
-      "modernAffiliation": null
+      "displayName": "南門懸賞榜",
+      "modernAffiliation": "弗里"
     }
   ],
-  "items": [],
-  "records": [],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch020.bounty",
+      "placeId": "place.ch020.bountyBoard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "懸賞榜。數字八百。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "榜上文字仍無法閱讀"
+      ],
+      "characterVisible": true
+    }
+  ],
   "scenes": [],
   "outlineBeats": [
     {

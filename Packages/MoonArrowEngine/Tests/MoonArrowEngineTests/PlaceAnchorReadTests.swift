@@ -66,7 +66,10 @@ struct PlaceAnchorReadTests {
         let stillLater = try #require(content.dataPacks["v1.pack.ch011"])
         #expect(stillLater.interactive == true)
         #expect(stillLater.records.first?.id == "record.ch011.evacuate")
-        let afterPlayable = try #require(content.dataPacks["v1.pack.ch016"])
+        let stillPlayable = try #require(content.dataPacks["v1.pack.ch016"])
+        #expect(stillPlayable.interactive == true)
+        #expect(stillPlayable.records.first?.id == "record.ch016.templeRecall")
+        let afterPlayable = try #require(content.dataPacks["v1.pack.ch021"])
         #expect(afterPlayable.interactive == false)
     }
 
