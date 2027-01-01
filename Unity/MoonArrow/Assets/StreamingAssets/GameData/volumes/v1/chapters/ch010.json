@@ -1,0 +1,26 @@
+{
+  "id": "v1.ch010",
+  "volumeId": "v1",
+  "index": 10,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "機械共鳴",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.06～Ch.10 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch010.beat.start",
+      "summary": "機械共鳴"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch010",
+  "outlineCore": [
+    "發現隱藏的巡檢待命室。",
+    "右手與待命艙、赤紅核心同步。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

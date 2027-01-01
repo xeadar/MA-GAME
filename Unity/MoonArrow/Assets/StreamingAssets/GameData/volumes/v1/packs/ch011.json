@@ -1,0 +1,55 @@
+{
+  "id": "v1.pack.ch011",
+  "chapterId": "v1.ch011",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch011.standby",
+      "arcId": "v1.arc.02",
+      "displayName": "巡檢待命室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch011.evacuate",
+      "placeId": "place.ch011.standby",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "撤離觀測區。外部關口、身份校正。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "終端後半聽不清，中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch011.outline.1",
+      "summary": "巡檢員因維修流程未完成開始追擊。"
+    },
+    {
+      "id": "v1.ch011.outline.2",
+      "summary": "逃出觀測塔。"
+    }
+  ]
+}

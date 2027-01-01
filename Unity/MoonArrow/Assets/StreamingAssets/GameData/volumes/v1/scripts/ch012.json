@@ -1,0 +1,444 @@
+{
+  "id": "v1.script.ch012",
+  "chapterId": "v1.ch012",
+  "startSceneId": "scene.ch012.breakMirror",
+  "locations": [
+    {
+      "id": "place.ch012.mirrorCliff",
+      "arcId": "v1.arc.02",
+      "displayName": "鏡界峭壁",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch012.outerLedge",
+      "arcId": "v1.arc.02",
+      "displayName": "斷崖外側岩帶",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch012.rockRecess",
+      "arcId": "v1.arc.02",
+      "displayName": "黑岩凹陷",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch012.cutMarks",
+      "placeId": "place.ch012.rockRecess",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "有人修過。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "修整痕跡的來歷中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch012.breakMirror",
+      "title": "破開鏡界",
+      "locationId": "place.ch012.mirrorCliff",
+      "narration": [
+        "指尖沒有撞上冰冷岩石，而是直接陷入峭壁表面。鏡面猛地向內凹陷。",
+        "細微裂痕自接觸中心崩裂，勾勒出足以讓兩人穿過的破口。鏡面之後沒有光。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch012.throughBreak",
+          "name": "穿過裂開的鏡光",
+          "inspectText": "「走。」她被拉進裂開的鏡光。冷風灌過，銀白碎光翻卷。身後荒原、廢墟與那點赤紅在一瞬間被拉長、扭曲、碎裂。",
+          "journalTitle": "穿過破口",
+          "journalBody": "鏡面裂開。兩人被拉進破口。身後景象扭曲碎裂。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.enteredBreak"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.inspectorBlocked",
+          "name": "合攏的鏡面",
+          "inspectText": "巡檢員來到破口前，義眼赤紅劇烈閃爍，維修工具對準尚未閉合的裂縫。它向前踏出半步。鏡面從邊緣回攏，最後一點赤紅被切斷。",
+          "journalTitle": "巡檢員沒有穿過",
+          "journalBody": "破口合攏。巡檢員的工具尚未觸及裂縫，赤紅便被切斷。",
+          "requiresFlags": [
+            "ch012.enteredBreak"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.inspectorBlocked"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.stillWall",
+          "name": "仍是一面牆",
+          "inspectText": "被甩出去後，眼前仍是黑色峭壁。鏡光、裂紋與破口全都消失。隔著岩壁，再也聽不見腳步。「怎麼還是牆啊喵……？」沒有回答。",
+          "journalTitle": "原路回不去",
+          "journalBody": "穿出後仍是黑岩。破口消失。巡檢員的腳步聽不見了。",
+          "requiresFlags": [
+            "ch012.inspectorBlocked"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawClosedWall"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.middleFinger",
+          "name": "新增的金屬中指",
+          "inspectText": "低頭看右手。食指上的赤紅紋路一點點暗下去。原本屬於血肉的中指也已變成銀白金屬。她的耳朵豎起又壓低：「又……又多出來一根喵……？」「嗯。」中指第一節關節先停半拍，才緩慢收攏。兩指併攏，輪廓狹長，像一截尚未開鋒的鈍刃。短刃尚未現形。",
+          "journalTitle": "中指金屬化",
+          "journalBody": "破開鏡界後，右手中指也已金屬化。兩指併攏像尚未開鋒的鈍刃。短刃尚未現形。",
+          "requiresFlags": [
+            "ch012.sawClosedWall"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawMiddleFinger"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch12.middleFingerMetalized",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.middleFingerMetal"
+          ]
+        },
+        {
+          "id": "hotspot.ch012.cannotReturn",
+          "name": "再觸岩面",
+          "inspectText": "她問怎麼回去，又問再戳一次行不行。銀白食指貼上岩面，只有冰冷粗糙的觸感。「沒用了。」她張了張嘴，什麼都沒說出來。",
+          "journalTitle": "閉合後無法再開",
+          "journalBody": "再次觸碰岩面沒有反應。原路返回失敗。",
+          "requiresFlags": [
+            "ch012.sawMiddleFinger"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.cannotReturn"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.closedMirror"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch012.toLedge",
+          "title": "轉身看腳下",
+          "resultText": "冷風從身後向上捲來。腳下並不是完整地面。黑色岩層從峭壁外側橫伸出一段狹窄岩帶，一側貼壁，另一側沒入看不見底的黑暗。",
+          "requiresFlags": [
+            "ch012.cannotReturn"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.onLedge"
+          ],
+          "nextSceneId": "scene.ch012.rainLedge",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch012.rainLedge",
+      "title": "暴雨中的岩帶",
+      "locationId": "place.ch012.outerLedge",
+      "narration": [
+        "霧氣在深處翻騰，看不清岩層。冷風不斷從下方湧上。",
+        "極遠處僅剩的一線灰白天光，正被厚重雲層吞沒。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch012.dropStone",
+          "name": "投下碎石",
+          "inspectText": "以左手撥開薄沙。拾起碎石伸到岩帶外側鬆開。碎石先撞上下方突出岩壁，片刻後更深處又傳來第二聲輕響，再之後什麼都聽不見。她立刻把身體縮回去。",
+          "journalTitle": "下方沒有底",
+          "journalBody": "岩帶外側投下碎石。先有一聲，再有第二聲，其後聽不見。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.droppedStone"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.rainStarts",
+          "name": "暴雨砸落",
+          "inspectText": "下方黑暗傳來低沉悶響。她問是不是要下雨。話音剛落，一滴雨砸在黑岩上，接著整片天幕像被撕開。雨聲吞沒風聲。",
+          "journalTitle": "暴雨",
+          "journalBody": "暴雨忽然砸落。黑岩被打得發亮。",
+          "requiresFlags": [
+            "ch012.droppedStone"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.rainStarted"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.seekShelter",
+          "name": "沿岩壁找躲雨處",
+          "inspectText": "岩帶積起薄水，鞋跟向外滑了半寸。「走。」「去哪裡喵……？」「躲雨。」一側岩帶仍向前延伸，暫時還能看見落腳位置。",
+          "journalTitle": "沿岩帶前進",
+          "journalBody": "腳下濕滑。決定沿仍能看見落腳處的一側前進，尋找躲雨的地方。",
+          "requiresFlags": [
+            "ch012.rainStarted"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.seekingShelter"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.crossWater",
+          "name": "越過橫穿的水流",
+          "inspectText": "走到轉折時，水流橫穿岩帶墜入外側黑暗。先以鞋尖探過水下石面，側身以左手按住岩壁踩過去，再向她伸出左手。她踩進方才試過的位置，晃了一下又貼回岩壁。",
+          "journalTitle": "踩過水流",
+          "journalBody": "水流橫穿岩帶。先試過落點，再讓她踩同一處。",
+          "requiresFlags": [
+            "ch012.seekingShelter"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.crossedWater"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.moonStoneRain",
+          "name": "雨水砸上月之石",
+          "inspectText": "一股水流砸在她胸前。她按住月之石。水流掠過的一瞬，她肩頭一小片淡藍流光忽然暗下去，下一息又重新浮現。變化只維持一瞬，隨即被雨幕遮住。目光在月之石上停了一瞬，隨即收回。「走。」",
+          "journalTitle": "淡藍流光停了一瞬",
+          "journalBody": "雨水掠過月之石時，她肩頭淡藍流光暗了一瞬又浮現。月之石本身沒有另起反應。",
+          "requiresFlags": [
+            "ch012.crossedWater"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawLightPause"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.luluLightPause"
+          ]
+        },
+        {
+          "id": "hotspot.ch012.slipRescue",
+          "name": "她腳滑",
+          "inspectText": "她腳下一滑，半個身子往外側偏去。左手扣住她的手腕，自己也被拖得向外一晃。右手按向岩壁，食指與中指同時扣進濕滑岩縫。赤紅紋路亮起一瞬，指尖咬入黑岩。兩道細白裂痕從指尖向外延伸。將她拉回岩帶。",
+          "journalTitle": "兩指扣入黑岩",
+          "journalBody": "她差點掉下去。兩根金屬手指扣進岩縫，黑岩留下兩道細白裂痕。自己也不知道為何能抓住。",
+          "requiresFlags": [
+            "ch012.sawLightPause"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.rescuedSlip"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch12.gripRock",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.whiteRockMarks"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch012.toRecess",
+          "title": "鑽進岩壁凹陷",
+          "resultText": "前方岩壁向內凹進一段。凹面不深，外沿突出一塊傾斜岩角，勉強遮住正面砸下的雨水。拉著她鑽進去。",
+          "requiresFlags": [
+            "ch012.rescuedSlip"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.inRecess"
+          ],
+          "nextSceneId": "scene.ch012.rockRecess",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch012.cutMarks"
+      ]
+    },
+    {
+      "id": "scene.ch012.rockRecess",
+      "title": "黑岩凹陷避雨",
+      "locationId": "place.ch012.rockRecess",
+      "narration": [
+        "雨勢仍然很大，至少不再直接砸在臉上。",
+        "話音剛落，雨水從外沿漫進凹陷，將腳下黑泥一點點沖開。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch012.cutMarks",
+          "name": "過分平直的石面",
+          "inspectText": "泥水過後露出一段平直得過分的石面。邊緣留著數道極淡平行切痕，不像自然崩裂。她問這裡是怎麼形成的。看了很久：「有人修過。」",
+          "journalTitle": "有人修過",
+          "journalBody": "凹陷裡露出平行切痕與平整石面。判斷有人修過。誰修的，仍不知道。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawCutMarks"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.workedStone"
+          ]
+        },
+        {
+          "id": "hotspot.ch012.metalStake",
+          "name": "漆黑金屬樁",
+          "inspectText": "石面另一側嵌著半截漆黑金屬樁。表面鏽蝕嚴重，樁身仍保持筆直。根部一圈較深凹痕與周圍自然裂紋並不相連。她問這種地方也有人修。沒有回答。",
+          "journalTitle": "金屬樁",
+          "journalBody": "凹陷內側有鏽蝕金屬樁與等距小孔。痕跡規整，來歷不明。",
+          "requiresFlags": [
+            "ch012.sawCutMarks"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawStake"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.ration",
+          "name": "黑色封裝食品",
+          "inspectText": "從暗袋取出一盒黑色封裝食品。她兩眼放光，看見銀白方塊後光淡了一半。「是那個東西啊喵。」「吃嗎……？」「不吃啊喵……沒有味道……不吃。」將方塊送入口中。",
+          "journalTitle": "沒有味道的方塊",
+          "journalBody": "她不肯吃沒有味道的銀白方塊。自己吃了。",
+          "requiresFlags": [
+            "ch012.sawStake"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.ateRation"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch012.lightStop",
+          "name": "水滴落上月之石",
+          "inspectText": "水珠濺上她臉頰，又落上胸前月之石。她髮梢、肩頭與手臂表面的淡藍流光同時收窄，短暫沉入半透明身體，下一息才再次浮現。水滴落上月之石的那一瞬，停下的是她身上的光。",
+          "journalTitle": "停下的是她身上的光",
+          "journalBody": "水滴落上月之石時，停下的是她身上的淡藍流光。月之石沒有另作解釋。",
+          "requiresFlags": [
+            "ch012.ateRation"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.sawLightStop"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.luluLightPause"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch012.finish",
+          "title": "在凹陷裡等到雨勢稍緩",
+          "resultText": "新出現的中指仍是銀白金屬，關節縫隙間看不見赤紅。緩緩彎了一下手指，又重新鬆開。外面暴雨仍響。",
+          "requiresFlags": [
+            "ch012.sawLightStop"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch012.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch012.cutMarks"
+      ]
+    }
+  ]
+}

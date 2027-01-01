@@ -1,0 +1,26 @@
+{
+  "id": "v1.ch011",
+  "volumeId": "v1",
+  "index": 11,
+  "arcId": "v1.arc.02",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "逃亡",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.11～Ch.15 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch011.beat.start",
+      "summary": "逃亡"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch011",
+  "outlineCore": [
+    "巡檢員因維修流程未完成開始追擊。",
+    "逃出觀測塔。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

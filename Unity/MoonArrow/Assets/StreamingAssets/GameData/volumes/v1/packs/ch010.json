@@ -1,0 +1,55 @@
+{
+  "id": "v1.pack.ch010",
+  "chapterId": "v1.ch010",
+  "formatVersion": 1,
+  "interactive": true,
+  "statusNote": "本章已另掛可玩劇本。此資料包保留統一格式，供索引、記錄與後續加章使用。",
+  "locations": [
+    {
+      "id": "place.ch010.standby",
+      "arcId": "v1.arc.02",
+      "displayName": "巡檢待命室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch010.inspectorDuty",
+      "placeId": "place.ch010.standby",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "確認、校正、按下、等待。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "職責殘響後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [],
+  "outlineBeats": [
+    {
+      "id": "v1.ch010.outline.1",
+      "summary": "發現隱藏的巡檢待命室。"
+    },
+    {
+      "id": "v1.ch010.outline.2",
+      "summary": "右手與待命艙、赤紅核心同步。"
+    }
+  ]
+}
