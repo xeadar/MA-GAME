@@ -1,0 +1,5 @@
+{
+  "relativePath": "Prototype/pv-placeholder.mp4",
+  "placeholderLabel": "PV 片段",
+  "note": "可改 relativePath 指向本機或 StreamingAssets 內的進入世界片段。不要把約 1GB 的 PV 原片提交進倉庫。"
+}
