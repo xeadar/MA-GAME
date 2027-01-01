@@ -15,6 +15,7 @@ namespace MoonArrow.Engine.Narrative
     /// <summary>
     /// 節點地圖可玩樣本的純邏輯狀態。畫面層只讀這裡。
     /// 塔主 2027-01-02 01:34：節點依序播 CG、台詞佔位、戰鬥。戰鬥結束才能去下一節點。
+    /// 塔主 2027-01-02 01:58：戰鬥打到敵人 HP 歸零，畫面層播完敗北演出再回地圖。
     /// </summary>
     public sealed class PrototypeSession
     {
@@ -131,13 +132,21 @@ namespace MoonArrow.Engine.Narrative
         public void CombatBasicAttack()
         {
             Combat?.BasicAttack();
-            TryFinishFight();
         }
 
         public void CombatAbilityCard()
         {
-            Combat?.PlayAbilityCard();
-            TryFinishFight();
+            Combat?.PlayAbilityCard(0);
+        }
+
+        public void CombatAbilityCard(int cardIndex)
+        {
+            Combat?.PlayAbilityCard(cardIndex);
+        }
+
+        public void CombatTick(float deltaSeconds)
+        {
+            Combat?.Tick(deltaSeconds);
         }
 
         public void CombatRetry()
@@ -148,6 +157,7 @@ namespace MoonArrow.Engine.Narrative
         public void LeaveCombat()
         {
             if (Combat == null || Combat.Phase != CombatPhase.Victory) return;
+            if (Combat.EnemyHp > 0) return;
             CompleteFightAndOpenMap();
         }
 
@@ -182,7 +192,7 @@ namespace MoonArrow.Engine.Narrative
             var steps = 0;
             while (Combat != null && Combat.Phase == CombatPhase.Fighting && steps < 40)
             {
-                if (Combat.Orbs >= ProvisionalCombatTuning.AbilityCardCost) Combat.PlayAbilityCard();
+                if (Combat.Orbs >= SimpleCombatSession.CardCost(0)) Combat.PlayAbilityCard(0);
                 else Combat.BasicAttack();
                 if (Combat.Phase == CombatPhase.Defeat) Combat.RetryAfterDefeat();
                 steps++;
@@ -246,14 +256,6 @@ namespace MoonArrow.Engine.Narrative
             }
 
             StartFight();
-        }
-
-        private void TryFinishFight()
-        {
-            if (Combat != null && Combat.Phase == CombatPhase.Victory)
-            {
-                CompleteFightAndOpenMap();
-            }
         }
 
         private void CompleteFightAndOpenMap()

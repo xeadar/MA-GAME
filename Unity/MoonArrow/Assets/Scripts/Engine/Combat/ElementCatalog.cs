@@ -36,6 +36,7 @@ namespace MoonArrow.Engine.Combat
 
         public const string UndeterminedOrbLabel = "珠";
         public const string AbilityCardLabel = "能力卡";
+        public const string AbilityCard2Label = "重擊卡";
         public const string BasicAttackLabel = "基本攻擊";
 
         /// <summary>

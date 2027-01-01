@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using MoonArrow.Engine.Combat;
 using MoonArrow.Engine.Narrative;
 using MoonArrow.Engine.Nodes;
@@ -12,36 +11,62 @@ using UnityEngine.Video;
 namespace MoonArrow.Runtime
 {
     /// <summary>
-    /// 節點地圖、CG 佔位圖、台詞佔位、進入世界片段播放器、簡單戰鬥。無 D-pad。
+    /// 節點地圖、白盒鏡頭 CG、底部字幕、即時戰鬥 HUD。無 D-pad、無立繪、無文字框。
     /// </summary>
     public sealed class NodeMapHudController : MonoBehaviour
     {
         private NodeMapPrototypeBootstrap _boot;
         private Font _font;
         private Canvas _canvas;
+        private RectTransform _safeRoot;
         private Text _title;
-        private Text _body;
+        private Text _speaker;
+        private Text _subtitle;
         private Text _hint;
-        private Text _cgLabel;
-        private Text _shotLabel;
-        private Text _noteLabel;
         private RectTransform _nodeRoot;
         private RectTransform _combatRoot;
-        private RectTransform _cgRoot;
+        private RectTransform _storyRoot;
         private RawImage _videoImage;
-        private RawImage _cgImage;
         private VideoPlayer _video;
         private RenderTexture _videoRt;
-        private Texture2D _cgTexture;
-        private string _loadedCgPath;
-        private Text _combatStatus;
+        private Text _playerHpText;
+        private RectTransform _playerHpFill;
+        private RectTransform _enemyHud;
+        private RectTransform _enemyHpFill;
+        private readonly Image[] _breakSegments = new Image[6];
+        private Text _breakBanner;
         private Text _orbText;
-        private RectTransform _hpFill;
+        private readonly Image[] _orbPips = new Image[8];
         private readonly Dictionary<string, Button> _nodeButtons = new Dictionary<string, Button>();
         private Button _skipButton;
-        private Button _replayButton;
         private Button _retryButton;
+        private Button _card0;
+        private Button _card1;
+        private Image _card0Image;
+        private Image _card1Image;
+        private Image _flash;
+        private Image _fade;
         private EntryClipConfigData _clipConfig;
+        private PrototypeScreen _shownScreen = PrototypeScreen.EntryClip;
+        private string _shownStepId;
+        private float _shotTime;
+        private float _inputLockUntil;
+        private float _card0ReadyAt;
+        private float _card1ReadyAt;
+        private float _basicReadyAt;
+        private float _flashAge = -1f;
+        private float _fadeAge = -1f;
+        private bool _fadeOut;
+        private bool _pendingCombatFlash;
+        private int _seenDamageSerial;
+        private readonly List<FloatText> _floats = new List<FloatText>();
+
+        private struct FloatText
+        {
+            public Text Label;
+            public float Age;
+            public Vector3 World;
+        }
 
         public void Bind(NodeMapPrototypeBootstrap boot)
         {
@@ -63,13 +88,13 @@ namespace MoonArrow.Runtime
 
         private void Update()
         {
+            TickPresentation();
             Refresh();
         }
 
         private void OnDestroy()
         {
             if (_videoRt != null) _videoRt.Release();
-            if (_cgTexture != null) Destroy(_cgTexture);
         }
 
         public void Refresh()
@@ -84,20 +109,16 @@ namespace MoonArrow.Runtime
             var story = entry || cg || dialogue;
             var map = session.Screen == PrototypeScreen.NodeMap;
             var combat = session.Screen == PrototypeScreen.Combat;
-            _cgRoot.gameObject.SetActive(story);
+            _storyRoot.gameObject.SetActive(story);
             _nodeRoot.gameObject.SetActive(map);
             _combatRoot.gameObject.SetActive(combat);
             _skipButton.gameObject.SetActive(story);
-            _replayButton.gameObject.SetActive(!story && session.OpeningDone);
+            _title.transform.parent.gameObject.SetActive(!combat);
 
             if (story) ShowStory(session);
-            var storyBg = _cgRoot.GetComponent<UnityEngine.UI.Image>();
-            if (storyBg != null)
-            {
-                storyBg.color = dialogue ? new Color(0.07f, 0.08f, 0.11f, 1f) : new Color(0f, 0f, 0f, 0f);
-            }
             if (map) ShowMap(session);
             if (combat) ShowCombat(session);
+
             var stage = GetComponent<CombatPlaceholderStage>();
             if (stage != null)
             {
@@ -109,21 +130,51 @@ namespace MoonArrow.Runtime
             Debug.developerConsoleVisible = false;
         }
 
+        private void TickPresentation()
+        {
+            if (_boot == null || _boot.Session == null) return;
+            var session = _boot.Session;
+            var stepId = session.CurrentStep != null ? session.CurrentStep.Id : session.Screen.ToString();
+            if (session.Screen != _shownScreen || stepId != _shownStepId)
+            {
+                var enteringCombat = session.Screen == PrototypeScreen.Combat && _shownScreen != PrototypeScreen.Combat;
+                var leavingCombat = _shownScreen == PrototypeScreen.Combat && session.Screen != PrototypeScreen.Combat;
+                _shownScreen = session.Screen;
+                _shownStepId = stepId;
+                _shotTime = 0f;
+                _inputLockUntil = Time.unscaledTime + 0.28f;
+                if (enteringCombat)
+                {
+                    _pendingCombatFlash = true;
+                    _flashAge = 0f;
+                }
+                else if (leavingCombat)
+                {
+                    _fadeAge = 0f;
+                    _fadeOut = false;
+                }
+                else
+                {
+                    _fadeAge = 0f;
+                    _fadeOut = false;
+                }
+            }
+
+            _shotTime += Time.unscaledDeltaTime;
+            TickFlash();
+            TickFade();
+            TickFloats();
+        }
+
         private void ShowStory(PrototypeSession session)
         {
             var entry = session.Screen == PrototypeScreen.EntryClip;
             _videoImage.gameObject.SetActive(entry);
-            _cgImage.gameObject.SetActive(session.Screen == PrototypeScreen.Cg);
-            _cgLabel.gameObject.SetActive(false);
-            _shotLabel.gameObject.SetActive(false);
-            _noteLabel.gameObject.SetActive(false);
-            _body.transform.parent.gameObject.SetActive(session.Screen == PrototypeScreen.Dialogue);
-
             if (entry)
             {
-                _body.text = string.Empty;
-                _hint.text = _clipConfig.placeholderLabel;
-                _cgLabel.text = string.Empty;
+                _speaker.text = string.Empty;
+                _subtitle.text = _clipConfig.placeholderLabel;
+                _hint.text = PlayerFacingCopy.TapHint;
                 EnsureVideoPlaying();
                 return;
             }
@@ -132,17 +183,19 @@ namespace MoonArrow.Runtime
             var step = session.CurrentStep;
             if (session.Screen == PrototypeScreen.Cg && step != null)
             {
-                LoadCg(step.ImageRelativePath);
-                _cgLabel.text = step.CgLabel;
-                _shotLabel.text = step.ShotName;
-                _body.text = string.Empty;
+                _speaker.text = string.IsNullOrEmpty(step.CgLabel) ? PlayerFacingCopy.ShotSpeaker : step.CgLabel;
+                var line = step.ShotName;
+                if (!string.IsNullOrEmpty(step.ProvisionalNote))
+                {
+                    line = line + "  " + step.ProvisionalNote;
+                }
+
+                _subtitle.text = line;
             }
             else
             {
-                _cgImage.texture = null;
-                _cgLabel.text = string.Empty;
-                _shotLabel.text = string.Empty;
-                _body.text = step != null ? step.DialogueText : PlayerFacingCopy.DialoguePlaceholder;
+                _speaker.text = PlayerFacingCopy.NarratorName;
+                _subtitle.text = step != null ? step.DialogueText : PlayerFacingCopy.DialoguePlaceholder;
             }
 
             _hint.text = PlayerFacingCopy.TapHint;
@@ -151,7 +204,8 @@ namespace MoonArrow.Runtime
         private void ShowMap(PrototypeSession session)
         {
             StopVideo();
-            _body.text = string.Empty;
+            _speaker.text = string.Empty;
+            _subtitle.text = string.Empty;
             _hint.text = session.Travel.CanLeaveCurrentNode() ? "點下一個停留點" : "先完成這裡";
             var travel = session.Travel;
             foreach (var pair in _nodeButtons)
@@ -177,37 +231,175 @@ namespace MoonArrow.Runtime
             StopVideo();
             var fight = session.Combat;
             if (fight == null) return;
-            _orbText.text = ElementCatalog.UndeterminedOrbLabel + " " + fight.Orbs;
-            var fill = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
-            _hpFill.anchorMin = new Vector2(0f, 0f);
-            _hpFill.anchorMax = new Vector2(fill, 1f);
-            _hpFill.offsetMin = Vector2.zero;
-            _hpFill.offsetMax = Vector2.zero;
-            var phase = fight.Phase == CombatPhase.Break ? PlayerFacingCopy.BreakLabel : fight.FoeLabel;
-            _combatStatus.text = phase + "  防護 " + fight.Guard + "  身 " + fight.PlayerHp;
-            _hint.text = fight.Phase == CombatPhase.Defeat ? PlayerFacingCopy.RetryLabel : "點基本攻擊取得珠，再打出能力卡";
+            _speaker.text = string.Empty;
+            _subtitle.text = string.Empty;
+            _hint.text = fight.Phase == CombatPhase.Defeat ? PlayerFacingCopy.RetryLabel : string.Empty;
+
+            var playerFill = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
+            _playerHpFill.anchorMin = Vector2.zero;
+            _playerHpFill.anchorMax = new Vector2(playerFill, 1f);
+            _playerHpFill.offsetMin = Vector2.zero;
+            _playerHpFill.offsetMax = Vector2.zero;
+            _playerHpText.text = fight.PlayerHp.ToString();
+
+            var enemyFill = CombatHudSync.HealthFill(fight.EnemyHp, ProvisionalCombatTuning.EnemyHp);
+            _enemyHpFill.anchorMin = Vector2.zero;
+            _enemyHpFill.anchorMax = new Vector2(enemyFill, 1f);
+            _enemyHpFill.offsetMin = Vector2.zero;
+            _enemyHpFill.offsetMax = Vector2.zero;
+            for (var i = 0; i < _breakSegments.Length; i++)
+            {
+                _breakSegments[i].color = i < fight.Guard
+                    ? new Color(0.95f, 0.55f, 0.16f, 1f)
+                    : new Color(0.22f, 0.14f, 0.08f, 0.9f);
+            }
+            _breakBanner.gameObject.SetActive(fight.Phase == CombatPhase.Break);
+            _breakBanner.text = PlayerFacingCopy.BreakLabel;
+
+            _orbText.text = ElementCatalog.UndeterminedOrbLabel;
+            for (var i = 0; i < _orbPips.Length; i++)
+            {
+                _orbPips[i].color = i < fight.Orbs
+                    ? new Color(0.72f, 0.86f, 1f, 0.95f)
+                    : new Color(0.18f, 0.2f, 0.24f, 0.8f);
+            }
+
+            RefreshCard(_card0, _card0Image, 0, fight, _card0ReadyAt);
+            RefreshCard(_card1, _card1Image, 1, fight, _card1ReadyAt);
+            PlaceEnemyHud();
+            SpawnDamageIfNeeded(fight);
+
             if (_retryButton != null)
             {
                 _retryButton.gameObject.SetActive(fight.Phase == CombatPhase.Defeat);
             }
         }
 
-        private void LoadCg(string relativePath)
+        private void RefreshCard(Button button, Image image, int index, SimpleCombatSession fight, float readyAt)
         {
-            if (string.IsNullOrEmpty(relativePath)) return;
-            if (_loadedCgPath == relativePath && _cgTexture != null)
+            var cost = SimpleCombatSession.CardCost(index);
+            var cooling = Time.unscaledTime < readyAt;
+            var canUse = !cooling && fight.Orbs >= cost && fight.Phase != CombatPhase.Victory && fight.Phase != CombatPhase.Defeat;
+            button.interactable = canUse;
+            image.color = canUse
+                ? new Color(0.18f, 0.28f, 0.42f, 0.94f)
+                : new Color(0.12f, 0.13f, 0.16f, 0.72f);
+        }
+
+        private void PlaceEnemyHud()
+        {
+            var stage = GetComponent<CombatPlaceholderStage>();
+            var cam = Camera.main;
+            if (stage == null || cam == null || _enemyHud == null) return;
+            var screen = cam.WorldToScreenPoint(stage.EnemyHeadPoint + Vector3.up * 0.35f);
+            if (screen.z < 0f)
             {
-                _cgImage.texture = _cgTexture;
+                _enemyHud.gameObject.SetActive(false);
                 return;
             }
 
-            var path = Path.Combine(Application.streamingAssetsPath, relativePath);
-            if (!File.Exists(path)) return;
-            var bytes = File.ReadAllBytes(path);
-            if (_cgTexture == null) _cgTexture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            _cgTexture.LoadImage(bytes);
-            _cgImage.texture = _cgTexture;
-            _loadedCgPath = relativePath;
+            _enemyHud.gameObject.SetActive(true);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                _combatRoot, screen, null, out var local);
+            _enemyHud.anchoredPosition = local + new Vector2(0f, 36f);
+            if (_breakBanner.gameObject.activeSelf)
+            {
+                _breakBanner.rectTransform.anchoredPosition = local + new Vector2(0f, 92f);
+            }
+        }
+
+        private void SpawnDamageIfNeeded(SimpleCombatSession fight)
+        {
+            if (fight.ActionSerial == _seenDamageSerial) return;
+            _seenDamageSerial = fight.ActionSerial;
+            if (fight.LastDamageDealt <= 0) return;
+            var stage = GetComponent<CombatPlaceholderStage>();
+            if (stage == null) return;
+            var go = new GameObject("DamageFloat", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(_combatRoot, false);
+            var text = go.GetComponent<Text>();
+            text.font = _font;
+            text.fontSize = fight.Phase == CombatPhase.Break || fight.LastDamageDealt >= 8 ? 54 : 36;
+            text.fontStyle = FontStyle.Bold;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.color = fight.LastDamageDealt >= 8 ? new Color(1f, 0.86f, 0.32f) : Color.white;
+            text.text = fight.LastDamageDealt.ToString();
+            text.raycastTarget = false;
+            var rect = text.rectTransform;
+            rect.sizeDelta = new Vector2(160f, 64f);
+            _floats.Add(new FloatText
+            {
+                Label = text,
+                Age = 0f,
+                World = stage.EnemyHeadPoint
+            });
+        }
+
+        private void TickFloats()
+        {
+            var cam = Camera.main;
+            for (var i = _floats.Count - 1; i >= 0; i--)
+            {
+                var item = _floats[i];
+                if (item.Label == null)
+                {
+                    _floats.RemoveAt(i);
+                    continue;
+                }
+
+                item.Age += Time.unscaledDeltaTime;
+                item.World += Vector3.up * Time.unscaledDeltaTime * 0.8f;
+                if (cam != null)
+                {
+                    var screen = cam.WorldToScreenPoint(item.World);
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(_combatRoot, screen, null, out var local);
+                    item.Label.rectTransform.anchoredPosition = local;
+                }
+
+                var c = item.Label.color;
+                c.a = 1f - Mathf.Clamp01(item.Age / 0.95f);
+                item.Label.color = c;
+                _floats[i] = item;
+                if (item.Age >= 0.95f)
+                {
+                    Destroy(item.Label.gameObject);
+                    _floats.RemoveAt(i);
+                }
+            }
+        }
+
+        private void TickFlash()
+        {
+            if (_flash == null) return;
+            if (_flashAge < 0f)
+            {
+                _flash.color = new Color(1f, 1f, 1f, 0f);
+                return;
+            }
+
+            _flashAge += Time.unscaledDeltaTime;
+            var a = _flashAge < 0.08f ? 1f : Mathf.Clamp01(1f - (_flashAge - 0.08f) / 0.22f);
+            _flash.color = new Color(1f, 1f, 1f, a);
+            if (_flashAge >= 0.32f)
+            {
+                _flashAge = -1f;
+                _pendingCombatFlash = false;
+            }
+        }
+
+        private void TickFade()
+        {
+            if (_fade == null) return;
+            if (_fadeAge < 0f)
+            {
+                if (!_pendingCombatFlash) _fade.color = new Color(0f, 0f, 0f, 0f);
+                return;
+            }
+
+            _fadeAge += Time.unscaledDeltaTime;
+            var a = Mathf.Clamp01(1f - _fadeAge / 0.28f);
+            _fade.color = new Color(0f, 0f, 0f, a * 0.85f);
+            if (_fadeAge >= 0.28f) _fadeAge = -1f;
         }
 
         private void EnsureVideoPlaying()
@@ -228,43 +420,75 @@ namespace MoonArrow.Runtime
         {
             var rig = FindFirstObjectByType<RiftW1CameraRig>();
             var cam = Camera.main;
-            if (combat && stage != null && cam != null)
+            if (rig != null) rig.enabled = false;
+            if (cam == null || stage == null) return;
+
+            if (combat)
             {
-                if (rig != null) rig.enabled = false;
                 stage.FrameCombatCamera(cam);
                 return;
             }
 
-            var target = NodeWorld(session.Travel.CurrentNodeId);
-            foreach (var player in FindObjectsByType<RiftW1PlayerController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (session.Screen == PrototypeScreen.NodeMap)
             {
-                player.transform.position = target;
-            }
-
-            if (rig != null)
-            {
-                rig.enabled = true;
-                rig.Distance = 11.5f;
-                rig.Height = 4.4f;
-                rig.SetPitch(22f);
-                rig.SnapBehindTarget();
+                stage.FrameMapCamera(cam);
                 return;
             }
 
-            if (cam == null) return;
-            cam.enabled = true;
-            cam.transform.position = target + new Vector3(0f, 8.5f, -12f);
-            cam.transform.LookAt(target + Vector3.up * 1.4f);
+            var shotId = "cg1";
+            if (session.Screen == PrototypeScreen.EntryClip) shotId = "cg1";
+            else if (session.CurrentStep != null && session.CurrentStep.Kind == NodeStepKind.Cg)
+            {
+                shotId = session.CurrentStep.CgId;
+            }
+            else if (!string.IsNullOrEmpty(session.LastCgId))
+            {
+                shotId = session.LastCgId;
+            }
+
+            stage.FrameStoryCamera(cam, shotId, _shotTime);
         }
 
-        private static Vector3 NodeWorld(string nodeId)
+        private bool InputLocked()
         {
-            switch (nodeId)
+            return Time.unscaledTime < _inputLockUntil;
+        }
+
+        private void TryAdvanceStory()
+        {
+            if (InputLocked()) return;
+            _boot.Session.TapAdvance();
+            _inputLockUntil = Time.unscaledTime + 0.28f;
+            Refresh();
+        }
+
+        private void TryBasicAttack()
+        {
+            if (_boot.Session.Screen != PrototypeScreen.Combat) return;
+            if (_boot.Session.Combat == null) return;
+            if (_boot.Session.Combat.Phase == CombatPhase.Victory || _boot.Session.Combat.Phase == CombatPhase.Defeat) return;
+            if (Time.unscaledTime < _basicReadyAt) return;
+            var director = GetComponent<CombatDirector>();
+            if (director != null && director.DefeatPlaying) return;
+            _basicReadyAt = Time.unscaledTime + 0.32f;
+            _boot.Session.CombatBasicAttack();
+            Refresh();
+        }
+
+        private void TryPlayCard(int index)
+        {
+            if (_boot.Session.Combat == null) return;
+            var readyAt = index == 1 ? _card1ReadyAt : _card0ReadyAt;
+            if (Time.unscaledTime < readyAt) return;
+            var before = _boot.Session.Combat.Orbs;
+            _boot.Session.CombatAbilityCard(index);
+            if (_boot.Session.Combat.Orbs < before)
             {
-                case RiftNodeIds.Bone: return RiftW1Layout.Site1BonePlain + Vector3.up;
-                case RiftNodeIds.Mirror: return RiftW1Layout.Site2MirrorWall + Vector3.up;
-                default: return RiftW1Layout.Site1BonePlain + Vector3.up;
+                if (index == 1) _card1ReadyAt = Time.unscaledTime + 3.2f;
+                else _card0ReadyAt = Time.unscaledTime + 2.4f;
             }
+
+            Refresh();
         }
 
         private void Build()
@@ -280,19 +504,25 @@ namespace MoonArrow.Runtime
             scaler.matchWidthOrHeight = 0.5f;
             canvasGo.AddComponent<GraphicRaycaster>();
 
-            var top = Panel(canvasGo.transform, "TopBar", new Color(0.06f, 0.08f, 0.13f, 0.84f));
+            var safeGo = new GameObject("SafeArea", typeof(RectTransform));
+            safeGo.transform.SetParent(canvasGo.transform, false);
+            _safeRoot = safeGo.GetComponent<RectTransform>();
+            Stretch(_safeRoot);
+            safeGo.AddComponent<SafeAreaFitter>();
+
+            var top = Panel(_safeRoot, "TopBar", new Color(0.06f, 0.08f, 0.13f, 0.72f));
             top.anchorMin = new Vector2(0f, 1f);
             top.anchorMax = new Vector2(1f, 1f);
             top.pivot = new Vector2(0.5f, 1f);
-            top.anchoredPosition = new Vector2(0f, -80f);
-            top.sizeDelta = new Vector2(-48f, 96f);
-            _title = Label(top, "Title", PlayerFacingCopy.PlayerTitle, 36, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            top.anchoredPosition = Vector2.zero;
+            top.sizeDelta = new Vector2(-24f, 72f);
+            _title = Label(top, "Title", PlayerFacingCopy.PlayerTitle, 32, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
             Stretch(_title.rectTransform);
 
-            _cgRoot = Panel(canvasGo.transform, "CgRoot", new Color(0f, 0f, 0f, 0.0f));
-            Stretch(_cgRoot);
+            _storyRoot = Panel(canvasGo.transform, "StoryRoot", new Color(0f, 0f, 0f, 0f));
+            Stretch(_storyRoot);
             _videoImage = new GameObject("EntryClip", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
-            _videoImage.transform.SetParent(_cgRoot, false);
+            _videoImage.transform.SetParent(_storyRoot, false);
             Stretch(_videoImage.rectTransform);
             _videoImage.color = Color.white;
             _videoRt = new RenderTexture(720, 1280, 0);
@@ -304,122 +534,164 @@ namespace MoonArrow.Runtime
             _video.targetTexture = _videoRt;
             _video.audioOutputMode = VideoAudioOutputMode.None;
 
-            _cgImage = new GameObject("CgImage", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
-            _cgImage.transform.SetParent(_cgRoot, false);
-            Stretch(_cgImage.rectTransform);
-            _cgImage.color = Color.white;
-
-            _cgLabel = Label(_cgRoot, "CgLabel", string.Empty, 64, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
-            _cgLabel.rectTransform.anchorMin = new Vector2(0f, 0.62f);
-            _cgLabel.rectTransform.anchorMax = new Vector2(1f, 0.74f);
-            _cgLabel.rectTransform.offsetMin = Vector2.zero;
-            _cgLabel.rectTransform.offsetMax = Vector2.zero;
-
-            _shotLabel = Label(_cgRoot, "ShotLabel", string.Empty, 32, FontStyle.Normal, new Color(0.95f, 0.95f, 0.9f), TextAnchor.MiddleCenter);
-            _shotLabel.rectTransform.anchorMin = new Vector2(0.06f, 0.50f);
-            _shotLabel.rectTransform.anchorMax = new Vector2(0.94f, 0.62f);
-            _shotLabel.rectTransform.offsetMin = Vector2.zero;
-            _shotLabel.rectTransform.offsetMax = Vector2.zero;
-
-            _noteLabel = Label(_cgRoot, "NoteLabel", string.Empty, 30, FontStyle.Bold, new Color(0.95f, 0.82f, 0.42f), TextAnchor.MiddleCenter);
-            _noteLabel.rectTransform.anchorMin = new Vector2(0.1f, 0.44f);
-            _noteLabel.rectTransform.anchorMax = new Vector2(0.9f, 0.50f);
-            _noteLabel.rectTransform.offsetMin = Vector2.zero;
-            _noteLabel.rectTransform.offsetMax = Vector2.zero;
-
-            var textPanel = Panel(_cgRoot, "NovelPanel", new Color(0.05f, 0.06f, 0.09f, 0.88f));
-            textPanel.anchorMin = new Vector2(0f, 0f);
-            textPanel.anchorMax = new Vector2(1f, 0f);
-            textPanel.pivot = new Vector2(0.5f, 0f);
-            textPanel.anchoredPosition = new Vector2(0f, 160f);
-            textPanel.sizeDelta = new Vector2(-48f, 280f);
-            _body = Label(textPanel, "NovelText", string.Empty, 40, FontStyle.Normal, new Color(0.95f, 0.95f, 0.93f), TextAnchor.MiddleCenter);
-            Stretch(_body.rectTransform);
-            _body.rectTransform.offsetMin = new Vector2(28f, 28f);
-            _body.rectTransform.offsetMax = new Vector2(-28f, -28f);
-            _body.horizontalOverflow = HorizontalWrapMode.Wrap;
-            _body.verticalOverflow = VerticalWrapMode.Overflow;
-
-            var tapCatcher = Panel(_cgRoot, "TapCatcher", new Color(0f, 0f, 0f, 0.01f));
+            var tapCatcher = Panel(_storyRoot, "TapCatcher", new Color(0f, 0f, 0f, 0.01f));
             Stretch(tapCatcher);
             var tapBtn = tapCatcher.gameObject.AddComponent<Button>();
             tapBtn.targetGraphic = tapCatcher.GetComponent<Image>();
-            tapBtn.onClick.AddListener(() =>
-            {
-                _boot.Session.TapAdvance();
-                Refresh();
-            });
+            tapBtn.onClick.AddListener(TryAdvanceStory);
+
+            _speaker = Label(_safeRoot, "Speaker", string.Empty, 24, FontStyle.Normal, new Color(0.86f, 0.86f, 0.8f), TextAnchor.MiddleCenter);
+            _speaker.rectTransform.anchorMin = new Vector2(0.1f, 0f);
+            _speaker.rectTransform.anchorMax = new Vector2(0.9f, 0f);
+            _speaker.rectTransform.pivot = new Vector2(0.5f, 0f);
+            _speaker.rectTransform.anchoredPosition = new Vector2(0f, 168f);
+            _speaker.rectTransform.sizeDelta = new Vector2(0f, 36f);
+
+            _subtitle = Label(_safeRoot, "Subtitle", string.Empty, 36, FontStyle.Normal, Color.white, TextAnchor.MiddleCenter);
+            _subtitle.rectTransform.anchorMin = new Vector2(0.08f, 0f);
+            _subtitle.rectTransform.anchorMax = new Vector2(0.92f, 0f);
+            _subtitle.rectTransform.pivot = new Vector2(0.5f, 0f);
+            _subtitle.rectTransform.anchoredPosition = new Vector2(0f, 88f);
+            _subtitle.rectTransform.sizeDelta = new Vector2(0f, 80f);
+            _subtitle.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _subtitle.verticalOverflow = VerticalWrapMode.Overflow;
 
             _nodeRoot = new GameObject("NodeRoot", typeof(RectTransform)).GetComponent<RectTransform>();
-            _nodeRoot.SetParent(canvasGo.transform, false);
+            _nodeRoot.SetParent(_safeRoot, false);
             Stretch(_nodeRoot);
             CreateNodeButton(RiftNodeIds.Bone, new Vector2(0.50f, 0.42f));
             CreateNodeButton(RiftNodeIds.Mirror, new Vector2(0.50f, 0.58f));
 
-            _combatRoot = Panel(canvasGo.transform, "CombatRoot", new Color(0.05f, 0.06f, 0.10f, 0.82f));
-            _combatRoot.anchorMin = new Vector2(0f, 0f);
-            _combatRoot.anchorMax = new Vector2(1f, 0.34f);
-            _combatRoot.offsetMin = Vector2.zero;
-            _combatRoot.offsetMax = Vector2.zero;
-            _combatStatus = Label(_combatRoot, "CombatStatus", string.Empty, 30, FontStyle.Bold, Color.white, TextAnchor.UpperCenter);
-            _combatStatus.rectTransform.anchorMin = new Vector2(0f, 1f);
-            _combatStatus.rectTransform.anchorMax = new Vector2(1f, 1f);
-            _combatStatus.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _combatStatus.rectTransform.anchoredPosition = new Vector2(0f, -18f);
-            _combatStatus.rectTransform.sizeDelta = new Vector2(-40f, 44f);
+            _combatRoot = new GameObject("CombatRoot", typeof(RectTransform)).GetComponent<RectTransform>();
+            _combatRoot.SetParent(canvasGo.transform, false);
+            Stretch(_combatRoot);
 
-            var hpBg = Panel(_combatRoot, "HpBg", new Color(0.2f, 0.2f, 0.22f, 1f));
-            hpBg.anchorMin = new Vector2(0.1f, 1f);
-            hpBg.anchorMax = new Vector2(0.9f, 1f);
-            hpBg.pivot = new Vector2(0.5f, 1f);
-            hpBg.anchoredPosition = new Vector2(0f, -70f);
+            var combatTap = Panel(_combatRoot, "CombatTap", new Color(0f, 0f, 0f, 0.01f));
+            Stretch(combatTap);
+            var combatBtn = combatTap.gameObject.AddComponent<Button>();
+            combatBtn.targetGraphic = combatTap.GetComponent<Image>();
+            combatBtn.onClick.AddListener(TryBasicAttack);
+
+            var combatSafe = new GameObject("CombatSafe", typeof(RectTransform));
+            combatSafe.transform.SetParent(_combatRoot, false);
+            var combatSafeRect = combatSafe.GetComponent<RectTransform>();
+            Stretch(combatSafeRect);
+            combatSafe.AddComponent<SafeAreaFitter>();
+
+            var hpBg = Panel(combatSafeRect, "PlayerHpBg", new Color(0.08f, 0.1f, 0.1f, 0.82f));
+            hpBg.anchorMin = new Vector2(0.28f, 0f);
+            hpBg.anchorMax = new Vector2(0.72f, 0f);
+            hpBg.pivot = new Vector2(0.5f, 0f);
+            hpBg.anchoredPosition = new Vector2(0f, 36f);
             hpBg.sizeDelta = new Vector2(0f, 28f);
-            _hpFill = Panel(hpBg, "HpFill", new Color(0.75f, 0.28f, 0.22f, 1f));
-            Stretch(_hpFill);
+            _playerHpFill = Panel(hpBg, "PlayerHpFill", new Color(0.28f, 0.78f, 0.38f, 1f));
+            Stretch(_playerHpFill);
+            _playerHpText = Label(hpBg, "PlayerHpText", "36", 22, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            Stretch(_playerHpText.rectTransform);
 
-            _orbText = Label(_combatRoot, "Orbs", "珠 0", 30, FontStyle.Bold, new Color(0.85f, 0.9f, 1f), TextAnchor.MiddleCenter);
-            _orbText.rectTransform.anchorMin = new Vector2(0f, 0.52f);
-            _orbText.rectTransform.anchorMax = new Vector2(1f, 0.68f);
+            var orbRoot = new GameObject("OrbRoot", typeof(RectTransform)).GetComponent<RectTransform>();
+            orbRoot.SetParent(combatSafeRect, false);
+            orbRoot.anchorMin = new Vector2(0f, 0f);
+            orbRoot.anchorMax = new Vector2(0f, 0f);
+            orbRoot.pivot = new Vector2(0f, 0f);
+            orbRoot.anchoredPosition = new Vector2(28f, 84f);
+            orbRoot.sizeDelta = new Vector2(280f, 70f);
+            _orbText = Label(orbRoot, "OrbLabel", "珠", 22, FontStyle.Bold, new Color(0.85f, 0.9f, 1f), TextAnchor.MiddleLeft);
+            _orbText.rectTransform.anchorMin = new Vector2(0f, 0.55f);
+            _orbText.rectTransform.anchorMax = new Vector2(1f, 1f);
             _orbText.rectTransform.offsetMin = Vector2.zero;
             _orbText.rectTransform.offsetMax = Vector2.zero;
+            for (var i = 0; i < _orbPips.Length; i++)
+            {
+                var pip = Panel(orbRoot, "Orb" + i, new Color(0.18f, 0.2f, 0.24f, 0.8f));
+                pip.anchorMin = new Vector2(0f, 0f);
+                pip.anchorMax = new Vector2(0f, 0f);
+                pip.pivot = new Vector2(0f, 0f);
+                pip.anchoredPosition = new Vector2(i * 32f, 4f);
+                pip.sizeDelta = new Vector2(26f, 26f);
+                _orbPips[i] = pip.GetComponent<Image>();
+            }
 
-            MakeButton(_combatRoot, "BasicAttack", ElementCatalog.BasicAttackLabel, new Vector2(0.28f, 0.28f), new Vector2(280f, 96f), () =>
+            _card0 = MakeButton(combatSafeRect, "AbilityCard0", ElementCatalog.AbilityCardLabel, new Vector2(0.74f, 0.15f), new Vector2(230f, 100f), () => TryPlayCard(0));
+            _card1 = MakeButton(combatSafeRect, "AbilityCard1", ElementCatalog.AbilityCard2Label, new Vector2(0.74f, 0.26f), new Vector2(230f, 100f), () => TryPlayCard(1));
+            _card0Image = _card0.GetComponent<Image>();
+            _card1Image = _card1.GetComponent<Image>();
+
+            _enemyHud = new GameObject("EnemyHud", typeof(RectTransform)).GetComponent<RectTransform>();
+            _enemyHud.SetParent(_combatRoot, false);
+            _enemyHud.sizeDelta = new Vector2(220f, 42f);
+            var enemyHpBg = Panel(_enemyHud, "EnemyHpBg", new Color(0.12f, 0.08f, 0.08f, 0.9f));
+            enemyHpBg.anchorMin = new Vector2(0f, 0.52f);
+            enemyHpBg.anchorMax = new Vector2(1f, 1f);
+            enemyHpBg.offsetMin = Vector2.zero;
+            enemyHpBg.offsetMax = Vector2.zero;
+            _enemyHpFill = Panel(enemyHpBg, "EnemyHpFill", new Color(0.82f, 0.18f, 0.16f, 1f));
+            Stretch(_enemyHpFill);
+            var breakBg = Panel(_enemyHud, "BreakBg", new Color(0.16f, 0.1f, 0.06f, 0.9f));
+            breakBg.anchorMin = new Vector2(0f, 0f);
+            breakBg.anchorMax = new Vector2(1f, 0.42f);
+            breakBg.offsetMin = Vector2.zero;
+            breakBg.offsetMax = Vector2.zero;
+            for (var i = 0; i < _breakSegments.Length; i++)
             {
-                _boot.Session.CombatBasicAttack();
-                Refresh();
-            });
-            MakeButton(_combatRoot, "AbilityCard", ElementCatalog.AbilityCardLabel, new Vector2(0.72f, 0.28f), new Vector2(280f, 96f), () =>
-            {
-                _boot.Session.CombatAbilityCard();
-                Refresh();
-            });
-            _retryButton = MakeButton(_combatRoot, "Retry", PlayerFacingCopy.RetryLabel, new Vector2(0.5f, 0.08f), new Vector2(280f, 80f), () =>
+                var seg = Panel(breakBg, "BreakSeg" + i, new Color(0.95f, 0.55f, 0.16f, 1f));
+                var x0 = i / 6f;
+                var x1 = (i + 1) / 6f;
+                seg.anchorMin = new Vector2(x0, 0f);
+                seg.anchorMax = new Vector2(x1, 1f);
+                seg.offsetMin = new Vector2(2f, 2f);
+                seg.offsetMax = new Vector2(-2f, -2f);
+                _breakSegments[i] = seg.GetComponent<Image>();
+            }
+            var lockMark = Label(_enemyHud, "LockMark", "▼", 22, FontStyle.Bold, new Color(1f, 0.92f, 0.4f), TextAnchor.MiddleCenter);
+            lockMark.rectTransform.anchorMin = new Vector2(0.5f, 1f);
+            lockMark.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            lockMark.rectTransform.pivot = new Vector2(0.5f, 0f);
+            lockMark.rectTransform.anchoredPosition = new Vector2(0f, 4f);
+            lockMark.rectTransform.sizeDelta = new Vector2(40f, 28f);
+
+            _breakBanner = Label(_combatRoot, "BreakBanner", PlayerFacingCopy.BreakLabel, 48, FontStyle.Bold, new Color(1f, 0.86f, 0.28f), TextAnchor.MiddleCenter);
+            _breakBanner.rectTransform.sizeDelta = new Vector2(280f, 64f);
+            _breakBanner.gameObject.SetActive(false);
+
+            _retryButton = MakeButton(combatSafeRect, "Retry", PlayerFacingCopy.RetryLabel, new Vector2(0.5f, 0.12f), new Vector2(280f, 80f), () =>
             {
                 if (_boot.Session.Combat != null && _boot.Session.Combat.Phase == CombatPhase.Defeat)
                 {
                     _boot.Session.CombatRetry();
+                    GetComponent<CombatPlaceholderStage>()?.ResetPresentation();
                 }
 
                 Refresh();
             });
 
-            _skipButton = MakeButton(canvasGo.transform, "Skip", PlayerFacingCopy.SkipLabel, new Vector2(0.86f, 0.93f), new Vector2(160f, 72f), () =>
+            var skipSafe = new GameObject("SkipSafe", typeof(RectTransform));
+            skipSafe.transform.SetParent(canvasGo.transform, false);
+            var skipSafeRect = skipSafe.GetComponent<RectTransform>();
+            Stretch(skipSafeRect);
+            skipSafe.AddComponent<SafeAreaFitter>();
+            _skipButton = MakeButton(skipSafeRect, "Skip", PlayerFacingCopy.SkipLabel, new Vector2(0.88f, 0.94f), new Vector2(150f, 64f), () =>
             {
+                if (InputLocked()) return;
                 _boot.Session.SkipCg();
                 Refresh();
             });
-            _replayButton = MakeButton(canvasGo.transform, "Replay", PlayerFacingCopy.ReplayLabel, new Vector2(0.86f, 0.93f), new Vector2(160f, 72f), () =>
-            {
-                _boot.Session.ReplayLastCg();
-                Refresh();
-            });
 
-            _hint = Label(canvasGo.transform, "Hint", string.Empty, 26, FontStyle.Normal, new Color(0.9f, 0.9f, 0.88f), TextAnchor.MiddleCenter);
+            _hint = Label(_safeRoot, "Hint", string.Empty, 22, FontStyle.Normal, new Color(0.9f, 0.9f, 0.88f), TextAnchor.MiddleCenter);
             _hint.rectTransform.anchorMin = new Vector2(0f, 0f);
             _hint.rectTransform.anchorMax = new Vector2(1f, 0f);
             _hint.rectTransform.pivot = new Vector2(0.5f, 0f);
-            _hint.rectTransform.anchoredPosition = new Vector2(0f, 36f);
-            _hint.rectTransform.sizeDelta = new Vector2(-40f, 48f);
+            _hint.rectTransform.anchoredPosition = new Vector2(0f, 18f);
+            _hint.rectTransform.sizeDelta = new Vector2(-40f, 36f);
+
+            _flash = Panel(canvasGo.transform, "WhiteFlash", new Color(1f, 1f, 1f, 0f)).GetComponent<Image>();
+            Stretch(_flash.rectTransform);
+            _flash.raycastTarget = false;
+            _fade = Panel(canvasGo.transform, "Fade", new Color(0f, 0f, 0f, 0f)).GetComponent<Image>();
+            Stretch(_fade.rectTransform);
+            _fade.raycastTarget = false;
+            skipSafe.transform.SetAsLastSibling();
+            _skipButton.transform.SetAsLastSibling();
         }
 
         private void CreateNodeButton(string nodeId, Vector2 anchor)

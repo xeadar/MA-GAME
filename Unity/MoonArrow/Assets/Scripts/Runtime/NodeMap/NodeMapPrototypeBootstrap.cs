@@ -26,6 +26,7 @@ namespace MoonArrow.Runtime
             Session = new PrototypeSession();
             DisableFreeWalk();
             gameObject.AddComponent<CombatPlaceholderStage>();
+            gameObject.AddComponent<CombatDirector>().Bind(this);
             gameObject.AddComponent<NodeMapHudController>().Bind(this);
             gameObject.AddComponent<NodeMapCaptureTour>().Bind(this);
         }

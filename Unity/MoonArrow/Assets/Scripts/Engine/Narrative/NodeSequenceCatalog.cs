@@ -77,7 +77,8 @@ namespace MoonArrow.Engine.Narrative
 
     /// <summary>
     /// 塔主 2027-01-02 01:33／01:34：樣本節點是資料驅動步驟。
-    /// CG 對 PV 開場鏡頭，畫面用佔位圖。台詞一律「台詞佔位」。
+    /// CG 對 PV 開場鏡頭。台詞一律「台詞佔位」。
+    /// 塔主 2027-01-02 01:58：CG 改為白盒鏡頭推拉，不再用靜態字卡。
     /// 節點二鏡壁的 CG 對應標暫定（吹吹）。
     /// </summary>
     public static class NodeSequenceCatalog

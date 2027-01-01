@@ -55,6 +55,12 @@ namespace MoonArrow.Engine.Tests
             Assert.AreEqual(RiftNodeIds.Bone, session.Travel.CurrentNodeId);
             Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
             Assert.AreEqual("CG1", session.CurrentStep.CgLabel);
+            Assert.AreEqual("cg1", session.CurrentStep.CgId);
+            session.TapAdvance();
+            Assert.AreEqual(PrototypeScreen.Dialogue, session.Screen);
+            session.TapAdvance();
+            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
+            Assert.AreEqual("CG2醒來", session.CurrentStep.CgLabel);
             session.SkipCg();
             Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
             session.ReplayLastCg();
@@ -165,6 +171,22 @@ namespace MoonArrow.Engine.Tests
             Assert.AreEqual(CombatActionResult.Applied, fight.PlayAbilityCard());
             Assert.AreEqual(before - ProvisionalCombatTuning.AbilityCardCost, fight.Orbs);
             Assert.Less(fight.Guard, ProvisionalCombatTuning.GuardMax);
+            Assert.Less(fight.EnemyHp, ProvisionalCombatTuning.EnemyHp);
+        }
+
+        [Test]
+        public void SecondAbilityCardNeedsItsOwnOrbCost()
+        {
+            var fight = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
+            Assert.AreEqual(CombatActionResult.NotEnoughOrbs, fight.PlayAbilityCard(1));
+            while (fight.Orbs < ProvisionalCombatTuning.AbilityCard2Cost && fight.Phase == CombatPhase.Fighting)
+            {
+                fight.BasicAttack();
+            }
+
+            var before = fight.Orbs;
+            Assert.AreEqual(CombatActionResult.Applied, fight.PlayAbilityCard(1));
+            Assert.AreEqual(before - ProvisionalCombatTuning.AbilityCard2Cost, fight.Orbs);
         }
 
         [Test]
@@ -193,11 +215,58 @@ namespace MoonArrow.Engine.Tests
             Assert.AreEqual(0f, CombatHudSync.HealthFill(0, 20));
             var fight = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
             var start = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
-            fight.BasicAttack();
+            fight.EnemyStrike();
             var after = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
             Assert.Less(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
             Assert.Less(after, start);
             Assert.AreEqual((float)fight.PlayerHp / ProvisionalCombatTuning.PlayerHp, after);
+        }
+
+        [Test]
+        public void BreakStopsEnemyStrikesAndRaisesDamage()
+        {
+            var fight = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
+            var guard = 0;
+            while (fight.Phase == CombatPhase.Fighting && guard < 40)
+            {
+                if (fight.Orbs >= ProvisionalCombatTuning.AbilityCardCost) fight.PlayAbilityCard();
+                else fight.BasicAttack();
+                if (fight.Phase == CombatPhase.Defeat) fight.RetryAfterDefeat();
+                guard++;
+            }
+
+            Assert.AreEqual(CombatPhase.Break, fight.Phase);
+            var hp = fight.PlayerHp;
+            fight.EnemyStrike();
+            fight.Tick(ProvisionalCombatTuning.EnemyAttackInterval + 0.1f);
+            Assert.AreEqual(hp, fight.PlayerHp);
+            var enemy = fight.EnemyHp;
+            fight.BasicAttack();
+            Assert.AreEqual(enemy - ProvisionalCombatTuning.BasicAttackDamageDuringBreak, fight.EnemyHp);
+            Assert.Greater(ProvisionalCombatTuning.BasicAttackDamageDuringBreak, ProvisionalCombatTuning.BasicAttackDamage);
+        }
+
+        [Test]
+        public void VictoryRequiresEnemyHpZeroBeforeLeavingCombat()
+        {
+            var session = new PrototypeSession();
+            session.ForceShowCombat();
+            Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
+            var guard = 0;
+            while (session.Combat != null && session.Combat.Phase != CombatPhase.Victory && guard < 80)
+            {
+                if (session.Combat.Phase == CombatPhase.Defeat) session.CombatRetry();
+                else if (session.Combat.Orbs >= ProvisionalCombatTuning.AbilityCardCost) session.CombatAbilityCard();
+                else session.CombatBasicAttack();
+                guard++;
+            }
+
+            Assert.AreEqual(CombatPhase.Victory, session.Combat.Phase);
+            Assert.AreEqual(0, session.Combat.EnemyHp);
+            Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
+            session.LeaveCombat();
+            Assert.AreEqual(PrototypeScreen.NodeMap, session.Screen);
+            Assert.IsTrue(session.Travel.HasCleared(RiftNodeIds.Bone));
         }
 
         [Test]
@@ -207,7 +276,7 @@ namespace MoonArrow.Engine.Tests
             var steps = 0;
             while (fight.Phase != CombatPhase.Defeat && steps < 40)
             {
-                fight.BasicAttack();
+                fight.EnemyStrike();
                 steps++;
             }
 
@@ -269,7 +338,7 @@ namespace MoonArrow.Engine.Tests
         private static void FinishFight(PrototypeSession session)
         {
             var guard = 0;
-            while (session.Combat != null && session.Combat.Phase != CombatPhase.Victory && guard < 40)
+            while (session.Combat != null && session.Combat.Phase != CombatPhase.Victory && guard < 80)
             {
                 if (session.Combat.Phase == CombatPhase.Defeat) session.CombatRetry();
                 else if (session.Combat.Orbs >= ProvisionalCombatTuning.AbilityCardCost) session.CombatAbilityCard();
@@ -277,6 +346,10 @@ namespace MoonArrow.Engine.Tests
                 guard++;
             }
 
+            Assert.IsNotNull(session.Combat);
+            Assert.AreEqual(CombatPhase.Victory, session.Combat.Phase);
+            Assert.AreEqual(0, session.Combat.EnemyHp);
+            session.LeaveCombat();
             Assert.IsTrue(session.Travel.HasCleared(session.Travel.CurrentNodeId) || session.Screen == PrototypeScreen.NodeMap);
             Assert.AreEqual(PrototypeScreen.NodeMap, session.Screen);
         }

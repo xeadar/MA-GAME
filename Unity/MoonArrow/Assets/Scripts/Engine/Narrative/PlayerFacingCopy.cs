@@ -16,8 +16,10 @@ namespace MoonArrow.Engine.Narrative
         /// 塔主 2027-01-02 01:33：骨原與鏡壁兩場都用同一個佔位敵人。
         /// </summary>
         public const string PlaceholderFoe = "敵人";
-        public const string BreakLabel = "Break";
+        public const string BreakLabel = "BREAK";
         public const string RetryLabel = "再試一次";
+        public const string NarratorName = "旁白";
+        public const string ShotSpeaker = "鏡頭";
 
         public static readonly string[] ForbiddenWords =
         {
@@ -55,8 +57,11 @@ namespace MoonArrow.Engine.Narrative
             }
             yield return BreakLabel;
             yield return RetryLabel;
+            yield return NarratorName;
+            yield return ShotSpeaker;
             yield return Combat.ElementCatalog.UndeterminedOrbLabel;
             yield return Combat.ElementCatalog.AbilityCardLabel;
+            yield return Combat.ElementCatalog.AbilityCard2Label;
             yield return Combat.ElementCatalog.BasicAttackLabel;
             foreach (var line in Ch01NovelScript.AllPlayerLines())
             {
