@@ -1,0 +1,1542 @@
+{
+  "facts": [
+    {
+      "id": "fact.author.eighthPillarIsRift",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "第八石柱就是輪迴裂隙本身。"
+    },
+    {
+      "id": "fact.author.luluDeceased",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "露露納德已死，本人不知情。"
+    },
+    {
+      "id": "fact.author.jessicaIsMentor",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "傑西卡即露露的導師。"
+    },
+    {
+      "id": "fact.author.moonCoreTianYin",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "第二個月亮核心為天音。"
+    },
+    {
+      "id": "fact.author.eggUnknown",
+      "layer": "author",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "蛋形物物種與來源尚未確認。"
+    },
+    {
+      "id": "fact.player.gameTitle",
+      "layer": "player",
+      "knownBy": [],
+      "revealFlag": null,
+      "text": "月矢"
+    },
+    {
+      "id": "fact.character.noMemory",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "名字、來處、醒來以前的事，全是空白。"
+    },
+    {
+      "id": "fact.character.azureEyes",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": "ch02.luluSawEyes",
+      "text": "那雙眼睛是蒼藍色。"
+    },
+    {
+      "id": "fact.character.girlInCrystal",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶柱裡困著一名長著棕色貓耳的少女。"
+    },
+    {
+      "id": "fact.character.foundPendant",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶柱底部挖出一枚淡藍色晶石吊墜。"
+    },
+    {
+      "id": "fact.character.moonStoneNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她稱那枚吊墜為月之石，並說是導師送給她的。"
+    },
+    {
+      "id": "fact.character.luluName",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "她自稱露露納德，大家都叫她露露。"
+    },
+    {
+      "id": "fact.character.luluPaleLight",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "晶體微光能穿過她的髮梢與指尖。她本人毫無察覺。"
+    },
+    {
+      "id": "fact.character.luluSawMetalFinger",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她看見右手食指已成金屬。"
+    },
+    {
+      "id": "fact.character.leftHanded",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "左手比右手更順。"
+    },
+    {
+      "id": "fact.character.redTrail",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "甩動右手時，金屬食指拉出一道猩紅軌跡，隨後隱沒。"
+    },
+    {
+      "id": "fact.character.rememberedName",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": "ch03.rememberedName",
+      "text": "想起的名字是希拉達・奧克托。其餘仍是空白。"
+    },
+    {
+      "id": "fact.character.luluNoHunger",
+      "layer": "character",
+      "knownBy": [
+        "char.unknownTraveler",
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "露露從脫困到現在，一次也沒有提過餓。"
+    },
+    {
+      "id": "fact.character.silentWaste",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "荒原太安靜。沒有蟲子，沒有鳥，也沒有獵食者的動靜。"
+    },
+    {
+      "id": "fact.character.jessicaName",
+      "layer": "character",
+      "knownBy": [
+        "char.lulunarde",
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "她想起一個名字：傑西卡。她看不見那張臉，也聽不清聲音。"
+    },
+    {
+      "id": "fact.character.blueFruit",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "齒輪陰影下有一串藍色果實。看不見根系。能不能吃，仍不確定。"
+    },
+    {
+      "id": "fact.character.distantLamp",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "觸碰藍色果實之後，遠方有一盞燈亮了。"
+    },
+    {
+      "id": "fact.character.fruitWithered",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "被觸碰過的藍色果實失去藍光，表皮向內塌陷。"
+    },
+    {
+      "id": "fact.character.moonUnmoved",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "走了很遠，月亮仍停在相同高度。"
+    },
+    {
+      "id": "fact.character.halfEmblem",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "殘骸裡有半截徽記。其餘被鏽蝕吞沒，想不起來。"
+    },
+    {
+      "id": "fact.character.wreckResonance",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "靠近駕駛位後，右手發熱，指示燈亮起一瞬綠光。關係仍不清楚。"
+    },
+    {
+      "id": "fact.character.movingLight",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "廢棄村莊深處，一點燈光正在移動。"
+    },
+    {
+      "id": "fact.character.emptyHomes",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "屋內沒有遺骸。東西停在使用過的位置，使用它們的人沒有留下。"
+    },
+    {
+      "id": "fact.character.erosionDetect",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "終端曾顯示「侵蝕反應：1.1%」。她認得意思，卻不認得那些字。"
+    },
+    {
+      "id": "fact.character.unknownScriptRead",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她念出「當時間再次停止。」她說自己不認得那些字。"
+    },
+    {
+      "id": "fact.character.observeStation",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "碑文寫著奉觀月塔之命建立第一觀測站。觀月塔是什麼，仍不知道。"
+    },
+    {
+      "id": "fact.character.firstPillarNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "碑文寫著第一石柱恢復正常。第一石柱是什麼，仍不知道。"
+    },
+    {
+      "id": "fact.character.badge30101",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "塔前拾得一枚徽章，凹槽裡是30101。含義仍不知道。"
+    },
+    {
+      "id": "fact.character.peopleLived",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "觸碰徽章後看見廣場上曾有人。他們真的活過。臉看不清。"
+    },
+    {
+      "id": "fact.character.skyWithoutMoon",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "那時候，天空裡沒有月亮。眼前的孤月仍停在原處。"
+    },
+    {
+      "id": "fact.character.inspectorDuty",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "那道身影在檢查設備、校正鏡面，並按下「巡檢完成」。按鍵沒有回應。"
+    },
+    {
+      "id": "fact.character.redCoreSeen",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "它胸口裂口裡有一團赤紅、緩慢搏動的東西。用途仍不知道。"
+    },
+    {
+      "id": "fact.character.standbyRoom",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "中層有隱藏的待命室。巡檢員坐回座艙。它不像在睡覺。"
+    },
+    {
+      "id": "fact.character.mechSync",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "右手、待命艙晶體與胸口赤紅物質依序明滅。它好像不知道該把人當成什麼。"
+    },
+    {
+      "id": "fact.character.partialWake",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "周圍座艙短暫亮起又熄滅。唯有巡檢員胸口那一道仍在搏動。"
+    },
+    {
+      "id": "fact.character.evacuateCall",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "終端說出撤離觀測區。其後只辨出外部關口、身份校正。後半聽不清。"
+    },
+    {
+      "id": "fact.character.inspectorChase",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "巡檢員離開待命艙並追出塔外。它還沒修完。"
+    },
+    {
+      "id": "fact.character.clearPath",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "巡檢員用維修工具清路。如何讓它停止，仍不知道。"
+    },
+    {
+      "id": "fact.character.mirrorCliff",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "村落北方峭壁深處浮出淡淡鏡光。兩側沒有門。"
+    },
+    {
+      "id": "fact.character.middleFingerMetal",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "破開鏡界後，右手中指也已金屬化。短刃尚未現形。"
+    },
+    {
+      "id": "fact.character.closedMirror",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "閉合後的鏡界無法立即再次開啟。原路返回失敗。"
+    },
+    {
+      "id": "fact.character.whiteRockMarks",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "兩根金屬手指扣入黑岩，留下兩道細白裂痕。原因仍不清楚。"
+    },
+    {
+      "id": "fact.character.luluLightPause",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada"
+      ],
+      "revealFlag": null,
+      "text": "雨水落到月之石時，她身上的淡藍流光短暫停住。她本人沒有察覺。"
+    },
+    {
+      "id": "fact.character.workedStone",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "黑岩凹陷裡有平行切痕與金屬樁。判斷有人修過。誰修的，仍不知道。"
+    },
+    {
+      "id": "fact.character.oldClimbPath",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "岩壁上有人工落腳位與殘階。上面有路。"
+    },
+    {
+      "id": "fact.character.eggFound",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "岩縫裡取出一顆灰白色蛋形物。沒有聲音，也沒有熱度。"
+    },
+    {
+      "id": "fact.character.unreadClimbMarks",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "舊道上有殘缺刻線。她說不出讀法。"
+    },
+    {
+      "id": "fact.character.distantEast",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "東方似有島影、彎月輪廓與極小白影。是不是陸地，不知道。"
+    },
+    {
+      "id": "fact.character.highPlatform",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "抵達高位平台。舊道指向遠方人工黑影。那裡是什麼，尚未確認。"
+    },
+    {
+      "id": "fact.character.mapDrawn",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她在石板上畫出方位。看不清的遠景只留缺口記號。"
+    },
+    {
+      "id": "fact.character.jessicaUnconfirmed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "傑西卡這個名字再次浮現。她認真去想反而想不起來。身分關係仍不清楚。"
+    },
+    {
+      "id": "fact.character.moonStoneRecordsMap",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石以極細銀紋記下石板上的方向與線條。銀紋很快隱去。"
+    },
+    {
+      "id": "fact.character.recordSelective",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她說記錄要挑選。留下來不等於看得懂，不懂也不能亂改。"
+    },
+    {
+      "id": "fact.character.recorderConcept",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她說能把事物留下來、不讓世界忘掉的人，才叫記錄者。她說自己那時只是研究學徒。"
+    },
+    {
+      "id": "fact.character.memoryBreak",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她的回憶停在送交資料之後。送去哪裡，想不起來。"
+    },
+    {
+      "id": "fact.character.recentMarks",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "舊道上有新近扭曲的金屬樁與刮痕。是誰留下的，仍不知道。"
+    },
+    {
+      "id": "fact.character.fogFriction",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "斷崖迷霧下傳來極輕摩擦。霧下是什麼，看不見。"
+    },
+    {
+      "id": "fact.character.repairLayers",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "殘牆有多層修補。不同時代的石料與金屬樁疊在一起。"
+    },
+    {
+      "id": "fact.character.crackPassNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她無意識叫出裂痕關。為什麼叫這個名字，她想不起來。"
+    },
+    {
+      "id": "fact.character.placeAndThing",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她說記錄不是不能看，只是要有地方，還要有東西。後面想不起來。"
+    },
+    {
+      "id": "fact.character.scorchMarks",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "牆基有焦痕與刮痕。是否被燒過，沒有下結論。"
+    },
+    {
+      "id": "fact.character.arrivedCrackPass",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "兩人抵達裂痕關坍塌巨門。門後仍有更深的牆影。"
+    },
+    {
+      "id": "fact.character.defenseHoles",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "外層防區的孔洞與深槽都朝向坍塌巨門。用途仍不清楚。"
+    },
+    {
+      "id": "fact.character.sawTempleAgain",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "內牆缺口外再次看見懸浮神庭。蛋形物沒有反應。"
+    },
+    {
+      "id": "fact.character.memoryRecallName",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她把觸碰古物後看見舊事暫稱為記憶回溯，並說不一定對。"
+    },
+    {
+      "id": "fact.character.innerWallDamage",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "內牆有近期擦痕。金屬樁被整根壓入牆體。"
+    },
+    {
+      "id": "fact.character.possibleBarracks",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "半塌建築裡有成排石床。是否曾是軍營，只能說可能。"
+    },
+    {
+      "id": "fact.character.wallFigure",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "更深處高牆上有一道身影。距離太遠，看不清模樣。"
+    },
+    {
+      "id": "fact.character.blackWall",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "外層修補停在一道黑色牆體之外。黑牆是誰建的，不知道。"
+    },
+    {
+      "id": "fact.character.corridorFigure",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "狹縫後的長廊上有人走過。對方或許察覺了這邊，卻沒有過來。"
+    },
+    {
+      "id": "fact.character.unreadablePlaque",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "低牆上的薄牌兩人都看不懂。字跡不算舊。"
+    },
+    {
+      "id": "fact.character.blackWallSealed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "黑牆上看得到門的輪廓，卻沒有鎖孔與把手。如何進入，不知道。"
+    },
+    {
+      "id": "fact.character.potteryFound",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "雨水沖開灰泥後，暗格裡有五枚陶片。"
+    },
+    {
+      "id": "fact.character.readOldScript",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "兩人都能讀陶片上的祀月文字。認得這些字，卻想不起在哪裡見過。"
+    },
+    {
+      "id": "fact.character.noSuccessor",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "陶片寫著後任未至。若無人接替，勿使記錄留在雨中。"
+    },
+    {
+      "id": "fact.character.twoCalendars",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "石碑與陶片用了不同紀年。中間過了多久，不知道。"
+    },
+    {
+      "id": "fact.character.moonStoneSilverPottery",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石以極細銀紋記下陶片。銀紋隨後沉下。"
+    },
+    {
+      "id": "fact.character.metScavengers",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "在北側外防遇見兩名拾荒者。他們說自己只是來拾荒。"
+    },
+    {
+      "id": "fact.character.newEraYear",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "對方說薄牌是新世通用文字，並念出當代年號。筆畫仍然不認識。"
+    },
+    {
+      "id": "fact.character.oldCalendarUnused",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "對方說陶片上的舊曆早就不用了。牆裡的字能讀，薄牌的字不能讀。"
+    },
+    {
+      "id": "fact.character.plaqueRecorded",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石浮起極細銀紋，把薄牌文字短暫映了一遍。含義仍讀不出。"
+    },
+    {
+      "id": "fact.character.eggStillUnnamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她堅持那顆灰白之物是蛋。對方說像石頭。物種與來源仍不知道。"
+    },
+    {
+      "id": "fact.character.lockeJenny",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "拾荒的兩人名叫洛克與珍妮。"
+    },
+    {
+      "id": "fact.character.fingerExposed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "起身時披風滑開，銀白色食指露了出來。"
+    },
+    {
+      "id": "fact.character.mechanizedWord",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "珍妮把露出的手指稱作機械化。這個詞此前沒有聽過。"
+    },
+    {
+      "id": "fact.character.leftCrackPass",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "四人走出裂痕關外牆缺口。牆垛上的人影沒有再出現。"
+    },
+    {
+      "id": "fact.character.templeLamp",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "關外看見神庭最高處有一格燈亮起。為何亮起，不知道。"
+    },
+    {
+      "id": "fact.character.borderCityRoad",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "最深的車轍通往邊境之城。洛克與珍妮的家不在城裡。"
+    },
+    {
+      "id": "fact.character.hideHandInTown",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "洛克提醒到了有人的地方，別讓人看見那隻手。"
+    },
+    {
+      "id": "fact.character.halfRation",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "把乾糧分成兩半。一半留下，一半交給洛克與珍妮。"
+    },
+    {
+      "id": "fact.character.wagonParts",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "貨車上的金屬殘件，構造和觀測塔裡見過的很像。"
+    },
+    {
+      "id": "fact.character.gilNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "城外攤販說背包要兩吉爾，並稱吉爾是金幣。身上沒有。"
+    },
+    {
+      "id": "fact.character.packByRepair",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她修好護袋與肩帶，換到一只灰褐色背包。蛋形物改放進背包。"
+    },
+    {
+      "id": "fact.character.clothWrapped",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "右手食指與中指已用灰布纏住。風吹開披風時，看起來像受傷的手。"
+    },
+    {
+      "id": "fact.character.manyRaces",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "南門前看見矮人、獸耳守衛與精靈。"
+    },
+    {
+      "id": "fact.character.valzanNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "守衛喊出瓦爾贊南門。城門石牌仍然讀不懂。"
+    },
+    {
+      "id": "fact.character.eastSlopeBounty",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "旁人轉述東坡兩頭機械生命的懸賞合計八百吉爾。榜上文字仍讀不懂。"
+    },
+    {
+      "id": "fact.character.ironBeastPoster",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "舊榜上畫著鐵基獸。旁人說那是上一次百年暴走留下的東西。"
+    },
+    {
+      "id": "fact.character.erosionNotice",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "紅框告示被稱作侵蝕通報。旁人叫孩子別碰。"
+    },
+    {
+      "id": "fact.character.noGuildYet",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "沒有隊伍，也沒有公會登記。只是在旅行。"
+    },
+    {
+      "id": "fact.character.freeGuildAndCup",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "旁人提到弗里公會，並指向掛裂杯木牌的酒館。尚未進城。"
+    },
+    {
+      "id": "fact.character.bountyRecorded",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石對準懸賞榜時浮出極細銀光。榜上文字仍無法閱讀。"
+    },
+    {
+      "id": "fact.character.enteredValzan",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "從南門進入瓦爾贊。無法閱讀的告示可以先記住。"
+    },
+    {
+      "id": "fact.character.unreadCitySigns",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "瓦爾贊主街的招牌一個字也認不出。"
+    },
+    {
+      "id": "fact.character.beastkinBranchUnknown",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "灰耳女人問她是哪一支獸靈。她說不知道。"
+    },
+    {
+      "id": "fact.character.mealPriceFour",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "裂杯雙人餐要四吉爾。身上沒有錢。"
+    },
+    {
+      "id": "fact.character.sewedForMeal",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她以縫補換得兩碗燉肉與一份麵餅。"
+    },
+    {
+      "id": "fact.character.heardRecommendation",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "酒館裡有人說沒有推薦信進不了弗里公會。"
+    },
+    {
+      "id": "fact.character.oldManRecorderTalk",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "裂杯裡的老人說，是不是記錄者留下的，不是看一張告示就能斷定。"
+    },
+    {
+      "id": "fact.character.moonStoneGleamCup",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石從衣襟滑出半截，反光只亮了一瞬。"
+    },
+    {
+      "id": "fact.character.oldManIsElf",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "那位老人是精靈族。他說沒有久到什麼都能親眼見過。"
+    },
+    {
+      "id": "fact.character.eggStillQuiet",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "蛋形物仍固定在背包裡，沒有任何動靜。"
+    },
+    {
+      "id": "fact.character.moonStoneFromMentor",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "她說月之石是導師送的成人禮物。"
+    },
+    {
+      "id": "fact.character.unreadRubbing",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "拓本上的古字她沒見過。殘缺陣圖她看得懂一部分。"
+    },
+    {
+      "id": "fact.character.arrayMicroglow",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "節點轉向後，月之石掠過極細微光，隨即熄滅。"
+    },
+    {
+      "id": "fact.character.arrayKeepsStructure",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "殘卷記載晶石曾保存陣式結構，不為古陣供能。"
+    },
+    {
+      "id": "fact.character.jessicaUnconfirmedStill",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "接近也不能證明殘卷裡的記錄者就是她的導師。"
+    },
+    {
+      "id": "fact.character.jessicaNamedInScroll",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "殘卷記載那位記錄者叫傑西卡。是否即為她的導師，此刻仍不能證明。"
+    },
+    {
+      "id": "fact.character.autherveinNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "老人自報奧瑟維恩。公會的事他幫不上忙。"
+    },
+    {
+      "id": "fact.character.dwarfSawArm",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "路口的矮人看過收攏的右臂，沒有追問。"
+    },
+    {
+      "id": "fact.character.guildNeedsLetter",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "正式接委託需要推薦信或轉籍文件。現在不能受理。"
+    },
+    {
+      "id": "fact.character.jobsCannotSwap",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "大廳裡各職各管一段。開鎖、解封、治療不能互換。"
+    },
+    {
+      "id": "fact.character.guildNoticeUnread",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "公會告示文字仍看不懂。先記下。"
+    },
+    {
+      "id": "fact.character.eckhartNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "矮人自報艾卡爾特。她報露露納德。當時沒有報出這邊的姓名。"
+    },
+    {
+      "id": "fact.character.sightingsDiffer",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "鐵基獸目擊的時間與位置對不上。"
+    },
+    {
+      "id": "fact.character.bountyRangeExpanded",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "新告示換上後，旁人說異常範圍擴到外圍。文字仍讀不懂。"
+    },
+    {
+      "id": "fact.character.templeAtDusk",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "暮色裡仍能遠望曙光神庭的淡金色輪廓。"
+    },
+    {
+      "id": "fact.character.noLetterNoTransfer",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "推薦信與轉籍文件兩樣都沒有。"
+    },
+    {
+      "id": "fact.character.nodeChartRecorded",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "月之石記下節點圖。晶石浮起細微光澤，很快恢復平靜。"
+    },
+    {
+      "id": "fact.character.mentorMemoryGap",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "傑西卡是否就是她的導師，此刻仍不能證明。最後一次見面送去哪裡，她想不起來。"
+    },
+    {
+      "id": "fact.character.thunderWolfNamed",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "雷狼是獨立登記的民間傭兵團。他們不照公會推薦制度收人。"
+    },
+    {
+      "id": "fact.character.escortSixty",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "護送從二十吉爾漲到六十，仍找不著隊伍。"
+    },
+    {
+      "id": "fact.character.eckhartThirdMeet",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "在雷狼駐地第三次遇見艾卡爾特。以左手握手。"
+    },
+    {
+      "id": "fact.character.redLightRescue",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "救人時右手亮起赤紅細光。護角缺了一小塊。不知其原理。"
+    },
+    {
+      "id": "fact.character.rescueNotJoin",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "救人不能代替入團規矩。下午再來。"
+    },
+    {
+      "id": "fact.character.fingersStillMetal",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "右手兩指仍是銀白金屬。指尖灰布已經焦捲。"
+    },
+    {
+      "id": "fact.character.noGilForCloth",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "要買布條，身上沒有吉爾。"
+    },
+    {
+      "id": "fact.character.claspTwoGil",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "舊鐵扣被估兩吉爾。舊銅扣沒有出手。"
+    },
+    {
+      "id": "fact.character.auctionWatched",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "廣場建築門楣嵌著黃銅天平。沒有進去。"
+    },
+    {
+      "id": "fact.character.embroideryUnknown",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "灰耳女人說腰帶針路認不準，不會亂說是哪一支。"
+    },
+    {
+      "id": "fact.character.visitorRegistered",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "在雷狼名冊留下姓名。先登記，再跑短差。"
+    },
+    {
+      "id": "fact.character.ginardoAskedLight",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "吉納爾多提起護角碎前好像亮過紅光。尚未確認那是什麼。"
+    },
+    {
+      "id": "fact.character.stillVisitors",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "名冊留下。班排開了再談。此刻仍是訪客，尚未入團。"
+    },
+    {
+      "id": "fact.character.wolfMemberMissing",
+      "layer": "character",
+      "knownBy": [
+        "char.shirada",
+        "char.lulunarde"
+      ],
+      "revealFlag": null,
+      "text": "哨站回報又有人失蹤。這次是雷狼傭兵團的人。"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char.shirada",
+      "names": [
+        "希拉達・奧克托",
+        "希拉達"
+      ],
+      "roleKnown": {
+        "memory": "失憶",
+        "handedness": "左撇子",
+        "eyes": "蒼藍色瞳孔"
+      },
+      "authorOnly": {
+        "title": "最後的旅者、弒月者；正文早期不直接使用。"
+      }
+    },
+    {
+      "id": "char.lulunarde",
+      "names": [
+        "露露納德",
+        "露露"
+      ],
+      "roleKnown": {
+        "appearance": "棕色長髮、翠綠眼、貓耳與尾巴",
+        "item": "攜帶月之石及灰白色蛋形物"
+      },
+      "authorOnly": {
+        "life": "本人不知道自己已死"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ]
+}

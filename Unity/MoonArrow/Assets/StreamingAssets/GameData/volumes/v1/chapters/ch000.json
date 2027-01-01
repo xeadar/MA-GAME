@@ -1,0 +1,27 @@
+{
+  "id": "v1.ch000",
+  "volumeId": "v1",
+  "index": 0,
+  "arcId": "v1.arc.01",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "楔子",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.00～Ch.05 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch000.beat.start",
+      "summary": "楔子"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch000",
+  "outlineCore": [
+    "第八石柱甦醒，歷史再次轉動。",
+    "剝奪載體的存在降臨。",
+    "生命跨越極限並付出代價。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

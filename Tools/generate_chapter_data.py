@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "Packages/MoonArrowEngine/Sources/MoonArrowEngine/Resources"
+RES = ROOT / "GameData"
 
 TITLES = [
     "楔子", "甦醒", "鏡中的求救聲", "不知道先生", "藍色果實", "遠方的燈火",

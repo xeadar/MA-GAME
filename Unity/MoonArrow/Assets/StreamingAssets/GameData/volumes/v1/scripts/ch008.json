@@ -1,0 +1,330 @@
+{
+  "id": "v1.script.ch008",
+  "chapterId": "v1.ch008",
+  "startSceneId": "scene.ch008.towerApproach",
+  "locations": [
+    {
+      "id": "place.ch008.towerApproach",
+      "arcId": "v1.arc.02",
+      "displayName": "觀測塔前",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch008.towerInterior",
+      "arcId": "v1.arc.02",
+      "displayName": "觀測塔內部",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch008.observatory",
+      "arcId": "v1.arc.02",
+      "displayName": "塔頂觀測室",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch008.badge30101",
+      "placeId": "place.ch008.towerApproach",
+      "anchorItemId": "item.badge30101",
+      "fragments": [
+        {
+          "text": "30101",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "徽章含義想不起，後半中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch008.towerApproach",
+      "title": "仍在運轉的塔",
+      "locationId": "place.ch008.towerApproach",
+      "narration": [
+        "那座高塔矗立在村落外圍深處。灰白色巨石層層壘起，塔身表面遍布裂痕。",
+        "一道淡黃光芒從塔身上方轉出，掃過臺階與腳邊的黃沙。她說：「它還在轉喵……」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch008.tower",
+          "name": "高塔",
+          "inspectText": "廣場上的石碑早已殘破，周圍房屋也幾乎全部倒塌。唯獨眼前這座高塔仍維持著原本的輪廓。問這裡是否很久沒有人來過。回答：「不知道。」",
+          "journalTitle": "高塔",
+          "journalBody": "村落裡只有這座高塔仍維持輪廓。塔頂的光還在轉。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.sawTower"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch008.badge",
+          "name": "沙中的徽章",
+          "inspectText": "她撥開黃沙，一枚約半個掌心大小的圓形徽章出現。拂過凹槽後，五個數字逐漸顯露出來。「30101。這是編號還是什麼喵……？」搖頭。一對相向的月牙與中央瞳形紋路，和門頭、先前發藍光的裝置相同。她說好像見過，可是想不起來。",
+          "journalTitle": "30101",
+          "journalBody": "拾得一枚徽章，上面是30101與雙月牙瞳形紋。含義仍不知道。她說好像見過，想不起來。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.foundBadge"
+          ],
+          "grantsItems": [
+            "item.badge30101"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.badge30101"
+          ]
+        },
+        {
+          "id": "hotspot.ch008.badgeTouch",
+          "name": "以右手觸碰徽章",
+          "inspectText": "銀白食指剛碰到徽章邊緣，一股冰冷沿著指骨向內刺入。掌骨深處驟然灼熱。周圍景象被撕開。廣場忽然被無數模糊身影填滿。所有人的嘴都在動，傳入耳中的卻只有沙沙聲。臉看不清。片刻之間，那些身影碎成微光。回過神後，只說：「有人。」「他們，真的活過。」",
+          "journalTitle": "他們真的活過",
+          "journalBody": "右手觸碰徽章後，看見廣場上曾有人。臉看不清，聲音也只剩沙沙聲。他們真的活過。",
+          "requiresFlags": [
+            "ch008.foundBadge"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.sawPast"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch08.badgeContact",
+          "requiresItem": "item.badge30101",
+          "revealsFactIds": [
+            "fact.character.peopleLived"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch008.enterTower",
+          "title": "推開石門",
+          "resultText": "將徽章收進外套內側暗袋。低沉的摩擦聲響起，大量灰塵落下。塔內空氣冰冷而乾燥。牆壁裡嵌著金屬構件，接縫依然嚴密。",
+          "requiresFlags": [
+            "ch008.sawPast"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.enteredTower"
+          ],
+          "nextSceneId": "scene.ch008.towerInterior",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch008.badge30101"
+      ]
+    },
+    {
+      "id": "scene.ch008.towerInterior",
+      "title": "塔內",
+      "locationId": "place.ch008.towerInterior",
+      "narration": [
+        "第一扇半開的門後，長桌上還擺著幾件生鏽工具。另一間房裡，石床沿著牆面整齊排列。幾間房裡都空著。",
+        "積塵上只有兩串新鮮的腳印。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch008.rooms",
+          "name": "空房間",
+          "inspectText": "工具、矮凳、石床與金屬扣件都還在。第三間房中央留著一張弧形長桌，座椅全都朝向同一面牆。牆上的金屬板黯淡無光。",
+          "journalTitle": "空房",
+          "journalBody": "塔內房間空著。生活痕跡還在，人沒有留下。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.sawRooms"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch008.storage",
+          "name": "儲藏區",
+          "inspectText": "金屬門上的符號，她念成「■■儲藏區」。櫃內整齊排列著密封容器。取出一份，封裝表面仍印著那對月牙與瞳形紋路。她眼睛一亮：「食物喵……！」",
+          "journalTitle": "儲藏區",
+          "journalBody": "儲藏區門上有缺字。櫃裡有密封容器。是否能吃，仍不確定。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.foundStorage"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch008.ration",
+          "name": "黑色內盒",
+          "inspectText": "她指尖貼上黑盒：「■■營養……原錠。」「萬象……■■研究院。」盒底還有「曙光歷1890年。」拆開後，銀白方塊沒有氣味，也幾乎壓不動。咬下一小角。「沒有味道。」先前反覆抽動的疼痛沒有再次出現。「但不餓了。」她咬了一口，把碎屑吐進掌心。",
+          "journalTitle": "沒有味道的方塊",
+          "journalBody": "盒上文字有缺字。方塊沒有味道，吃下後不再那麼餓。其餘幾盒收進暗袋。",
+          "requiresFlags": [
+            "ch008.foundStorage"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.ateRation"
+          ],
+          "grantsItems": [
+            "item.rationBox"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch008.stairs",
+          "name": "盤旋石階",
+          "inspectText": "最初幾層還能看見床鋪、書架與餐具。再往上，生活留下的東西漸漸少了，只剩工作臺、金屬櫃與黯淡的晶體面板。更高處只剩觀測設備、殘缺星圖與破裂鏡片。",
+          "journalTitle": "向上的石階",
+          "journalBody": "塔越往上，生活痕跡越少，觀測設備越多。牆上弧線旁的文字已無法辨認。",
+          "requiresFlags": [
+            "ch008.ateRation"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.climbed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch008.toObservatory",
+          "title": "推開金屬大門",
+          "resultText": "門上刻著月牙徽記。以左手抵住門扉，緩緩向內推開。門後是一座巨大的圓形空間。中央矗立著一台陌生的裝置。她碰過按鍵、凹槽與晶體，沒有任何東西亮起。",
+          "requiresFlags": [
+            "ch008.climbed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.enteredObservatory"
+          ],
+          "nextSceneId": "scene.ch008.observatory",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch008.observatory",
+      "title": "沒有月亮的天空",
+      "locationId": "place.ch008.observatory",
+      "narration": [
+        "周圍設備大多由金屬構件拼接而成。中央的裝置卻幾乎看不見拼接痕跡。平台上的黑色把手沒有鏽蝕。",
+        "右手食指忽然傳來一陣灼熱。銀白指骨深處，幾道赤紅紋路緩緩亮起。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch008.handle",
+          "name": "黑色把手",
+          "inspectText": "「它在回應。」走到平台前，抬起右手，緩緩碰向黑色把手。世界驟然翻轉。群星遍布。一座神庭懸浮於雲端之上。視線越過神庭，在群星之間搜尋。沒有月亮。下一瞬，整幅畫面驟然崩潰。",
+          "journalTitle": "無月的天空",
+          "journalBody": "碰觸黑色把手後，看見群星與懸浮神庭。那片天空裡沒有月亮。畫面隨即崩潰。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.touchedHandle"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch08.observatoryHandle",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.skyWithoutMoon"
+          ]
+        },
+        {
+          "id": "hotspot.ch008.moonNow",
+          "name": "破碎穹頂外的孤月",
+          "inspectText": "透過觀測室破碎的穹頂看向夜空。那輪巨大的孤月依舊懸掛在世界盡頭。「我看見了天空。」「那時候，天空裡沒有月亮。」她過了很久才低聲開口：「……可是，月亮不是一直都在那裡嗎……？」",
+          "journalTitle": "月亮仍在",
+          "journalBody": "記錄景象裡沒有月亮。眼前的孤月仍停在原處。她問月亮不是一直都在那裡嗎。",
+          "requiresFlags": [
+            "ch008.touchedHandle"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.sawMoonNow"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.skyWithoutMoon"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch008.finish",
+          "title": "望著那輪孤月",
+          "resultText": "沉默了很久，才吐出三個字。「不知道。」",
+          "requiresFlags": [
+            "ch008.sawMoonNow"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch008.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

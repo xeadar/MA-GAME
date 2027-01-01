@@ -1,0 +1,29 @@
+{
+  "id": "v1.ch002",
+  "volumeId": "v1",
+  "index": 2,
+  "arcId": "v1.arc.01",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "鏡中的求救聲",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.00～Ch.05 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch002.beat.start",
+      "summary": "鏡中的求救聲"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch002",
+  "outlineCore": [
+    "深入鏡壁。",
+    "發現晶柱中的少女。",
+    "救援嘗試失敗。",
+    "月之石解開晶柱。",
+    "兩名失憶者決定同行。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

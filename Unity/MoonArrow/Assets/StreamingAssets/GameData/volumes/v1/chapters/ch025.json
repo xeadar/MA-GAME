@@ -1,0 +1,26 @@
+{
+  "id": "v1.ch025",
+  "volumeId": "v1",
+  "index": 25,
+  "arcId": "v1.arc.03",
+  "gameSectionId": "v1.section.exploration",
+  "titleFromOutline": "雷狼",
+  "outlineRecordStatus": "正文完成",
+  "contentStatus": "draft",
+  "bodyAccess": "draft",
+  "playableState": "playable",
+  "sourceRef": "月矢：第八石柱 Ch.21～Ch.25 底稿.docx",
+  "unlockFlags": [],
+  "beats": [
+    {
+      "id": "v1.ch025.beat.start",
+      "summary": "雷狼"
+    }
+  ],
+  "playableScriptPackId": "v1.script.ch025",
+  "outlineCore": [
+    "訪客登記。",
+    "章末仍是待考察訪客。"
+  ],
+  "notes": "本輪可玩。文案依底稿改編，正式對外版本仍待指定封存正文。"
+}

@@ -1,0 +1,498 @@
+{
+  "id": "v1.script.ch011",
+  "chapterId": "v1.ch011",
+  "startSceneId": "scene.ch011.standbyBreak",
+  "locations": [
+    {
+      "id": "place.ch011.standby",
+      "arcId": "v1.arc.02",
+      "displayName": "巡檢待命室",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch011.towerStairs",
+      "arcId": "v1.arc.02",
+      "displayName": "觀測塔螺旋階梯",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch011.villageChase",
+      "arcId": "v1.arc.02",
+      "displayName": "廢棄村落",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch011.blackCliff",
+      "arcId": "v1.arc.02",
+      "displayName": "村落北方黑岩峭壁",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch011.evacuate",
+      "placeId": "place.ch011.standby",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "撤離觀測區。外部關口、身份校正。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "終端後半聽不清，中斷"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch011.standbyBreak",
+      "title": "共鳴被扯斷",
+      "locationId": "place.ch011.standby",
+      "narration": [
+        "那聲呼喊撞上弧形牆壁，又從四周折回。她沒有碰右手，而是雙手扣住左臂，用力往後一拽。",
+        "掌下仍有溫度。耳邊所有聲音瞬間回來。右手食指表面的赤紅紋路驟然一亮，隨即自指尖向掌骨方向節節熄滅。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch011.pulledBack",
+          "name": "左臂被拽回",
+          "inspectText": "她扣住左臂把人往後拽。聲音回來了。右手食指上的赤紅紋路亮了一下，又從指尖向掌骨方向熄滅。",
+          "journalTitle": "共鳴被中斷",
+          "journalBody": "她抓住左臂，把人從待命艙前拽開。右手赤紅紋路隨之熄滅。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.pulledBack"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.briefWake",
+          "name": "短暫亮起的座艙",
+          "inspectText": "待命室深處傳來一聲低鳴。早已黯淡的座艙接連亮起微弱紅點。一座空艙閃了一下便熄滅。一具停止已久的殘骸手指抽動幾下，又重新垂落。牆內管線亮起又迅速黯淡。",
+          "journalTitle": "並非全部甦醒",
+          "journalBody": "周圍座艙短暫亮起又熄滅。她以為全都醒了。周圍那些反應都斷了。唯有巡檢員胸口那一道仍在搏動。",
+          "requiresFlags": [
+            "ch011.pulledBack"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawBriefWake"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.partialWake"
+          ]
+        },
+        {
+          "id": "hotspot.ch011.terminal",
+          "name": "待命室終端",
+          "inspectText": "牆面終端忽然亮起。三聲短促蜂鳴後，混亂的古老音節從雜音裡擠出來。她一邊後退一邊辨認：「撤離……觀測區。」又吐出一串斷裂音節：「還有……外部關口、身份校正。後面聽不清了喵。」",
+          "journalTitle": "撤離觀測區",
+          "journalBody": "終端說出撤離觀測區。其後只辨出外部關口、身份校正。後半聽不清。",
+          "requiresFlags": [
+            "ch011.sawBriefWake"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.heardEvacuate"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.evacuateCall"
+          ]
+        },
+        {
+          "id": "hotspot.ch011.inspectorRise",
+          "name": "巡檢員撐離待命艙",
+          "inspectText": "巡檢員猛地撐離待命艙。右腳先落地，左腿卡在艙沿，金屬關節空轉一下才拖出。義眼重新轉向右手。步伐間隔已經錯開。",
+          "journalTitle": "維修流程未完成",
+          "journalBody": "巡檢員離開待命艙。步伐錯亂。它仍握著維修工具。",
+          "requiresFlags": [
+            "ch011.heardEvacuate"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.inspectorRose"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.inspectorChase"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch011.leaveStandby",
+          "title": "退出待命室",
+          "resultText": "「出去。」拉著她退出待命室。暗門尚未完全合攏，巡檢員已拖著錯亂步伐走向門口。",
+          "requiresFlags": [
+            "ch011.inspectorRose"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.leftStandby"
+          ],
+          "nextSceneId": "scene.ch011.towerStairs",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch011.evacuate"
+      ]
+    },
+    {
+      "id": "scene.ch011.towerStairs",
+      "title": "向下逃出觀測塔",
+      "locationId": "place.ch011.towerStairs",
+      "narration": [
+        "兩人沿著樓梯向下。原本封閉的石門後方不時有紅光亮起，有些只亮半息便熄滅。",
+        "身後錯亂的腳步聲沿著螺旋階梯反覆折回。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch011.closedDoors",
+          "name": "封閉石門後的紅光",
+          "inspectText": "有一扇石門後傳來細微刮擦聲。她差點踩空，被扶住。「嚇死我了……那裡面是不是也有巡檢員……？！」沒有回答。",
+          "journalTitle": "門後的刮擦聲",
+          "journalBody": "下樓時，封閉石門後有紅光與刮擦聲。裡面是什麼，沒有確認。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.heardDoors"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.notWholeTower",
+          "name": "是否弄醒整座塔",
+          "inspectText": "她氣喘吁吁：「我們是不是把整座塔都給弄醒了喵……？」「不是。」「……那也真夠可怕的……！」經過儲藏室時，腳步慢了半拍，隨即繼續向下。",
+          "journalTitle": "不是整座塔",
+          "journalBody": "她問是不是弄醒整座塔。回答不是。儲藏室沒有進去。",
+          "requiresFlags": [
+            "ch011.heardDoors"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.deniedWholeTower"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.crystalLamps",
+          "name": "閃動的晶燈",
+          "inspectText": "每穿過一層環形走廊，牆上古老晶燈便接連閃動。幾扇封閉石門縫隙裡浮出短暫紅光，離開後迅速熄滅。唯有身後腳步沒有停下。",
+          "journalTitle": "身後的腳步",
+          "journalBody": "晶燈閃動。身後腳步間隔時長時短，一層比一層更近。",
+          "requiresFlags": [
+            "ch011.deniedWholeTower"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawLamps"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch011.exitTower",
+          "title": "推開底層石門",
+          "resultText": "以左手推開沉重石門。黃沙與冷風迎面湧來，月光重新落下。她踉蹌衝出觀測塔。",
+          "requiresFlags": [
+            "ch011.sawLamps"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.exitedTower"
+          ],
+          "nextSceneId": "scene.ch011.villageChase",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch011.villageChase",
+      "title": "村落裡的追擊",
+      "locationId": "place.ch011.villageChase",
+      "narration": [
+        "站在門外回頭望向觀測塔。冷光從敞開石門延伸到階梯深處。",
+        "她喘了片刻才抬頭：「它……沒有追出來喵……？」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch011.towerLights",
+          "name": "塔身中段的赤紅",
+          "inspectText": "塔身中段一點赤紅隔著狹窗亮起。旁邊第二點、第三點很快熄滅。更多零星紅光短暫浮現，隨即沉入黑暗。唯有最初那一點始終沒有暗下去。",
+          "journalTitle": "只有一點沒有暗",
+          "journalBody": "塔身各處紅光短暫亮起又熄滅。只有最初那一點始終不滅。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawTowerLights"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.inspectorOut",
+          "name": "巡檢員走出塔門",
+          "inspectText": "塔門深處傳來腳步。巡檢員沒有奔跑，胸口赤紅緩慢搏動，維修工具仍握在手裡。義眼掃過她，又掠過臉，最後停在披風下方的右手。「它真的追出來了喵……」",
+          "journalTitle": "它還沒修完",
+          "journalBody": "巡檢員走出塔門。她問為什麼還會出來。回答：它還沒修完。",
+          "requiresFlags": [
+            "ch011.sawTowerLights"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.inspectorOut"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.inspectorChase"
+          ]
+        },
+        {
+          "id": "hotspot.ch011.toVillage",
+          "name": "轉向村落",
+          "inspectText": "她想往開闊荒原跑，被拉向村落。「等等喵……！那邊是村落啊喵……！」「有牆。」「牆有什麼用喵……？！」沒有解釋。荒原太空，連一道能藏身的陰影都沒有。",
+          "journalTitle": "不往荒原跑",
+          "journalBody": "沒有往開闊荒原跑。村落有牆。荒原太空。",
+          "requiresFlags": [
+            "ch011.inspectorOut"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.enteredVillage"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.clearPath",
+          "name": "維修工具清路",
+          "inspectText": "躲進陰影後，牆後傳來工具沿石縫切入再向下拖動的聲音。不是砸牆。「它在幹嘛喵……？！」「清路。」她的尾巴瞬間炸開。",
+          "journalTitle": "以維修方式清除障礙",
+          "journalBody": "巡檢員用維修工具清路，不是砸牆。流程停止之前，它不會停下。如何讓它停止，仍不知道。",
+          "requiresFlags": [
+            "ch011.enteredVillage"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawClearPath"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.clearPath"
+          ]
+        },
+        {
+          "id": "hotspot.ch011.halfHouse",
+          "name": "半塌石屋",
+          "inspectText": "穿進半塌石屋。她鞋底踩空，被拉回完整石面。石堆另一側傳來腳步，接著是工具落下、石塊被撬動。從後方破口鑽出。",
+          "journalTitle": "石屋後的撬石聲",
+          "journalBody": "半塌石屋裡她差點踩空。巡檢員在石堆另一側撬開碎石。",
+          "requiresFlags": [
+            "ch011.sawClearPath"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.leftHalfHouse"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.villageRed",
+          "name": "村落裡短暫亮起的紅點",
+          "inspectText": "半埋黃沙的金屬殘骸亮起赤紅微光，經過後只維持幾步便熄滅。牆內管線亮起一小段又斷開。她問這裡也有。回頭時那些紅點已經全部熄滅。「停了。」「停一下也很可怕啊喵……！」",
+          "journalTitle": "紅點停了",
+          "journalBody": "村落裡有殘骸與管線短暫亮起。經過後熄滅。原因仍不清楚。",
+          "requiresFlags": [
+            "ch011.leftHalfHouse"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawVillageRed"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch011.toCliff",
+          "title": "向村落北側逃去",
+          "resultText": "穿過最後一排殘牆。沙層變薄，黑石從沙面突出。身後村落被風沙遮去大半，觀測塔頂仍露在低矮黑影之上。",
+          "requiresFlags": [
+            "ch011.sawVillageRed"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.leftVillage"
+          ],
+          "nextSceneId": "scene.ch011.blackCliff",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch011.blackCliff",
+      "title": "黑色峭壁前",
+      "locationId": "place.ch011.blackCliff",
+      "narration": [
+        "前方地勢抬高，黑色岩柱一根接一根出現。所有突起石柱都像被同一片陰影吞沒。",
+        "身後那一點赤紅仍在靠近。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch011.deadEnd",
+          "name": "橫斷前路的峭壁",
+          "inspectText": "一面黑色峭壁橫斷前路。表面看不見裂縫、入口，也沒有落腳點。她回頭看見赤紅更近：「完蛋了喵……死路了。」",
+          "journalTitle": "死路",
+          "journalBody": "黑色峭壁橫斷前路。看不見入口。身後巡檢員仍在靠近。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawDeadEnd"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch011.narrowGap",
+          "name": "岩壁下方的窄縫",
+          "inspectText": "冷風從岩壁下方極窄縫隙裡滲出。右手食指傳來輕微刺痛。灼熱停在指尖。將右手抬向峭壁時，又稍微加深。銀白指骨關節縫隙間浮出一縷赤紅紋路。",
+          "journalTitle": "右手對峭壁起反應",
+          "journalBody": "峭壁下方有窄縫。右手食指對岩壁起了反應。與先前機械共鳴不同。",
+          "requiresFlags": [
+            "ch011.sawDeadEnd"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.feltCliff"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch11.cliffReact",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mirrorCliff"
+          ]
+        },
+        {
+          "id": "hotspot.ch011.mirrorLight",
+          "name": "岩面深處的鏡光",
+          "inspectText": "赤紅紋路變亮。原本漆黑的石面深處浮出一層極淡鏡光。她怔住：「這裡……也有鏡面喵……？！」兩側沒有洞口，也沒有門。身後維修工具已拖過地面。",
+          "journalTitle": "峭壁上的鏡光",
+          "journalBody": "岩面深處浮出淡淡鏡光。兩側沒有門。巡檢員已走出最後一片廢墟。",
+          "requiresFlags": [
+            "ch011.feltCliff"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.sawMirror"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.mirrorCliff"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch011.finish",
+          "title": "指尖按向峭壁",
+          "resultText": "身後腳步再次落下。伸出食指，指尖按向峭壁。",
+          "requiresFlags": [
+            "ch011.sawMirror"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch011.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}

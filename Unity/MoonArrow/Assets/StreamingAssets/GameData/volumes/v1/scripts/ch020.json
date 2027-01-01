@@ -1,0 +1,595 @@
+{
+  "id": "v1.script.ch020",
+  "chapterId": "v1.ch020",
+  "startSceneId": "scene.ch020.cityRoad",
+  "locations": [
+    {
+      "id": "place.ch020.cityRoad",
+      "arcId": "v1.arc.03",
+      "displayName": "通往瓦爾贊的主路",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch020.stall",
+      "arcId": "v1.arc.03",
+      "displayName": "城外布棚攤位",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch020.southGate",
+      "arcId": "v1.arc.03",
+      "displayName": "瓦爾贊南門",
+      "modernAffiliation": "弗里"
+    },
+    {
+      "id": "place.ch020.bountyBoard",
+      "arcId": "v1.arc.03",
+      "displayName": "南門懸賞榜",
+      "modernAffiliation": "弗里"
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.potteryShards",
+      "playerVisibleName": "五枚陶片",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.rationBox",
+      "playerVisibleName": "黑色包裝乾糧",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.travelPack",
+      "playerVisibleName": "灰褐色背包",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.grayCloth",
+      "playerVisibleName": "灰布",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch020.bounty",
+      "placeId": "place.ch020.bountyBoard",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "懸賞榜。數字八百。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "榜上文字仍無法閱讀"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch020.cityRoad",
+      "title": "城牆升起",
+      "locationId": "place.ch020.cityRoad",
+      "narration": [
+        "土坡另一側的道路逐漸變寬。越往前走，地面留下的痕跡便越多。",
+        "道路盡頭，一段灰白色城牆正從低矮山脊後方緩慢升起。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch020.seeWall",
+          "name": "看見城牆",
+          "inspectText": "牆體沿著地勢向兩側延伸，中央城門比周圍高出一截。城門前方已經聚集了不少人。她的耳朵一下豎了起來：「好多人喵……」腳步慢了下來。",
+          "journalTitle": "前方有城",
+          "journalBody": "主路盡頭出現城牆與城門。門前已經聚了不少人。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawWall"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch020.wagon",
+          "name": "貨車上的殘件",
+          "inspectText": "一輛裝滿木箱的四輪貨車追了上來。趕車男人遠遠抬手：「靠邊！」帶著她退到路旁。最外側木箱沒有完全蓋好，幾截鏽蝕金屬從縫隙裡露了出來。其中一件像是某種獸類的腿骨，關節位置仍連著數片厚重甲殼。看著木箱縫隙裡露出的金屬關節：「構造和塔裡的那個很像。」",
+          "journalTitle": "殘件像塔裡的構造",
+          "journalBody": "貨車上露出金屬殘件。構造和觀測塔裡見過的很像。是什麼，還沒有名稱。",
+          "requiresFlags": [
+            "ch020.sawWall"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawWagon"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.wagonParts"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.crowd",
+          "name": "路上的各種人",
+          "inspectText": "一名身材矮壯的男人推著堆滿礦石的雙輪車。另一側，一名有著灰色獸耳的青年背著長筒皮袋穿過貨車。更靠近城門的位置，一名身形高挑的女人披著深綠斗篷，尖長耳朵從淺金色髮絲間露出少許。她腰間沒有兵器，背後卻固定著一柄細長木弓。",
+          "journalTitle": "路上不只一種人",
+          "journalBody": "城門前有矮人、獸耳青年與尖耳女子。這裡的人與先前廢墟不同。",
+          "requiresFlags": [
+            "ch020.sawWagon"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawCrowd"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch020.windCloak",
+          "name": "風掀開披風",
+          "inspectText": "一陣風從道路前方吹來。肩上的披風被掀開一角。她的目光立即落向右手。「等一下喵。」她騰不出手，只能用尾巴纏住披風邊緣，用力向路旁拉了一下。停下腳步。「怎麼了？」「洛克說過，不能讓別人看見喵。」「遮住了。」「風一吹就會露出來喵。」",
+          "journalTitle": "風會掀開披風",
+          "journalBody": "風把披風掀開一角。她提醒右手不能讓別人看見。只靠披風不夠穩。",
+          "requiresFlags": [
+            "ch020.sawCrowd"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.cloakLifted"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch020.toStall",
+          "title": "走向布棚",
+          "resultText": "她朝道路兩側搜尋，很快看見一座搭在城外石牆旁的低矮布棚。棚下掛著背包、皮帶與舊水囊。",
+          "requiresFlags": [
+            "ch020.cloakLifted"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.foundStall"
+          ],
+          "nextSceneId": "scene.ch020.stall",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch020.stall",
+      "title": "城外布棚",
+      "locationId": "place.ch020.stall",
+      "narration": [
+        "布棚後坐著一名身材矮壯的婦人。她正用一把短刀削去皮帶邊緣翹起的毛刺。",
+        "聽見腳步聲，她才抬起眼睛。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch020.askPack",
+          "name": "詢問背包",
+          "inspectText": "她看了看布條，又看向懸掛的背包。「有不容易壞的背包喵……？」婦人從身後扯下一只灰褐色皮包。右側肩帶已經斷裂。「兩吉爾。」她眨了一下眼睛：「吉爾……？」婦人捏出一枚金色硬幣：「金幣。」將左手伸進外套暗袋，指尖碰到被布帶固定住的五枚薄片。停了一息，又將左手收了回來。「沒有。」",
+          "journalTitle": "沒有吉爾",
+          "journalBody": "背包要兩吉爾。第一次聽見吉爾，對方說是金幣。身上沒有。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.heardGil"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.gilNamed"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.repairOffer",
+          "name": "提出修補換背包",
+          "inspectText": "她看著斷掉肩帶的背包，又看了看木箱旁裂開的護袋與扯裂的寬肩帶。「我可以幫你修喵。」「你會修皮……？」「會刺繡……」「這不是布。」她沒有碰護袋，只沿著裂口看了一遍：「內層沒有斷……外面的線先鬆了。」婦人手裡的短刀停住了。",
+          "journalTitle": "以修補換背包",
+          "journalBody": "她提出修好護袋與肩帶，換那只背包。婦人讓她先修一個。",
+          "requiresFlags": [
+            "ch020.heardGil"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.offeredRepair"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch020.holdEgg",
+          "name": "代為托住蛋形物",
+          "inspectText": "她低頭看了看懷裡的東西，又看過來。伸出左手。她立即後退半步：「你不准亂放。」「嗯。」「也不能讓它滾下去喵……」「嗯。」「更不能拿它墊東西喵……！」沒有回答。她又看了兩息，才小心翼翼將蛋形物交到左臂上。單手托住。蛋形物的重量讓手臂向下一沉，隨後便穩穩停在胸前。",
+          "journalTitle": "托住蛋形物",
+          "journalBody": "她修補時，以左臂托住蛋形物。沒有放下，也沒有拿去墊東西。",
+          "requiresFlags": [
+            "ch020.offeredRepair"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.heldEgg"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch020.repaired",
+          "name": "修好護袋與肩帶",
+          "inspectText": "她沒有沿著裂口直接下針。先挑開兩側仍然完整的線腳，將一段厚度相近的窄皮壓進內層，再沿著原有紋樣逐針收回。婦人接過護袋，向兩側撐開。補過的位置沒有變形。婦人又把裂開的寬肩帶推過去。她很快拆開重縫。婦人什麼也沒說，只拿起那只灰褐色背包，扔到她懷裡。「拿走。」又把一捆裁剩的布條推過去。她挑出兩條較乾淨的灰布，將其餘布條收進背包。婦人又給了一小團線，要她自己把肩帶修好。她在包內添了一道交叉固定帶，蛋形物放進去後，被舊布與兩條皮帶牢牢扣在中央。輕輕晃了一下，裡面沒有傳出碰撞聲。",
+          "journalTitle": "換到背包",
+          "journalBody": "她修好護袋與肩帶，換到灰褐色背包。蛋形物改放進背包。另得兩條灰布。",
+          "requiresFlags": [
+            "ch020.heldEgg"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.gotPack"
+          ],
+          "grantsItems": [
+            "item.travelPack",
+            "item.grayCloth"
+          ],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.packByRepair"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch020.wrapHand",
+          "title": "到矮牆後纏布",
+          "resultText": "「先去後面。」兩人繞到布棚後方一段矮牆旁。城門方向被堆放的木箱遮住。",
+          "requiresFlags": [
+            "ch020.gotPack"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.wentBehind"
+          ],
+          "nextSceneId": "scene.ch020.wrap",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch020.wrap",
+      "title": "灰布遮手",
+      "locationId": "place.ch020.stall",
+      "narration": [
+        "她先確認沒有人看向這邊。",
+        "「右手。」"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch020.wrapFingers",
+          "name": "用灰布纏住兩指",
+          "inspectText": "伸出被披風覆住的右手。銀白色食指與中指從袖口下方露了出來。她立即低下頭，將第一條灰布纏上食指。纏到第二根手指時，屈了一下指節。她停住：「太緊了喵……？」「一點。」她把布條鬆開半圈，重新調整位置。灰布逐漸蓋住銀白色指骨。她又用第二條布帶從指根繞到手背，最後在腕側打結。「動一下喵。」依次屈起兩根手指，布條仍貼在原位。她把披風重新蓋回去。「這樣就算被風吹開，也只會看見受傷的手喵。」看了一眼右手。「嗯。」",
+          "journalTitle": "灰布遮住兩指",
+          "journalBody": "她用灰布纏住右手食指與中指。布條不會因屈指滑開。披風重新蓋上。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.wrappedHand"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": "ch20.wrapCloth",
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.clothWrapped"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch020.toGate",
+          "title": "回到南門前",
+          "resultText": "兩人重新回到道路。城門前的人群比先前更加密集。",
+          "requiresFlags": [
+            "ch020.wrappedHand"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.returnedGate"
+          ],
+          "nextSceneId": "scene.ch020.southGate",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch020.southGate",
+      "title": "瓦爾贊南門",
+      "locationId": "place.ch020.southGate",
+      "narration": [
+        "一支四人隊伍正穿過城門前的人群。走在最前方的男人背著寬盾。",
+        "城門上方嵌著一塊深色石牌，石牌上的文字與裂痕關薄牌相同，筆畫整齊而陌生。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch020.races",
+          "name": "城門前的種族",
+          "inspectText": "幾名矮人推著裝滿金屬殘件的拖車。右側一名守衛有著黑色獸耳。另一側站著一名矮人守衛。更遠處，一名披著長斗篷的精靈正與貨車主人交談。她走得越來越慢：「原來這裡有這麼多種族喵……」沒有停下。她立即快走幾步跟上。",
+          "journalTitle": "南門前有多種族",
+          "journalBody": "南門前看見矮人、獸耳守衛與精靈。她說原來這裡有這麼多種族。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawRaces"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.manyRaces"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.gateSign",
+          "name": "認不得的城門石牌",
+          "inspectText": "她仰頭看了一會兒，仍認不出石牌上任何一個字。前方忽然傳來守衛的喊聲：「瓦爾贊南門……！貨車走右道，行人靠左……！」她抬起頭，將那個名字小聲重複了一遍：「瓦爾贊……」",
+          "journalTitle": "這裡叫瓦爾贊",
+          "journalBody": "城門石牌仍讀不懂。守衛喊出瓦爾贊南門。她把這個名字重複了一遍。",
+          "requiresFlags": [
+            "ch020.sawRaces"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.heardValzan"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.valzanNamed"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch020.toBoard",
+          "title": "走向懸賞榜",
+          "resultText": "城門左側砌著一座寬大的石棚。棚頂下方並排架著八塊木板，數十張紙張與薄木片被釘在上面。她朝那邊走去。跟在她身後。",
+          "requiresFlags": [
+            "ch020.heardValzan"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.approachedBoard"
+          ],
+          "nextSceneId": "scene.ch020.bountyBoard",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch020.bountyBoard",
+      "title": "南門懸賞榜",
+      "locationId": "place.ch020.bountyBoard",
+      "narration": [
+        "木板最上方刻著一行較大的文字。她看了片刻：「還是不認識喵……」",
+        "雖然文字無法閱讀，部分告示卻畫著粗略圖像。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch020.eightHundred",
+          "name": "八百吉爾的懸賞",
+          "inspectText": "一張紙上是一頭四足獸形輪廓。背部突出數道尖銳構件，胸腹中央還畫著一枚被圓圈標出的黑點。旁邊標著能辨認的數字。「八百……？」旁邊有人接過話：「懸賞八百吉爾。」一名身穿深藍斗篷的年輕男子朝圖像抬了抬下巴：「裂痕關東坡深處那兩頭機械生命……帶回有編號的左腿，一條也值四百吉爾。」她把「機械生命」四個字念了一遍。",
+          "journalTitle": "東坡機械生命懸賞",
+          "journalBody": "懸賞榜上有人轉述：東坡兩頭機械生命，合計八百吉爾。文字仍讀不懂，數字能認。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.heardBounty"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.eastSlopeBounty"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.ironBeast",
+          "name": "鐵基獸舊榜",
+          "inspectText": "更高處釘著一張發黃的皮紙。圖像已經有些模糊，只能看出一頭伏低身體的巨大獸形。她抬起手指：「那個也是機械生命喵……？」短刃女人說：「鐵基獸。」年輕男子說小時候那張懸賞就掛在那裡了。灰衣人說上一次百年暴走留下的東西，沒有那麼容易處理。那張懸賞下方的細條仍完整垂著。",
+          "journalTitle": "鐵基獸懸賞仍在",
+          "journalBody": "舊榜上畫著鐵基獸。旁人說那是上一次百年暴走留下的東西。細條仍沒人撕走。",
+          "requiresFlags": [
+            "ch020.heardBounty"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawIronBeast"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.ironBeastPoster"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.erosionNotice",
+          "name": "侵蝕通報",
+          "inspectText": "最右側的一塊木板前幾乎沒有人停留。那裡釘著數張帶有紅色邊框的告示。其中一張畫著人形輪廓，右臂被塗成深黑色。一名孩子剛抬手指向圖像，身旁女人便壓下他的手：「那是侵蝕通報，別碰。」她悄悄走到右側，尾巴繞到披風後方，壓住可能被風吹開的下緣。「別讓它露出來喵……」「嗯。」",
+          "journalTitle": "紅框是侵蝕通報",
+          "journalBody": "紅框告示被稱作侵蝕通報。旁人叫孩子別碰。她用尾巴壓住披風下緣。",
+          "requiresFlags": [
+            "ch020.sawIronBeast"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.sawErosionNotice"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.erosionNotice"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.noGuild",
+          "name": "沒有隊伍也沒有公會",
+          "inspectText": "持盾男人注意到這邊：「外地人……？」點了點頭。「哪個隊的……？」「沒有隊伍。」短刃女人問公會也沒登記。「沒有。」「只是在旅行……？」「嗯。」她立即開口，聲音忽然停住，抿了一下嘴：「我也是。」",
+          "journalTitle": "尚未登記公會",
+          "journalBody": "告訴對方沒有隊伍，也沒有公會登記。只是在旅行。",
+          "requiresFlags": [
+            "ch020.sawErosionNotice"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.saidTravelers"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.noGuildYet"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.freeGuild",
+          "name": "弗里公會與裂杯",
+          "inspectText": "年輕男子撕下一條細紙：「東坡那張不接。」灰衣人問交哪裡的。他說關務所，守關方的印。短刃女人說那就不接，進城看弗里公會的。她低聲重複：「弗里……」短刃女人回頭朝城內指了一下：「進門沿石路直走……掛裂杯木牌的就是。」四人轉身向城門走去。她看著他們離開：「酒館……？」",
+          "journalTitle": "弗里公會與裂杯",
+          "journalBody": "旁人提到弗里公會，並指向掛裂杯木牌的酒館。尚未進城。",
+          "requiresFlags": [
+            "ch020.saidTravelers"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.heardFreeCup"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.freeGuildAndCup"
+          ]
+        },
+        {
+          "id": "hotspot.ch020.recordBoard",
+          "name": "月之石對準懸賞榜",
+          "inspectText": "她仍然讀不懂上面的文字。月之石卻已經被她握在手中。淡藍色晶石表面浮出一縷極細銀光。",
+          "journalTitle": "銀光對準懸賞榜",
+          "journalBody": "她握著月之石對準懸賞榜。晶石表面浮出極細銀光。榜上文字仍無法閱讀。",
+          "requiresFlags": [
+            "ch020.heardFreeCup"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.recordedBoard"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.bountyRecorded"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch020.finish",
+          "title": "停在南門外",
+          "resultText": "南門就在前方。貨車走右道，行人靠左。兩人仍站在懸賞榜前。城門還沒有踏進去。",
+          "requiresFlags": [
+            "ch020.recordedBoard"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch020.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch020.bounty"
+      ]
+    }
+  ]
+}

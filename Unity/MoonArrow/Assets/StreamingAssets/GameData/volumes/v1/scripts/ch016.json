@@ -1,0 +1,492 @@
+{
+  "id": "v1.script.ch016",
+  "chapterId": "v1.ch016",
+  "startSceneId": "scene.ch016.collapsedGate",
+  "locations": [
+    {
+      "id": "place.ch016.collapsedGate",
+      "arcId": "v1.arc.03",
+      "displayName": "坍塌巨門門洞",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch016.outerDefense",
+      "arcId": "v1.arc.03",
+      "displayName": "外層防區狹長空地",
+      "modernAffiliation": null
+    },
+    {
+      "id": "place.ch016.barracks",
+      "arcId": "v1.arc.03",
+      "displayName": "半塌軍營建築",
+      "modernAffiliation": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item.moonStone",
+      "playerVisibleName": "月之石",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.eggShaped",
+      "playerVisibleName": "蛋形物",
+      "trueCategory": null,
+      "authorOnly": false
+    },
+    {
+      "id": "item.badge30101",
+      "playerVisibleName": "編號30101徽章",
+      "trueCategory": null,
+      "authorOnly": false
+    }
+  ],
+  "records": [
+    {
+      "id": "record.ch016.templeRecall",
+      "placeId": "place.ch016.outerDefense",
+      "anchorItemId": "item.moonStone",
+      "fragments": [
+        {
+          "text": "懸浮神庭。淡金色輪廓。",
+          "missing": false
+        },
+        {
+          "text": "",
+          "missing": true
+        }
+      ],
+      "missingMask": [
+        "觀測塔裡那一次的後半看不清"
+      ],
+      "characterVisible": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene.ch016.collapsedGate",
+      "title": "坍塌巨門門洞",
+      "locationId": "place.ch016.collapsedGate",
+      "narration": [
+        "巨門沒有真正打開。它只是塌了。數根斷裂石梁彼此交疊，壓在傾斜的門框之間。",
+        "原本足以容納巨獸並行的入口，如今只剩一道從碎石與鏽蝕構件下方清出的狹長縫隙。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch016.enterGap",
+          "name": "踏入門洞",
+          "inspectText": "先走了進去。鞋底踩住一塊鬆動碎石，碎石向前滾出幾圈，很快消失在陰影深處。沒有回聲。門洞的斷面仍向陰影深處延伸，天光照不到盡頭。",
+          "journalTitle": "門洞沒有回聲",
+          "journalBody": "穿過坍塌巨門下清出的狹縫。碎石滾進陰影，沒有回聲。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.enteredGap"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.stoneSlots",
+          "name": "錯開的石塊與凹槽",
+          "inspectText": "兩側並非單純的石壁，而是一層又一層彼此錯開的巨大石塊。石塊之間留有規整凹槽，有些仍嵌著斷裂金屬軸，有些只剩下被硬生生拔空的黑洞。幾道凹槽彼此對齊，位置正對另一側殘留的金屬軸。右手始終沒有碰觸牆面。",
+          "journalTitle": "門洞兩側的凹槽",
+          "journalBody": "門洞兩側是錯開的巨石與規整凹槽。有的還嵌著斷裂金屬軸。",
+          "requiresFlags": [
+            "ch016.enteredGap"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawSlots"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.eggStuck",
+          "name": "蛋形物卡住通道",
+          "inspectText": "她側著身子站在一根斜落的金屬架前。她自己原本能夠穿過，可懷裡那顆灰白色蛋形物橫在胸前，無論向左還是向右，都會先撞上突出的斷口。沒有接過那顆蛋形物。只是用左肩抵住斜落的金屬架，手掌扣住上方一處還算完整的連接點，緩慢向外撐開。通道多出了一點空隙。「過來。」她抱著蛋形物從身側挪過去。",
+          "journalTitle": "撐開金屬架",
+          "journalBody": "蛋形物卡住狹縫。以左肩撐開金屬架，讓她抱著蛋形物通過。沒有把蛋形物交出去。",
+          "requiresFlags": [
+            "ch016.sawSlots"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.passedEgg"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.clearedPath",
+          "name": "被清理過的窄路",
+          "inspectText": "越往裡走，門洞上方的斷梁越密。一些地方明顯被清理過。足以阻斷道路的大塊碎石被移到兩側，尖銳金屬構件也被壓向牆根，只留下中間一條勉強可供人通行的路。路中央只清出足夠一人通過的寬度。",
+          "journalTitle": "門洞裡的窄路",
+          "journalBody": "門洞深處有被清理過的痕跡。中間只留一人通行的寬度。是誰清的，還不知道。",
+          "requiresFlags": [
+            "ch016.passedEgg"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawClearedPath"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch016.toDefense",
+          "title": "走出陰影",
+          "resultText": "走出最後一片陰影時，眼前驟然明亮。門後沒有延伸的街道，一片狹長空地被夾在兩道高牆之間。",
+          "requiresFlags": [
+            "ch016.sawClearedPath"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.leftTunnel"
+          ],
+          "nextSceneId": "scene.ch016.outerDefense",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    },
+    {
+      "id": "scene.ch016.outerDefense",
+      "title": "外層防區",
+      "locationId": "place.ch016.outerDefense",
+      "narration": [
+        "身後的外牆高大殘破，前方那道牆略低一些，卻更加厚重。牆體向左右延伸，直到沒入兩側斷崖與霧色。",
+        "中央道路被數座矮厚石墩、幾道下陷深槽與坍塌構件切成數段。每向前一段，便必須改變方向，繞過下一處阻礙。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch016.wallHoles",
+          "name": "朝向巨門的孔洞",
+          "inspectText": "外牆內側分布著一排排狹長孔洞。孔洞內部漆黑一片，看不清裡面的結構。她問那些洞是做什麼的。看了一會兒：「都朝著門。」她這才發現，不只是身後外牆上的狹孔。就連兩側高牆殘存的開口、矮厚石墩前方的凹口，甚至地面那些平行延伸的深槽，全都朝向剛剛穿過的坍塌巨門。沒有一處面向內牆。",
+          "journalTitle": "開口都朝向巨門",
+          "journalBody": "外牆孔洞、石墩凹口與地面深槽都朝向坍塌巨門。沒有一處面向內牆。用途仍不清楚。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawHoles"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.defenseHoles"
+          ]
+        },
+        {
+          "id": "hotspot.ch016.drainGroove",
+          "name": "被刮過的排水溝",
+          "inspectText": "她避開一處積水時，腳下忽然傳來細小水聲。一股水流正沿著牆根的窄溝緩慢流走。兩側泥層留下筆直刮痕，不像被雨水自然沖開。她蹲下看了看：「這裡好像有被清過喵……」沒有回答，只將視線移向前方。",
+          "journalTitle": "排水溝被清過",
+          "journalBody": "牆根窄溝的淤泥被刮到兩側。不像雨水自然沖開。",
+          "requiresFlags": [
+            "ch016.sawHoles"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawDrain"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.woodWedges",
+          "name": "撐牆的木楔",
+          "inspectText": "數步之外，一段向內傾斜的牆體下方插著幾根粗大木楔。木料被雨水浸成深褐色，表面雖有裂紋，卻遠沒有周圍那些古老構件腐朽。她伸手碰了碰其中一根木楔。牆體上方立即落下幾縷濕灰。左手扣住她的手腕，將她向後拉開。「別碰。」「為什麼喵……？」指向那幾根木楔。「它們撐著牆。」",
+          "journalTitle": "木楔撐著牆",
+          "journalBody": "傾斜牆下有尚未腐朽的木楔。她伸手去碰，被拉開。木楔撐著牆。",
+          "requiresFlags": [
+            "ch016.sawDrain"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawWedges"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.someoneCame",
+          "name": "是否有人來過",
+          "inspectText": "她回頭看向排水溝，又看了看那些尚未朽壞的木楔。「這裡是不是有人來過喵……？」「不知道。」回答得很快。她也沒有像平常那樣立刻反駁。水仍沿著露出的溝底向前流。木楔上的裂口也沒有覆上周圍那種厚重黑垢。",
+          "journalTitle": "有人來過？",
+          "journalBody": "排水溝與木楔都不像久無人至。是誰來過，不知道。",
+          "requiresFlags": [
+            "ch016.sawWedges"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.askedVisitors"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.templeLight",
+          "name": "內牆缺口外的神庭",
+          "inspectText": "走過一座倒塌石構架時，一層淡金色光芒忽然落在前方地面。那光不像火焰或晶燈。內牆在前方塌開了一道巨大缺口。遠方高空之上，懸著一座神庭。它不依附山巔，也未落在地面。層層圓形庭臺自中央向外依次展開。整座神庭流動著淡金色的光澤。她懷裡那顆灰白色蛋形物依舊安靜，沒有因那片淡金光澤產生任何反應。",
+          "journalTitle": "再次看見神庭",
+          "journalBody": "內牆缺口外看見懸浮神庭。淡金色光澤從庭臺內部滲出。蛋形物沒有反應。",
+          "requiresFlags": [
+            "ch016.askedVisitors"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawTemple"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.sawTempleAgain"
+          ]
+        },
+        {
+          "id": "hotspot.ch016.memoryRecall",
+          "name": "觀測塔裡見過",
+          "inspectText": "先前那些畫面從意識深處重新浮現。沒有完整的聲音。世界也沒有再次翻轉。只有幾個清晰片段。群星遍布。同樣懸浮在雲端之上的神庭。以及沒有月亮的天空。「我見過它。」「你來過這裡……？！」「沒有。」低頭看了一眼自己的右手。銀白色食指與中指安靜垂在身側。「在觀測塔。」停了一下。「那個黑色把手。」「滿天星星，卻沒有月亮的那一次……？！」「嗯。」「但它也在。」她說看見的不是幻覺。回答：「至少它不是。」她試著把這種看見稱作記憶回溯，又說不一定對。只應了一聲：「回溯。」",
+          "journalTitle": "神庭與觀測塔重疊",
+          "journalBody": "神庭與觀測塔裡無月的那一次重疊。她暫稱記憶回溯，並說不一定對。",
+          "requiresFlags": [
+            "ch016.sawTemple"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.recalledTower"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.memoryRecallName"
+          ]
+        },
+        {
+          "id": "hotspot.ch016.moonHidden",
+          "name": "此刻看不見月亮",
+          "inspectText": "天光已經大亮。厚重雲層被洗成灰白色。即使那輪巨大的月亮仍停留在某個方向，此刻也不可能被肉眼辨認。她仰頭找了一會兒：「偏偏現在也看不見月亮……這樣根本沒辦法確認喵。」沒有回答。",
+          "journalTitle": "白日看不見月亮",
+          "journalBody": "天光大亮，此刻看不見月亮。無法核對它是否仍停在原處。",
+          "requiresFlags": [
+            "ch016.recalledTower"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.moonHidden"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.innerWallDamage",
+          "name": "內牆近期損傷",
+          "inspectText": "走近後，內牆上的損傷比遠看時更加嚴重。一處巨大凹陷從牆根向上延伸，裂口裡填著尺寸不一的深色石磚。伸出左手，抹去一根金屬樁表面的薄灰。灰層下方露出幾道更明亮的擦痕。「近期還有新的損傷。」一根粗大金屬樁甚至不是沿著牆面彎折。它像被某種力量整根壓入牆體深處。",
+          "journalTitle": "內牆有新傷",
+          "journalBody": "內牆多層修補之外，還有近期擦痕。金屬樁被整根壓入牆體。",
+          "requiresFlags": [
+            "ch016.moonHidden"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawInnerDamage"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.innerWallDamage"
+          ]
+        },
+        {
+          "id": "hotspot.ch016.fallenStele",
+          "name": "傾倒石碑上的徽記",
+          "inspectText": "兩人在一座傾倒石碑旁停下。石碑上沒有能夠閱讀的文字，只有一枚被反覆破壞過的徽記。最底層的刻痕幾乎已經磨平，只剩下幾道交錯弧線。她蹲在石碑旁看了很久：「最下面的圖案被磨掉了，後來又刻過別的……」「這裡是不是換過很多個主人喵……？」「有可能。」「這些牆也是一層一層補上去的喵……？」看著深淺不一的修補層。「也許。」",
+          "journalTitle": "被反覆改過的徽記",
+          "journalBody": "傾倒石碑上沒有可讀文字。徽記被磨過又重刻。是否換過主人，只能說有可能。",
+          "requiresFlags": [
+            "ch016.sawInnerDamage"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawStele"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch016.toBarracks",
+          "title": "穿過殘破建築",
+          "resultText": "中央道路被一整片坍塌牆體徹底堵死。唯一能繼續前進的路，便是穿過牆邊一座殘破建築。先走進去。",
+          "requiresFlags": [
+            "ch016.sawStele"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.enteredBarracks"
+          ],
+          "nextSceneId": "scene.ch016.barracks",
+          "completesChapter": false,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": [
+        "record.ch016.templeRecall"
+      ]
+    },
+    {
+      "id": "scene.ch016.barracks",
+      "title": "半塌軍營建築",
+      "locationId": "place.ch016.barracks",
+      "narration": [
+        "裡面比想像中寬闊。光線從坍塌屋頂落下，照亮兩側整齊排列的長方石板。",
+        "沒有桌椅。沒有衣櫃。也沒有村落房屋裡常見的生活物件。"
+      ],
+      "hotspots": [
+        {
+          "id": "hotspot.ch016.stoneBeds",
+          "name": "成排石板",
+          "inspectText": "每塊石板都由低矮基座托起，尺寸幾乎完全相同。她伸手比了比長度：「這些好像是床喵……？！」又沿著一排石板望到屋子另一端：「這裡以前住過很多人喵……」「嗯。」",
+          "journalTitle": "成排石板像床",
+          "journalBody": "建築裡有成排尺寸相同的石板。她猜想是床。以前是否住過很多人，只能應一聲。",
+          "requiresFlags": [],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawBeds"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.wallSlots",
+          "name": "牆上的橫槽",
+          "inspectText": "成排橫槽內側磨損得比周圍石面更深，部分槽底仍卡著鏽蝕金屬片。她問這些又是放什麼的。回答：「不知道。」",
+          "journalTitle": "牆上橫槽",
+          "journalBody": "牆面有成排橫槽，槽底還卡著鏽蝕金屬片。放什麼的，不知道。",
+          "requiresFlags": [
+            "ch016.sawBeds"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawWallSlots"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": []
+        },
+        {
+          "id": "hotspot.ch016.maybeBarracks",
+          "name": "也許是軍營",
+          "inspectText": "她看了看成排石床，又望向牆上的橫槽：「這裡……不會是軍營喵？」「可能。」從半塌門口望出去，兩側牆孔、矮厚石墩與地面深槽，仍一路朝向最遠處的坍塌巨門。",
+          "journalTitle": "可能是軍營",
+          "journalBody": "成排石床與朝向巨門的開口，讓她猜想這裡是軍營。只能說可能。",
+          "requiresFlags": [
+            "ch016.sawWallSlots"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.guessedBarracks"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.possibleBarracks"
+          ]
+        },
+        {
+          "id": "hotspot.ch016.distantFigure",
+          "name": "牆垛上的身影",
+          "inspectText": "另一道牆線從斷口之間露出一角。那裡的石面遠比外層完整，牆頂還亮著一點冷白色光芒。一道細小身影從光下走過，在牆垛旁停了片刻。她的耳朵瞬間豎起：「那裡有人喵……？！」距離太遠，看不清那道身影的模樣。它仍面朝來時的高牆與巨門。",
+          "journalTitle": "高牆上有人",
+          "journalBody": "更深處高牆上有一道身影停在牆垛旁。距離太遠，看不清模樣。",
+          "requiresFlags": [
+            "ch016.guessedBarracks"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.sawFigure"
+          ],
+          "grantsItems": [],
+          "nextSceneId": null,
+          "erosionEvent": null,
+          "requiresItem": null,
+          "revealsFactIds": [
+            "fact.character.wallFigure"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "action.ch016.finish",
+          "title": "望向高牆",
+          "resultText": "那道身影沒有離開，只在牆垛旁停著。冷白光落在肩側。風聲在兩道高牆之間低低迴盪。",
+          "requiresFlags": [
+            "ch016.sawFigure"
+          ],
+          "hiddenIfFlags": [],
+          "setsFlags": [
+            "ch016.completed"
+          ],
+          "nextSceneId": null,
+          "completesChapter": true,
+          "erosionEvent": null,
+          "grantsItems": [],
+          "revealsFactIds": []
+        }
+      ],
+      "recordIds": []
+    }
+  ]
+}
