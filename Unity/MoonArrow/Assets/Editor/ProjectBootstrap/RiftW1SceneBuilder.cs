@@ -187,7 +187,11 @@ namespace MoonArrow.EditorBootstrap
             root.transform.position = RiftW1Layout.BrokenMirror;
 
             CreateBlock("BlackCliff", new Vector3(0f, 16f, 6f), new Vector3(46f, 32f, 4f), mats.Cliff, root.transform);
-            var crack = CreateBlock("MirrorCrack", new Vector3(0f, 2.2f, 3.7f), new Vector3(3.4f, 4.4f, 0.18f), mats.Mirror, root.transform, false);
+            var crack = CreateBlock("MirrorCrack", new Vector3(0f, 3.4f, 3.7f), new Vector3(6.2f, 7.2f, 0.22f), mats.Mirror, root.transform, false);
+            var shardL = CreateBlock("MirrorShardL", new Vector3(-4.4f, 2.6f, 3.5f), new Vector3(1.6f, 4.8f, 0.2f), mats.Mirror, root.transform, false);
+            shardL.transform.localRotation = Quaternion.Euler(0f, 0f, 18f);
+            var shardR = CreateBlock("MirrorShardR", new Vector3(4.6f, 2.1f, 3.5f), new Vector3(1.4f, 3.6f, 0.2f), mats.Mirror, root.transform, false);
+            shardR.transform.localRotation = Quaternion.Euler(0f, 0f, -22f);
 
             var trigger = new GameObject("BrokenMirrorTrigger");
             trigger.transform.SetParent(root.transform, false);
@@ -213,7 +217,8 @@ namespace MoonArrow.EditorBootstrap
             var root = new GameObject("UpperLayer");
             root.transform.SetParent(parent, false);
 
-            CreateBlock("UpperCliffFace", new Vector3(8f, 22f, 70f), new Vector3(52f, 44f, 6f), mats.Cliff, root.transform);
+            // Keep the upper cliff north of the broken-mirror crossing so the crack stays visible from the lower path.
+            CreateBlock("UpperCliffFace", new Vector3(8f, 22f, 80f), new Vector3(52f, 44f, 6f), mats.Cliff, root.transform);
             CreateBlock("ArrivalLedge", RiftW1Layout.UpperArrival + new Vector3(0f, -0.6f, 0f), new Vector3(12f, 1.2f, 10f), mats.Upper, root.transform);
 
             for (var i = 0; i < 8; i++)

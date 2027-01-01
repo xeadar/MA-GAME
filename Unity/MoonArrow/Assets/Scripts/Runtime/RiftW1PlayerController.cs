@@ -63,6 +63,14 @@ namespace MoonArrow.Runtime
             _lastPosition = position;
         }
 
+        public void Face(Vector3 worldTarget)
+        {
+            var delta = worldTarget - transform.position;
+            delta.y = 0f;
+            if (delta.sqrMagnitude < 0.001f) return;
+            transform.rotation = Quaternion.LookRotation(delta.normalized, Vector3.up);
+        }
+
         private void Update()
         {
             HandlePointerTap();

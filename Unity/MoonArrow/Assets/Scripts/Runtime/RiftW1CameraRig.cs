@@ -28,12 +28,24 @@ namespace MoonArrow.Runtime
         {
             if (Target == null) return;
             _yaw = Target.eulerAngles.y;
-            ApplyFollow();
+            ApplyFollow(true);
+        }
+
+        public void SetPitch(float pitch)
+        {
+            _pitch = Mathf.Clamp(pitch, MinPitch, MaxPitch);
         }
 
         public void SetOverhead(bool enabled)
         {
             OverheadMode = enabled;
+            var cam = GetComponent<Camera>();
+            if (cam == null) return;
+            cam.orthographic = enabled;
+            if (enabled)
+            {
+                cam.orthographicSize = 220f;
+            }
         }
 
         private void LateUpdate()
@@ -42,20 +54,28 @@ namespace MoonArrow.Runtime
             HandleLookDrag();
             if (OverheadMode)
             {
-                transform.position = new Vector3(4f, 210f, 8f);
+                transform.position = new Vector3(4f, 260f, 12f);
                 transform.rotation = Quaternion.Euler(90f, 0f, 0f);
                 return;
             }
 
-            ApplyFollow();
+            ApplyFollow(false);
         }
 
-        private void ApplyFollow()
+        private void ApplyFollow(bool snap)
         {
             var rot = Quaternion.Euler(_pitch, _yaw, 0f);
             var desired = Target.position + Vector3.up * Height + rot * (Vector3.back * Distance);
-            transform.position = Vector3.Lerp(transform.position, desired, 1f - Mathf.Exp(-10f * Time.deltaTime));
             var lookAt = Target.position + Vector3.up * 1.6f;
+            var lookRot = Quaternion.LookRotation((lookAt - desired).normalized, Vector3.up);
+            if (snap)
+            {
+                transform.position = desired;
+                transform.rotation = lookRot;
+                return;
+            }
+
+            transform.position = Vector3.Lerp(transform.position, desired, 1f - Mathf.Exp(-10f * Time.deltaTime));
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
                 Quaternion.LookRotation((lookAt - transform.position).normalized, Vector3.up),
