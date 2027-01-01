@@ -120,7 +120,7 @@ namespace MoonArrow.Runtime
             rect.anchoredPosition = pos;
             rect.sizeDelta = new Vector2(96f, 96f);
 
-            var hold = btn.gameObject.AddComponent<DpadHoldHandler>();
+            var hold = btn.gameObject.AddComponent<RiftW1DpadHoldHandler>();
             hold.Direction = dir;
             hold.GetPlayer = () => Player;
         }
@@ -170,30 +170,5 @@ namespace MoonArrow.Runtime
             rect.offsetMax = Vector2.zero;
         }
 
-        private sealed class DpadHoldHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
-        {
-            public Vector2 Direction;
-            public System.Func<RiftW1PlayerController> GetPlayer;
-            private bool _holding;
-
-            public void OnPointerDown(PointerEventData eventData)
-            {
-                _holding = true;
-                GetPlayer?.Invoke()?.SetDpadInput(Direction);
-            }
-
-            public void OnPointerUp(PointerEventData eventData)
-            {
-                _holding = false;
-                GetPlayer?.Invoke()?.SetDpadInput(Vector2.zero);
-            }
-
-            public void OnPointerExit(PointerEventData eventData)
-            {
-                if (!_holding) return;
-                _holding = false;
-                GetPlayer?.Invoke()?.SetDpadInput(Vector2.zero);
-            }
-        }
     }
 }
