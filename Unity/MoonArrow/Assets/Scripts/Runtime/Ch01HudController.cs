@@ -29,6 +29,10 @@ namespace MoonArrow.Runtime
         private GameObject _journalModal;
         private Text _journalBodyText;
         private RectTransform _worldLabelLayer;
+        private RectTransform _dpadRoot;
+        private RectTransform _interactRect;
+        private RectTransform _topBarRect;
+        private RectTransform _storyPanelRect;
 
         private readonly List<(Ch01HotspotInteractable Hotspot, RectTransform Rect, Text Label)> _worldLabels =
             new List<(Ch01HotspotInteractable, RectTransform, Text)>();
@@ -153,6 +157,7 @@ namespace MoonArrow.Runtime
 
             // Top header bar (safe-area padded for iPhone Dynamic Island)
             var topBar = CreatePanel(canvasGo.transform, "TopBar", new Color(0.06f, 0.08f, 0.13f, 0.88f));
+            _topBarRect = topBar;
             topBar.anchorMin = new Vector2(0f, 1f);
             topBar.anchorMax = new Vector2(1f, 1f);
             topBar.pivot = new Vector2(0.5f, 1f);
@@ -182,6 +187,7 @@ namespace MoonArrow.Runtime
 
             // Bottom Story Panel
             var storyPanel = CreatePanel(canvasGo.transform, "StoryPanel", new Color(0.06f, 0.08f, 0.13f, 0.92f));
+            _storyPanelRect = storyPanel;
             storyPanel.anchorMin = new Vector2(0f, 0f);
             storyPanel.anchorMax = new Vector2(1f, 0f);
             storyPanel.pivot = new Vector2(0.5f, 0f);
@@ -242,6 +248,7 @@ namespace MoonArrow.Runtime
 
             // Touch D-Pad (Bottom-Left above story panel)
             var dpadRoot = new GameObject("TouchDPad", typeof(RectTransform)).GetComponent<RectTransform>();
+            _dpadRoot = dpadRoot;
             dpadRoot.SetParent(canvasGo.transform, false);
             dpadRoot.anchorMin = new Vector2(0f, 0f);
             dpadRoot.anchorMax = new Vector2(0f, 0f);
@@ -259,6 +266,7 @@ namespace MoonArrow.Runtime
                 new Color(0.18f, 0.36f, 0.56f, 0.94f), () => Player?.InteractNearest());
             _interactButtonText = _interactButton.GetComponentInChildren<Text>();
             var iRect = _interactButton.GetComponent<RectTransform>();
+            _interactRect = iRect;
             iRect.anchorMin = new Vector2(1f, 0f);
             iRect.anchorMax = new Vector2(1f, 0f);
             iRect.pivot = new Vector2(1f, 0f);
@@ -309,8 +317,11 @@ namespace MoonArrow.Runtime
             {
                 var tagRect = CreatePanel(_worldLabelLayer, $"Label_{h.TargetId}", new Color(0.08f, 0.11f, 0.18f, 0.80f));
                 tagRect.sizeDelta = new Vector2(220f, 52f);
+                var tagImage = tagRect.GetComponent<Image>();
+                if (tagImage != null) tagImage.raycastTarget = false;
                 var txt = CreateText(tagRect, "Text", h.DisplayLabel, 23, FontStyle.Bold,
                     new Color(0.92f, 0.96f, 1f), TextAnchor.MiddleCenter);
+                txt.raycastTarget = false;
                 StretchFull(txt.rectTransform);
                 _worldLabels.Add((h, tagRect, txt));
             }
@@ -331,14 +342,35 @@ namespace MoonArrow.Runtime
                     : 0f;
                 var visible = screenPos.z > 0.5f && dist < 24f
                     && screenPos.y > Screen.height * 0.24f && screenPos.y < Screen.height * 0.86f;
-                item.Rect.gameObject.SetActive(visible);
                 if (visible)
                 {
                     var margin = Screen.width * 0.13f;
                     screenPos.x = Mathf.Clamp(screenPos.x, margin, Screen.width - margin);
                     item.Rect.position = screenPos;
+                    visible = !OverlapsHudChrome(item.Rect);
                 }
+                item.Rect.gameObject.SetActive(visible);
             }
+        }
+
+        private bool OverlapsHudChrome(RectTransform label)
+        {
+            return Overlaps(label, _dpadRoot)
+                || Overlaps(label, _interactRect)
+                || Overlaps(label, _topBarRect)
+                || Overlaps(label, _storyPanelRect);
+        }
+
+        private static bool Overlaps(RectTransform a, RectTransform b)
+        {
+            if (a == null || b == null) return false;
+            var ac = new Vector3[4];
+            var bc = new Vector3[4];
+            a.GetWorldCorners(ac);
+            b.GetWorldCorners(bc);
+            var ar = Rect.MinMaxRect(ac[0].x, ac[0].y, ac[2].x, ac[2].y);
+            var br = Rect.MinMaxRect(bc[0].x, bc[0].y, bc[2].x, bc[2].y);
+            return ar.Overlaps(br);
         }
 
         private void CreateDpadButton(RectTransform parent, string name, string glyph, Vector2 pos, Vector2 dir)

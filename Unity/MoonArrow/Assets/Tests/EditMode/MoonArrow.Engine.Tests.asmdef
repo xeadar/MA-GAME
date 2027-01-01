@@ -3,6 +3,7 @@
   "rootNamespace": "MoonArrow.Engine.Tests",
   "references": [
     "MoonArrow.Engine",
+    "MoonArrow.Runtime",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
