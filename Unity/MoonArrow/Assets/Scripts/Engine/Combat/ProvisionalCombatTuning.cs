@@ -14,7 +14,7 @@ namespace MoonArrow.Engine.Combat
         public const int EnemyHp = 8;
         public const int DamageFromCard = 2;
         public const int DamageFromCardDuringBreak = 4;
-        public const int PlayerHp = 12;
+        public const int PlayerHp = 20;
         public const int EnemyHitDamage = 1;
         public const int BreakActions = 2;
         public const bool GainOrbsDuringBreak = true;

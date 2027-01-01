@@ -22,7 +22,7 @@ namespace MoonArrow.Engine.Nodes
 
     /// <summary>
     /// 輪迴區域節點圖。相鄰依 region-spec-rift。
-    /// 樣本 00:59 只開放出生點到骨原。晶窟留待 Ch.02。7 不放置。
+    /// 樣本 01:33 只開放骨原與鏡壁。晶窟留待 Ch.02。7 不放置。
     /// </summary>
     public sealed class RiftNodeGraph
     {

@@ -1,11 +1,12 @@
 using System.Collections;
 using System.IO;
+using MoonArrow.Engine.Nodes;
 using UnityEngine;
 
 namespace MoonArrow.Runtime
 {
     /// <summary>
-    /// 模擬器截圖用。在 persistentDataPath 放入 capture.flag 後啟動，依序切到四個畫面並存 PNG。
+    /// 模擬器截圖用。在 persistentDataPath 放入 capture.flag 後啟動，依序切到各步驟並存 PNG。
     /// </summary>
     public sealed class NodeMapCaptureTour : MonoBehaviour
     {
@@ -30,21 +31,30 @@ namespace MoonArrow.Runtime
             var hud = GetComponent<NodeMapHudController>();
             yield return new WaitForSeconds(1.2f);
 
-            _boot.Session.ForceShowCgFrame();
-            hud?.Refresh();
-            yield return Capture("02-cg-frame.png");
+            var bone = MoonArrow.Engine.Narrative.NodeSequenceCatalog.Bone;
+            for (var i = 0; i < bone.Steps.Count; i++)
+            {
+                _boot.Session.ForceShowNodeStep(RiftNodeIds.Bone, i);
+                if (_boot.Session.Screen == MoonArrow.Engine.Narrative.PrototypeScreen.Combat)
+                {
+                    _boot.Session.CombatBasicAttack();
+                    _boot.Session.CombatBasicAttack();
+                    _boot.Session.CombatBasicAttack();
+                }
 
-            _boot.Session.ForceShowNodeMap();
-            hud?.Refresh();
-            yield return Capture("01-node-map.png");
+                hud?.Refresh();
+                var step = bone.Steps[i];
+                var name = "n1-" + (i + 1).ToString("00") + "-" + step.Kind.ToString().ToLowerInvariant() + ".png";
+                yield return Capture(name);
+            }
 
-            _boot.Session.ForceShowCombat();
+            _boot.Session.ForceShowNodeTwo();
             hud?.Refresh();
-            yield return Capture("03-combat.png");
+            yield return Capture("n2-01-cg.png");
 
-            _boot.Session.ForceShowBreak();
+            _boot.Session.ForceShowNodeStep(RiftNodeIds.Mirror, 1);
             hud?.Refresh();
-            yield return Capture("04-break.png");
+            yield return Capture("n2-02-dialogue.png");
 
             File.WriteAllText(Path.Combine(Application.persistentDataPath, "capture.done"), "ok");
         }

@@ -10,8 +10,10 @@ namespace MoonArrow.Engine.Narrative
         public const string SkipLabel = "跳過";
         public const string ReplayLabel = "重看";
         public const string TapHint = "點一下繼續";
+        public const string DialoguePlaceholder = "台詞佔位";
+        public const string NodeTwoProvisionalNote = "暫定（吹吹）";
         /// <summary>
-        /// 塔主 2027-01-02 00:59：樣本只有骨原一場，對手是同一個佔位敵人。
+        /// 塔主 2027-01-02 01:33：骨原與鏡壁兩場都用同一個佔位敵人。
         /// </summary>
         public const string PlaceholderFoe = "敵人";
         public const string BreakLabel = "Break";
@@ -37,7 +39,20 @@ namespace MoonArrow.Engine.Narrative
             yield return SkipLabel;
             yield return ReplayLabel;
             yield return TapHint;
+            yield return DialoguePlaceholder;
+            yield return NodeTwoProvisionalNote;
             yield return PlaceholderFoe;
+            foreach (var node in NodeSequenceCatalog.SampleNodes)
+            {
+                yield return node.PlayerLabel;
+                foreach (var step in node.Steps)
+                {
+                    yield return step.CgLabel;
+                    yield return step.ShotName;
+                    yield return step.DialogueText;
+                    yield return step.ProvisionalNote;
+                }
+            }
             yield return BreakLabel;
             yield return RetryLabel;
             yield return Combat.ElementCatalog.UndeterminedOrbLabel;

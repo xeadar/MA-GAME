@@ -9,29 +9,29 @@ namespace MoonArrow.Engine.Tests
     public sealed class NodeMapPrototypeTests
     {
         [Test]
-        public void SampleMapOnlyWalksSpawnAndBone()
+        public void SampleMapOnlyWalksBoneAndMirrorAfterFight()
         {
             var travel = new NodeTravelSession();
-            Assert.AreEqual(RiftNodeIds.Spawn, travel.CurrentNodeId);
-            Assert.AreEqual(NodeMoveResult.NotAdjacent, travel.TryMove(RiftNodeIds.Mirror));
-            Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Bone));
-            Assert.AreEqual(NodeMoveResult.Locked, travel.TryMove(RiftNodeIds.Cliff));
-            Assert.AreEqual(NodeMoveResult.NotAdjacent, travel.TryMove(RiftNodeIds.Mirror));
             Assert.AreEqual(RiftNodeIds.Bone, travel.CurrentNodeId);
-            Assert.IsTrue(NodeTravelSession.IsSampleNode(RiftNodeIds.Spawn));
+            Assert.AreEqual(NodeMoveResult.Locked, travel.TryMove(RiftNodeIds.Mirror));
+            travel.MarkCleared(RiftNodeIds.Bone);
+            Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Mirror));
+            Assert.AreEqual(RiftNodeIds.Mirror, travel.CurrentNodeId);
             Assert.IsTrue(NodeTravelSession.IsSampleNode(RiftNodeIds.Bone));
-            Assert.IsFalse(NodeTravelSession.IsSampleNode(RiftNodeIds.Cliff));
+            Assert.IsTrue(NodeTravelSession.IsSampleNode(RiftNodeIds.Mirror));
+            Assert.IsFalse(NodeTravelSession.IsSampleNode(RiftNodeIds.Spawn));
+            Assert.IsFalse(travel.IsOpen(RiftNodeIds.Cliff));
         }
 
         [Test]
-        public void VisitedNodesStayOpenAndEdgeStops()
+        public void VisitedNodesStayOpenAfterClear()
         {
             var travel = new NodeTravelSession();
-            travel.TryMove(RiftNodeIds.Bone);
-            Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Spawn));
+            travel.MarkCleared(RiftNodeIds.Bone);
+            Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Mirror));
+            travel.MarkCleared(RiftNodeIds.Mirror);
             Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Bone));
-            Assert.AreEqual(NodeMoveResult.EdgeStopped, travel.TryMove(RiftNodeIds.EdgeLower));
-            Assert.AreEqual(RiftNodeIds.Bone, travel.CurrentNodeId);
+            Assert.AreEqual(NodeMoveResult.Moved, travel.TryMove(RiftNodeIds.Mirror));
         }
 
         [Test]
@@ -42,40 +42,106 @@ namespace MoonArrow.Engine.Tests
             var travel = new NodeTravelSession(graph);
             Assert.IsFalse(travel.IsOpen(RiftNodeIds.Cave));
             Assert.IsFalse(travel.IsOpen(RiftNodeIds.Cliff));
-            Assert.IsFalse(travel.IsOpen(RiftNodeIds.Mirror));
             travel.ChapterIndex = 2;
             Assert.IsFalse(travel.IsOpen(RiftNodeIds.Cave));
         }
 
         [Test]
-        public void OpeningPlaysEntryClipThenVoidTextAndCanSkipReplay()
+        public void OpeningPlaysEntryClipThenNodeOneSequence()
         {
-            var cg = CgSequence.Opening();
-            cg.Start();
-            Assert.AreEqual("cg.enter.world", cg.CurrentBeat.Id);
-            Assert.AreEqual(CgKind.EntryClip, cg.CurrentBeat.Kind);
-            cg.Advance();
-            Assert.AreEqual("cg.ch01.void", cg.CurrentBeat.Id);
-            Assert.AreEqual("躁動。", cg.CurrentParagraph());
-            cg.Skip();
-            Assert.IsFalse(cg.IsPlaying);
-            cg.Replay();
-            Assert.IsTrue(cg.IsPlaying);
-            Assert.AreEqual(CgKind.EntryClip, cg.CurrentBeat.Kind);
-            Assert.IsFalse(cg.ContainsCrystalRescue);
+            var session = new PrototypeSession();
+            Assert.AreEqual(PrototypeScreen.EntryClip, session.Screen);
+            session.TapAdvance();
+            Assert.AreEqual(RiftNodeIds.Bone, session.Travel.CurrentNodeId);
+            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
+            Assert.AreEqual("CG1", session.CurrentStep.CgLabel);
+            session.SkipCg();
+            Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
+            session.ReplayLastCg();
+            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
+            Assert.AreEqual("CG1", session.CurrentStep.CgLabel);
         }
 
         [Test]
-        public void NovelTextAdvancesParagraphByParagraph()
+        public void NodeOneFollowsCgDialogueFightOrder()
         {
-            var cg = new CgSequence(new[]
+            var steps = NodeSequenceCatalog.Bone.Steps;
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    NodeStepKind.Cg,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Cg,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Cg,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Fight
+                },
+                steps.Select(s => s.Kind).ToArray());
+            Assert.AreEqual("CG1", steps[0].CgLabel);
+            Assert.AreEqual("CG2醒來", steps[2].CgLabel);
+            Assert.AreEqual("CG3", steps[4].CgLabel);
+            Assert.AreEqual("白髮少年漂在虛無中，黃帶轉成紅能量", steps[0].ShotName);
+            Assert.AreEqual("雨中泥地醒來，四周是巨大肋骨", steps[2].ShotName);
+            Assert.AreEqual("奔跑、爬進肋骨下躲藏，烏鴉飛過", steps[4].ShotName);
+            foreach (var step in steps.Where(s => s.Kind == NodeStepKind.Dialogue))
             {
-                new CgBeat("cg.ch01.void", CgKind.Novel, Ch01NovelScript.Void)
-            });
-            cg.Start();
-            Assert.AreEqual(Ch01NovelScript.Void[0], cg.CurrentParagraph());
-            cg.Advance();
-            Assert.AreEqual(Ch01NovelScript.Void[1], cg.CurrentParagraph());
+                Assert.AreEqual("台詞佔位", step.DialogueText);
+            }
+        }
+
+        [Test]
+        public void NodeTwoFollowsCgDialogueFightOrderAndMarksProvisional()
+        {
+            var steps = NodeSequenceCatalog.Mirror.Steps;
+            CollectionAssert.AreEqual(
+                new[]
+                {
+                    NodeStepKind.Cg,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Cg,
+                    NodeStepKind.Dialogue,
+                    NodeStepKind.Fight
+                },
+                steps.Select(s => s.Kind).ToArray());
+            Assert.AreEqual("紅衣貓耳少女凍在冰中，藍色墜飾碎冰", steps[0].ShotName);
+            Assert.AreEqual("銀色裝置在表面做出液態波紋與紅色裂紋", steps[2].ShotName);
+            Assert.AreEqual("暫定（吹吹）", steps[0].ProvisionalNote);
+            Assert.AreEqual("暫定（吹吹）", steps[2].ProvisionalNote);
+            Assert.AreEqual("台詞佔位", steps[1].DialogueText);
+            Assert.AreEqual("台詞佔位", steps[3].DialogueText);
+        }
+
+        [Test]
+        public void CannotMoveToNodeTwoUntilBoneFightEnds()
+        {
+            var session = new PrototypeSession();
+            session.TapAdvance();
+            session.SkipCg();
+            Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
+            Assert.AreEqual(NodeMoveResult.BlockedDuringCg, session.TryTapNode(RiftNodeIds.Mirror));
+            FinishFight(session);
+            Assert.AreEqual(PrototypeScreen.NodeMap, session.Screen);
+            Assert.IsTrue(session.Travel.HasCleared(RiftNodeIds.Bone));
+            Assert.AreEqual(NodeMoveResult.Moved, session.TryTapNode(RiftNodeIds.Mirror));
+            Assert.AreEqual(RiftNodeIds.Mirror, session.Travel.CurrentNodeId);
+            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
+        }
+
+        [Test]
+        public void BothFightsUseTheSamePlaceholderEnemy()
+        {
+            var session = new PrototypeSession();
+            session.ForceShowCombat();
+            Assert.AreEqual("fight.bone", session.Combat.EncounterId);
+            Assert.AreEqual("敵人", session.Combat.FoeLabel);
+            FinishFight(session);
+            session.TryTapNode(RiftNodeIds.Mirror);
+            session.SkipCg();
+            Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
+            Assert.AreEqual("fight.mirror", session.Combat.EncounterId);
+            Assert.AreEqual("敵人", session.Combat.FoeLabel);
         }
 
         [Test]
@@ -120,6 +186,21 @@ namespace MoonArrow.Engine.Tests
         }
 
         [Test]
+        public void HealthBarFillTracksPlayerHp()
+        {
+            Assert.AreEqual(1f, CombatHudSync.HealthFill(ProvisionalCombatTuning.PlayerHp, ProvisionalCombatTuning.PlayerHp));
+            Assert.AreEqual(0.5f, CombatHudSync.HealthFill(10, 20));
+            Assert.AreEqual(0f, CombatHudSync.HealthFill(0, 20));
+            var fight = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
+            var start = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
+            fight.BasicAttack();
+            var after = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
+            Assert.Less(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
+            Assert.Less(after, start);
+            Assert.AreEqual((float)fight.PlayerHp / ProvisionalCombatTuning.PlayerHp, after);
+        }
+
+        [Test]
         public void DefeatRetriesWithoutNewEnding()
         {
             var fight = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
@@ -147,29 +228,6 @@ namespace MoonArrow.Engine.Tests
         }
 
         [Test]
-        public void SampleOffersOnlyBoneFightWithOnePlaceholderEnemy()
-        {
-            var session = new PrototypeSession();
-            session.ForceShowNodeMap();
-            session.Travel.MarkPlayed("cg.ch01.wake");
-            Assert.IsFalse(session.CanOfferFight());
-
-            session.Travel.TryMove(RiftNodeIds.Bone);
-            session.Travel.MarkPlayed("cg.ch01.beast");
-            Assert.IsTrue(session.CanOfferFight());
-            session.StartFight();
-            Assert.AreEqual("fight.bone", session.Combat.EncounterId);
-            Assert.AreEqual(PlayerFacingCopy.PlaceholderFoe, session.Combat.FoeLabel);
-            Assert.AreEqual("敵人", session.Combat.FoeLabel);
-            session.LeaveCombat();
-
-            Assert.AreEqual(NodeMoveResult.Locked, session.Travel.TryMove(RiftNodeIds.Cliff));
-            session.Travel.MarkPlayed("cg.ch01.cry");
-            Assert.IsTrue(session.CanOfferFight());
-            Assert.AreEqual(RiftNodeIds.Bone, session.Travel.CurrentNodeId);
-        }
-
-        [Test]
         public void PlayerFacingPrototypeStringsAvoidForbiddenWordsAndUseTravelerTitle()
         {
             Assert.AreEqual("無名旅者", PlayerFacingCopy.PlayerTitle);
@@ -182,19 +240,21 @@ namespace MoonArrow.Engine.Tests
         }
 
         [Test]
-        public void PrototypeSessionReachesMapCombatAndBreak()
+        public void PrototypeSessionReachesEachNodeOneStepCombatAndNodeTwo()
         {
             var session = new PrototypeSession();
-            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
-            session.ForceShowCgFrame();
-            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
-            Assert.AreEqual("躁動。", session.Cg.CurrentParagraph());
-            session.ForceShowNodeMap();
-            Assert.AreEqual(PrototypeScreen.NodeMap, session.Screen);
+            Assert.AreEqual(PrototypeScreen.EntryClip, session.Screen);
+            session.ForceShowNodeStep(RiftNodeIds.Bone, 0);
+            Assert.AreEqual("CG1", session.CurrentStep.CgLabel);
+            session.ForceShowNodeStep(RiftNodeIds.Bone, 1);
+            Assert.AreEqual("台詞佔位", session.CurrentStep.DialogueText);
             session.ForceShowCombat();
             Assert.AreEqual(PrototypeScreen.Combat, session.Screen);
             session.ForceShowBreak();
             Assert.AreEqual(CombatPhase.Break, session.Combat.Phase);
+            session.ForceShowNodeTwo();
+            Assert.AreEqual(RiftNodeIds.Mirror, session.Travel.CurrentNodeId);
+            Assert.AreEqual(PrototypeScreen.Cg, session.Screen);
         }
 
         [Test]
@@ -204,6 +264,21 @@ namespace MoonArrow.Engine.Tests
             StringAssert.DoesNotContain("晶柱", joined);
             StringAssert.DoesNotContain("月之石", joined);
             Assert.IsFalse(CgSequence.ForNodeArrival(RiftNodeIds.Cave).Beats.Any());
+        }
+
+        private static void FinishFight(PrototypeSession session)
+        {
+            var guard = 0;
+            while (session.Combat != null && session.Combat.Phase != CombatPhase.Victory && guard < 40)
+            {
+                if (session.Combat.Phase == CombatPhase.Defeat) session.CombatRetry();
+                else if (session.Combat.Orbs >= ProvisionalCombatTuning.AbilityCardCost) session.CombatAbilityCard();
+                else session.CombatBasicAttack();
+                guard++;
+            }
+
+            Assert.IsTrue(session.Travel.HasCleared(session.Travel.CurrentNodeId) || session.Screen == PrototypeScreen.NodeMap);
+            Assert.AreEqual(PrototypeScreen.NodeMap, session.Screen);
         }
     }
 }

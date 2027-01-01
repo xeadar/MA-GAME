@@ -5,22 +5,36 @@ namespace MoonArrow.Engine.Narrative
 {
     public enum PrototypeScreen
     {
-        Cg,
+        EntryClip,
         NodeMap,
+        Cg,
+        Dialogue,
         Combat
     }
 
     /// <summary>
     /// 節點地圖可玩樣本的純邏輯狀態。畫面層只讀這裡。
+    /// 塔主 2027-01-02 01:34：節點依序播 CG、台詞佔位、戰鬥。戰鬥結束才能去下一節點。
     /// </summary>
     public sealed class PrototypeSession
     {
         public NodeTravelSession Travel { get; } = new NodeTravelSession();
-        public CgSequence Cg { get; private set; }
         public SimpleCombatSession Combat { get; private set; }
-        public PrototypeScreen Screen { get; private set; } = PrototypeScreen.Cg;
+        public PrototypeScreen Screen { get; private set; } = PrototypeScreen.EntryClip;
         public bool OpeningDone { get; private set; }
+        public NodeSequence CurrentSequence { get; private set; }
+        public int StepIndex { get; private set; }
         public string LastCgId { get; private set; }
+
+        public NodeStep CurrentStep
+        {
+            get
+            {
+                if (CurrentSequence == null) return null;
+                if (StepIndex < 0 || StepIndex >= CurrentSequence.Steps.Count) return null;
+                return CurrentSequence.Steps[StepIndex];
+            }
+        }
 
         public PrototypeSession()
         {
@@ -29,80 +43,101 @@ namespace MoonArrow.Engine.Narrative
 
         public void BeginOpening()
         {
-            Cg = CgSequence.Opening();
-            Cg.Start();
-            Screen = PrototypeScreen.Cg;
+            Combat = null;
+            CurrentSequence = null;
+            StepIndex = 0;
+            Screen = PrototypeScreen.EntryClip;
             Travel.CgPlaying = true;
             LastCgId = "cg.enter.world";
+            OpeningDone = false;
         }
 
         public void TapAdvance()
         {
-            if (Screen != PrototypeScreen.Cg || Cg == null) return;
-            var still = Cg.Advance();
-            if (!still) FinishCg();
+            if (Screen == PrototypeScreen.EntryClip)
+            {
+                FinishOpening();
+                return;
+            }
+
+            if (Screen != PrototypeScreen.Cg && Screen != PrototypeScreen.Dialogue) return;
+            AdvanceStep();
         }
 
         public void SkipCg()
         {
-            if (Screen != PrototypeScreen.Cg || Cg == null) return;
-            Cg.Skip();
-            FinishCg();
+            if (Screen == PrototypeScreen.EntryClip)
+            {
+                FinishOpening();
+                return;
+            }
+
+            if (CurrentSequence == null) return;
+            if (Screen != PrototypeScreen.Cg && Screen != PrototypeScreen.Dialogue) return;
+
+            while (CurrentStep != null && CurrentStep.Kind != NodeStepKind.Fight)
+            {
+                Travel.MarkPlayed(CurrentStep.Id);
+                StepIndex++;
+            }
+
+            PresentCurrentStep();
         }
 
         public void ReplayLastCg()
         {
-            if (string.IsNullOrEmpty(LastCgId)) return;
-            if (LastCgId == "cg.enter.world" || LastCgId == "cg.ch01.void")
+            if (!OpeningDone)
             {
                 BeginOpening();
                 return;
             }
 
-            Cg = CgSequence.ForNodeArrival(Travel.CurrentNodeId);
-            if (Cg.Beats.Count == 0) return;
-            Cg.Start();
-            Screen = PrototypeScreen.Cg;
-            Travel.CgPlaying = true;
+            var sequence = NodeSequenceCatalog.ForNode(Travel.CurrentNodeId);
+            if (sequence == null) return;
+            StartSequence(sequence);
         }
 
         public NodeMoveResult TryTapNode(string targetId)
         {
             if (Screen != PrototypeScreen.NodeMap) return NodeMoveResult.BlockedDuringCg;
-            var from = Travel.CurrentNodeId;
+            if (!Travel.CanLeaveCurrentNode()) return NodeMoveResult.Locked;
+
             var result = Travel.TryMove(targetId);
             if (result != NodeMoveResult.Moved) return result;
 
-            TryStartArrivalCg(targetId);
+            var sequence = NodeSequenceCatalog.ForNode(targetId);
+            if (sequence != null && !Travel.HasCleared(targetId))
+            {
+                StartSequence(sequence);
+            }
+
             return result;
         }
 
-        /// <summary>
-        /// 塔主 2027-01-02 00:59：樣本只在骨原打一場，對手是同一個佔位敵人。沒有鏡壁戰鬥。
-        /// </summary>
         public bool CanOfferFight()
         {
-            if (Screen != PrototypeScreen.NodeMap) return false;
-            return Travel.CurrentNodeId == RiftNodeIds.Bone && Travel.HasPlayed("cg.ch01.beast");
+            return Screen == PrototypeScreen.Combat && Combat != null;
         }
 
         public void StartFight()
         {
-            if (!CanOfferFight()) return;
-            Combat = new SimpleCombatSession("fight.bone", PlayerFacingCopy.PlaceholderFoe);
+            var step = CurrentStep;
+            if (step == null || step.Kind != NodeStepKind.Fight) return;
+            Combat = new SimpleCombatSession(step.FightId, PlayerFacingCopy.PlaceholderFoe);
             Screen = PrototypeScreen.Combat;
+            Travel.CgPlaying = true;
         }
 
         public void CombatBasicAttack()
         {
             Combat?.BasicAttack();
-            if (Combat != null && Combat.Phase == CombatPhase.Victory) LeaveCombat();
+            TryFinishFight();
         }
 
         public void CombatAbilityCard()
         {
             Combat?.PlayAbilityCard();
-            if (Combat != null && Combat.Phase == CombatPhase.Victory) LeaveCombat();
+            TryFinishFight();
         }
 
         public void CombatRetry()
@@ -112,35 +147,33 @@ namespace MoonArrow.Engine.Narrative
 
         public void LeaveCombat()
         {
-            Combat = null;
-            Screen = PrototypeScreen.NodeMap;
+            if (Combat == null || Combat.Phase != CombatPhase.Victory) return;
+            CompleteFightAndOpenMap();
         }
 
         public void ForceShowNodeMap()
         {
-            if (Cg != null && Cg.IsPlaying) Cg.Skip();
-            Travel.CgPlaying = false;
-            Screen = PrototypeScreen.NodeMap;
             OpeningDone = true;
+            Travel.CgPlaying = false;
+            Combat = null;
+            CurrentSequence = null;
+            Screen = PrototypeScreen.NodeMap;
         }
 
-        public void ForceShowCgFrame()
+        public void ForceShowNodeStep(string nodeId, int stepIndex)
         {
-            BeginOpening();
-            Cg.Advance();
-            if (Cg.CurrentBeat != null && Cg.CurrentBeat.Kind == CgKind.Novel && string.IsNullOrEmpty(Cg.CurrentParagraph()))
-            {
-                Cg.Advance();
-            }
+            OpeningDone = true;
+            Travel.ForceCurrent(nodeId);
+            var sequence = NodeSequenceCatalog.ForNode(nodeId);
+            CurrentSequence = sequence;
+            StepIndex = stepIndex;
+            Combat = null;
+            PresentCurrentStep();
         }
 
         public void ForceShowCombat()
         {
-            ForceShowNodeMap();
-            Travel.MarkPlayed("cg.ch01.wake");
-            Travel.TryMove(RiftNodeIds.Bone);
-            Travel.MarkPlayed("cg.ch01.beast");
-            StartFight();
+            ForceShowNodeStep(RiftNodeIds.Bone, NodeSequenceCatalog.Bone.Steps.Count - 1);
         }
 
         public void ForceShowBreak()
@@ -156,39 +189,81 @@ namespace MoonArrow.Engine.Narrative
             }
         }
 
-        private void TryStartArrivalCg(string nodeId)
+        public void ForceShowNodeTwo()
         {
-            var seq = CgSequence.ForNodeArrival(nodeId);
-            if (seq.Beats.Count == 0) return;
-            var id = seq.Beats[0].Id;
-            if (Travel.HasPlayed(id)) return;
-            StartCg(seq, id);
+            OpeningDone = true;
+            Travel.MarkCleared(RiftNodeIds.Bone);
+            Travel.ForceCurrent(RiftNodeIds.Mirror);
+            StartSequence(NodeSequenceCatalog.Mirror);
         }
 
-        private void StartCg(CgSequence sequence, string id)
+        private void FinishOpening()
         {
-            Cg = sequence;
-            Cg.Start();
-            LastCgId = id;
-            Screen = PrototypeScreen.Cg;
-            Travel.CgPlaying = true;
+            OpeningDone = true;
+            Travel.ForceCurrent(RiftNodeIds.Bone);
+            StartSequence(NodeSequenceCatalog.Bone);
         }
 
-        private void FinishCg()
+        private void StartSequence(NodeSequence sequence)
         {
-            if (Cg != null)
+            CurrentSequence = sequence;
+            StepIndex = 0;
+            Combat = null;
+            PresentCurrentStep();
+        }
+
+        private void AdvanceStep()
+        {
+            if (CurrentStep != null) Travel.MarkPlayed(CurrentStep.Id);
+            StepIndex++;
+            PresentCurrentStep();
+        }
+
+        private void PresentCurrentStep()
+        {
+            var step = CurrentStep;
+            if (step == null)
             {
-                foreach (var beat in Cg.Beats) Travel.MarkPlayed(beat.Id);
+                Combat = null;
+                Travel.CgPlaying = false;
+                Screen = PrototypeScreen.NodeMap;
+                return;
             }
 
+            if (step.Kind == NodeStepKind.Cg)
+            {
+                LastCgId = step.CgId;
+                Screen = PrototypeScreen.Cg;
+                Travel.CgPlaying = true;
+                return;
+            }
+
+            if (step.Kind == NodeStepKind.Dialogue)
+            {
+                Screen = PrototypeScreen.Dialogue;
+                Travel.CgPlaying = true;
+                return;
+            }
+
+            StartFight();
+        }
+
+        private void TryFinishFight()
+        {
+            if (Combat != null && Combat.Phase == CombatPhase.Victory)
+            {
+                CompleteFightAndOpenMap();
+            }
+        }
+
+        private void CompleteFightAndOpenMap()
+        {
+            if (CurrentStep != null) Travel.MarkPlayed(CurrentStep.Id);
+            Travel.MarkCleared(Travel.CurrentNodeId);
+            Combat = null;
+            CurrentSequence = null;
+            StepIndex = 0;
             Travel.CgPlaying = false;
-            if (!OpeningDone)
-            {
-                OpeningDone = true;
-                TryStartArrivalCg(RiftNodeIds.Spawn);
-                if (Screen == PrototypeScreen.Cg) return;
-            }
-
             Screen = PrototypeScreen.NodeMap;
         }
     }

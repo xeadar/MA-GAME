@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using MoonArrow.Engine.Combat;
 using MoonArrow.Engine.Narrative;
 using MoonArrow.Engine.Nodes;
@@ -11,7 +12,7 @@ using UnityEngine.Video;
 namespace MoonArrow.Runtime
 {
     /// <summary>
-    /// 節點地圖、視覺小說文字、進入世界片段播放器、簡單戰鬥。無 D-pad。
+    /// 節點地圖、CG 佔位圖、台詞佔位、進入世界片段播放器、簡單戰鬥。無 D-pad。
     /// </summary>
     public sealed class NodeMapHudController : MonoBehaviour
     {
@@ -21,17 +22,22 @@ namespace MoonArrow.Runtime
         private Text _title;
         private Text _body;
         private Text _hint;
+        private Text _cgLabel;
+        private Text _shotLabel;
+        private Text _noteLabel;
         private RectTransform _nodeRoot;
         private RectTransform _combatRoot;
         private RectTransform _cgRoot;
         private RawImage _videoImage;
+        private RawImage _cgImage;
         private VideoPlayer _video;
         private RenderTexture _videoRt;
+        private Texture2D _cgTexture;
+        private string _loadedCgPath;
         private Text _combatStatus;
         private Text _orbText;
-        private Image _guardFill;
+        private RectTransform _hpFill;
         private readonly Dictionary<string, Button> _nodeButtons = new Dictionary<string, Button>();
-        private Button _fightButton;
         private Button _skipButton;
         private Button _replayButton;
         private Button _retryButton;
@@ -63,6 +69,7 @@ namespace MoonArrow.Runtime
         private void OnDestroy()
         {
             if (_videoRt != null) _videoRt.Release();
+            if (_cgTexture != null) Destroy(_cgTexture);
         }
 
         public void Refresh()
@@ -71,17 +78,24 @@ namespace MoonArrow.Runtime
             var session = _boot.Session;
             _title.text = PlayerFacingCopy.PlayerTitle;
 
+            var entry = session.Screen == PrototypeScreen.EntryClip;
             var cg = session.Screen == PrototypeScreen.Cg;
+            var dialogue = session.Screen == PrototypeScreen.Dialogue;
+            var story = entry || cg || dialogue;
             var map = session.Screen == PrototypeScreen.NodeMap;
             var combat = session.Screen == PrototypeScreen.Combat;
-            _cgRoot.gameObject.SetActive(cg);
+            _cgRoot.gameObject.SetActive(story);
             _nodeRoot.gameObject.SetActive(map);
             _combatRoot.gameObject.SetActive(combat);
-            _skipButton.gameObject.SetActive(cg);
-            _replayButton.gameObject.SetActive(!cg && session.OpeningDone);
-            _fightButton.gameObject.SetActive(session.CanOfferFight());
+            _skipButton.gameObject.SetActive(story);
+            _replayButton.gameObject.SetActive(!story && session.OpeningDone);
 
-            if (cg) ShowCg(session);
+            if (story) ShowStory(session);
+            var storyBg = _cgRoot.GetComponent<UnityEngine.UI.Image>();
+            if (storyBg != null)
+            {
+                storyBg.color = dialogue ? new Color(0.07f, 0.08f, 0.11f, 1f) : new Color(0f, 0f, 0f, 0f);
+            }
             if (map) ShowMap(session);
             if (combat) ShowCombat(session);
             var stage = GetComponent<CombatPlaceholderStage>();
@@ -90,52 +104,72 @@ namespace MoonArrow.Runtime
                 var phase = session.Combat != null ? session.Combat.Phase : CombatPhase.Fighting;
                 stage.Show(combat, phase);
             }
-            PlaceCamera(session.Travel.CurrentNodeId, combat);
+
+            PlaceCamera(session, combat, stage);
             Debug.developerConsoleVisible = false;
         }
 
-        private void ShowCg(PrototypeSession session)
+        private void ShowStory(PrototypeSession session)
         {
-            var beat = session.Cg != null ? session.Cg.CurrentBeat : null;
-            var clip = beat != null && beat.Kind == CgKind.EntryClip;
-            _videoImage.gameObject.SetActive(clip);
-            if (clip)
+            var entry = session.Screen == PrototypeScreen.EntryClip;
+            _videoImage.gameObject.SetActive(entry);
+            _cgImage.gameObject.SetActive(session.Screen == PrototypeScreen.Cg);
+            _cgLabel.gameObject.SetActive(false);
+            _shotLabel.gameObject.SetActive(false);
+            _noteLabel.gameObject.SetActive(false);
+            _body.transform.parent.gameObject.SetActive(session.Screen == PrototypeScreen.Dialogue);
+
+            if (entry)
             {
                 _body.text = string.Empty;
                 _hint.text = _clipConfig.placeholderLabel;
+                _cgLabel.text = string.Empty;
                 EnsureVideoPlaying();
+                return;
+            }
+
+            StopVideo();
+            var step = session.CurrentStep;
+            if (session.Screen == PrototypeScreen.Cg && step != null)
+            {
+                LoadCg(step.ImageRelativePath);
+                _cgLabel.text = step.CgLabel;
+                _shotLabel.text = step.ShotName;
+                _body.text = string.Empty;
             }
             else
             {
-                StopVideo();
-                _body.text = session.Cg != null ? session.Cg.CurrentParagraph() : string.Empty;
-                _hint.text = PlayerFacingCopy.TapHint;
+                _cgImage.texture = null;
+                _cgLabel.text = string.Empty;
+                _shotLabel.text = string.Empty;
+                _body.text = step != null ? step.DialogueText : PlayerFacingCopy.DialoguePlaceholder;
             }
+
+            _hint.text = PlayerFacingCopy.TapHint;
         }
 
         private void ShowMap(PrototypeSession session)
         {
             StopVideo();
             _body.text = string.Empty;
-            _hint.text = "點相鄰的停留點";
+            _hint.text = session.Travel.CanLeaveCurrentNode() ? "點下一個停留點" : "先完成這裡";
             var travel = session.Travel;
             foreach (var pair in _nodeButtons)
             {
                 var open = travel.IsOpen(pair.Key);
                 pair.Value.gameObject.SetActive(open);
-                var adjacent = travel.TappableNeighbors();
                 var canTap = false;
-                foreach (var id in adjacent)
+                foreach (var id in travel.TappableNeighbors())
                 {
                     if (id == pair.Key) canTap = true;
                 }
+
                 pair.Value.interactable = canTap || pair.Key == travel.CurrentNodeId;
                 var img = pair.Value.GetComponent<Image>();
                 if (pair.Key == travel.CurrentNodeId) img.color = new Color(0.78f, 0.62f, 0.28f, 0.95f);
                 else if (canTap) img.color = new Color(0.22f, 0.38f, 0.52f, 0.92f);
                 else img.color = new Color(0.16f, 0.18f, 0.22f, 0.7f);
             }
-
         }
 
         private void ShowCombat(PrototypeSession session)
@@ -144,9 +178,11 @@ namespace MoonArrow.Runtime
             var fight = session.Combat;
             if (fight == null) return;
             _orbText.text = ElementCatalog.UndeterminedOrbLabel + " " + fight.Orbs;
-            _guardFill.fillAmount = ProvisionalCombatTuning.GuardMax <= 0
-                ? 0f
-                : (float)fight.Guard / ProvisionalCombatTuning.GuardMax;
+            var fill = CombatHudSync.HealthFill(fight.PlayerHp, ProvisionalCombatTuning.PlayerHp);
+            _hpFill.anchorMin = new Vector2(0f, 0f);
+            _hpFill.anchorMax = new Vector2(fill, 1f);
+            _hpFill.offsetMin = Vector2.zero;
+            _hpFill.offsetMax = Vector2.zero;
             var phase = fight.Phase == CombatPhase.Break ? PlayerFacingCopy.BreakLabel : fight.FoeLabel;
             _combatStatus.text = phase + "  防護 " + fight.Guard + "  身 " + fight.PlayerHp;
             _hint.text = fight.Phase == CombatPhase.Defeat ? PlayerFacingCopy.RetryLabel : "點基本攻擊取得珠，再打出能力卡";
@@ -154,6 +190,24 @@ namespace MoonArrow.Runtime
             {
                 _retryButton.gameObject.SetActive(fight.Phase == CombatPhase.Defeat);
             }
+        }
+
+        private void LoadCg(string relativePath)
+        {
+            if (string.IsNullOrEmpty(relativePath)) return;
+            if (_loadedCgPath == relativePath && _cgTexture != null)
+            {
+                _cgImage.texture = _cgTexture;
+                return;
+            }
+
+            var path = Path.Combine(Application.streamingAssetsPath, relativePath);
+            if (!File.Exists(path)) return;
+            var bytes = File.ReadAllBytes(path);
+            if (_cgTexture == null) _cgTexture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            _cgTexture.LoadImage(bytes);
+            _cgImage.texture = _cgTexture;
+            _loadedCgPath = relativePath;
         }
 
         private void EnsureVideoPlaying()
@@ -170,29 +224,36 @@ namespace MoonArrow.Runtime
             if (_video != null && _video.isPlaying) _video.Stop();
         }
 
-        private void PlaceCamera(string nodeId, bool combat)
+        private void PlaceCamera(PrototypeSession session, bool combat, CombatPlaceholderStage stage)
         {
-            var target = NodeWorld(nodeId);
+            var rig = FindFirstObjectByType<RiftW1CameraRig>();
+            var cam = Camera.main;
+            if (combat && stage != null && cam != null)
+            {
+                if (rig != null) rig.enabled = false;
+                stage.FrameCombatCamera(cam);
+                return;
+            }
+
+            var target = NodeWorld(session.Travel.CurrentNodeId);
             foreach (var player in FindObjectsByType<RiftW1PlayerController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 player.transform.position = target;
             }
 
-            var rig = FindFirstObjectByType<RiftW1CameraRig>();
             if (rig != null)
             {
                 rig.enabled = true;
-                rig.Distance = combat ? 7.2f : 11.5f;
-                rig.Height = combat ? 3.2f : 4.4f;
-                rig.SetPitch(combat ? 16f : 22f);
+                rig.Distance = 11.5f;
+                rig.Height = 4.4f;
+                rig.SetPitch(22f);
                 rig.SnapBehindTarget();
                 return;
             }
 
-            var cam = Camera.main;
             if (cam == null) return;
             cam.enabled = true;
-            cam.transform.position = target + new Vector3(0f, combat ? 3.4f : 8.5f, combat ? -7.2f : -12f);
+            cam.transform.position = target + new Vector3(0f, 8.5f, -12f);
             cam.transform.LookAt(target + Vector3.up * 1.4f);
         }
 
@@ -201,9 +262,8 @@ namespace MoonArrow.Runtime
             switch (nodeId)
             {
                 case RiftNodeIds.Bone: return RiftW1Layout.Site1BonePlain + Vector3.up;
-                case RiftNodeIds.Cliff: return Vector3.Lerp(RiftW1Layout.Site1BonePlain, RiftW1Layout.Site2MirrorWall, 0.55f) + Vector3.up;
                 case RiftNodeIds.Mirror: return RiftW1Layout.Site2MirrorWall + Vector3.up;
-                default: return RiftW1Layout.Spawn;
+                default: return RiftW1Layout.Site1BonePlain + Vector3.up;
             }
         }
 
@@ -244,19 +304,41 @@ namespace MoonArrow.Runtime
             _video.targetTexture = _videoRt;
             _video.audioOutputMode = VideoAudioOutputMode.None;
 
+            _cgImage = new GameObject("CgImage", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            _cgImage.transform.SetParent(_cgRoot, false);
+            Stretch(_cgImage.rectTransform);
+            _cgImage.color = Color.white;
+
+            _cgLabel = Label(_cgRoot, "CgLabel", string.Empty, 64, FontStyle.Bold, Color.white, TextAnchor.MiddleCenter);
+            _cgLabel.rectTransform.anchorMin = new Vector2(0f, 0.62f);
+            _cgLabel.rectTransform.anchorMax = new Vector2(1f, 0.74f);
+            _cgLabel.rectTransform.offsetMin = Vector2.zero;
+            _cgLabel.rectTransform.offsetMax = Vector2.zero;
+
+            _shotLabel = Label(_cgRoot, "ShotLabel", string.Empty, 32, FontStyle.Normal, new Color(0.95f, 0.95f, 0.9f), TextAnchor.MiddleCenter);
+            _shotLabel.rectTransform.anchorMin = new Vector2(0.06f, 0.50f);
+            _shotLabel.rectTransform.anchorMax = new Vector2(0.94f, 0.62f);
+            _shotLabel.rectTransform.offsetMin = Vector2.zero;
+            _shotLabel.rectTransform.offsetMax = Vector2.zero;
+
+            _noteLabel = Label(_cgRoot, "NoteLabel", string.Empty, 30, FontStyle.Bold, new Color(0.95f, 0.82f, 0.42f), TextAnchor.MiddleCenter);
+            _noteLabel.rectTransform.anchorMin = new Vector2(0.1f, 0.44f);
+            _noteLabel.rectTransform.anchorMax = new Vector2(0.9f, 0.50f);
+            _noteLabel.rectTransform.offsetMin = Vector2.zero;
+            _noteLabel.rectTransform.offsetMax = Vector2.zero;
+
             var textPanel = Panel(_cgRoot, "NovelPanel", new Color(0.05f, 0.06f, 0.09f, 0.88f));
             textPanel.anchorMin = new Vector2(0f, 0f);
             textPanel.anchorMax = new Vector2(1f, 0f);
             textPanel.pivot = new Vector2(0.5f, 0f);
             textPanel.anchoredPosition = new Vector2(0f, 160f);
-            textPanel.sizeDelta = new Vector2(-48f, 420f);
-            _body = Label(textPanel, "NovelText", string.Empty, 36, FontStyle.Normal, new Color(0.95f, 0.95f, 0.93f), TextAnchor.UpperLeft);
+            textPanel.sizeDelta = new Vector2(-48f, 280f);
+            _body = Label(textPanel, "NovelText", string.Empty, 40, FontStyle.Normal, new Color(0.95f, 0.95f, 0.93f), TextAnchor.MiddleCenter);
             Stretch(_body.rectTransform);
             _body.rectTransform.offsetMin = new Vector2(28f, 28f);
             _body.rectTransform.offsetMax = new Vector2(-28f, -28f);
             _body.horizontalOverflow = HorizontalWrapMode.Wrap;
             _body.verticalOverflow = VerticalWrapMode.Overflow;
-            _body.alignByGeometry = false;
 
             var tapCatcher = Panel(_cgRoot, "TapCatcher", new Color(0f, 0f, 0f, 0.01f));
             Stretch(tapCatcher);
@@ -271,41 +353,33 @@ namespace MoonArrow.Runtime
             _nodeRoot = new GameObject("NodeRoot", typeof(RectTransform)).GetComponent<RectTransform>();
             _nodeRoot.SetParent(canvasGo.transform, false);
             Stretch(_nodeRoot);
-            CreateNodeButton(RiftNodeIds.Spawn, new Vector2(0.50f, 0.22f));
             CreateNodeButton(RiftNodeIds.Bone, new Vector2(0.50f, 0.42f));
+            CreateNodeButton(RiftNodeIds.Mirror, new Vector2(0.50f, 0.58f));
 
-            _fightButton = MakeButton(canvasGo.transform, "Fight", "迎戰", new Vector2(0.5f, 0.12f), new Vector2(280f, 88f), () =>
-            {
-                _boot.Session.StartFight();
-                Refresh();
-            });
-
-            _combatRoot = Panel(canvasGo.transform, "CombatRoot", new Color(0.05f, 0.06f, 0.10f, 0.78f));
+            _combatRoot = Panel(canvasGo.transform, "CombatRoot", new Color(0.05f, 0.06f, 0.10f, 0.82f));
             _combatRoot.anchorMin = new Vector2(0f, 0f);
-            _combatRoot.anchorMax = new Vector2(1f, 0.42f);
+            _combatRoot.anchorMax = new Vector2(1f, 0.34f);
             _combatRoot.offsetMin = Vector2.zero;
             _combatRoot.offsetMax = Vector2.zero;
             _combatStatus = Label(_combatRoot, "CombatStatus", string.Empty, 30, FontStyle.Bold, Color.white, TextAnchor.UpperCenter);
             _combatStatus.rectTransform.anchorMin = new Vector2(0f, 1f);
             _combatStatus.rectTransform.anchorMax = new Vector2(1f, 1f);
             _combatStatus.rectTransform.pivot = new Vector2(0.5f, 1f);
-            _combatStatus.rectTransform.anchoredPosition = new Vector2(0f, -24f);
-            _combatStatus.rectTransform.sizeDelta = new Vector2(-40f, 48f);
+            _combatStatus.rectTransform.anchoredPosition = new Vector2(0f, -18f);
+            _combatStatus.rectTransform.sizeDelta = new Vector2(-40f, 44f);
 
-            var guardBg = Panel(_combatRoot, "GuardBg", new Color(0.2f, 0.2f, 0.22f, 1f));
-            guardBg.anchorMin = new Vector2(0.1f, 1f);
-            guardBg.anchorMax = new Vector2(0.9f, 1f);
-            guardBg.pivot = new Vector2(0.5f, 1f);
-            guardBg.anchoredPosition = new Vector2(0f, -84f);
-            guardBg.sizeDelta = new Vector2(0f, 28f);
-            _guardFill = Panel(guardBg, "GuardFill", new Color(0.75f, 0.28f, 0.22f, 1f)).GetComponent<Image>();
-            _guardFill.type = Image.Type.Filled;
-            _guardFill.fillMethod = Image.FillMethod.Horizontal;
-            Stretch(_guardFill.rectTransform);
+            var hpBg = Panel(_combatRoot, "HpBg", new Color(0.2f, 0.2f, 0.22f, 1f));
+            hpBg.anchorMin = new Vector2(0.1f, 1f);
+            hpBg.anchorMax = new Vector2(0.9f, 1f);
+            hpBg.pivot = new Vector2(0.5f, 1f);
+            hpBg.anchoredPosition = new Vector2(0f, -70f);
+            hpBg.sizeDelta = new Vector2(0f, 28f);
+            _hpFill = Panel(hpBg, "HpFill", new Color(0.75f, 0.28f, 0.22f, 1f));
+            Stretch(_hpFill);
 
             _orbText = Label(_combatRoot, "Orbs", "珠 0", 30, FontStyle.Bold, new Color(0.85f, 0.9f, 1f), TextAnchor.MiddleCenter);
-            _orbText.rectTransform.anchorMin = new Vector2(0f, 0.55f);
-            _orbText.rectTransform.anchorMax = new Vector2(1f, 0.7f);
+            _orbText.rectTransform.anchorMin = new Vector2(0f, 0.52f);
+            _orbText.rectTransform.anchorMax = new Vector2(1f, 0.68f);
             _orbText.rectTransform.offsetMin = Vector2.zero;
             _orbText.rectTransform.offsetMax = Vector2.zero;
 
@@ -325,10 +399,7 @@ namespace MoonArrow.Runtime
                 {
                     _boot.Session.CombatRetry();
                 }
-                else
-                {
-                    _boot.Session.LeaveCombat();
-                }
+
                 Refresh();
             });
 
@@ -353,9 +424,8 @@ namespace MoonArrow.Runtime
 
         private void CreateNodeButton(string nodeId, Vector2 anchor)
         {
-            var label = _boot != null ? nodeId : nodeId;
             var graph = new RiftNodeGraph();
-            label = graph.Get(nodeId).PlayerLabel;
+            var label = graph.Get(nodeId).PlayerLabel;
             var btn = MakeButton(_nodeRoot, "Node_" + nodeId, label, anchor, new Vector2(200f, 80f), () =>
             {
                 _boot.Session.TryTapNode(nodeId);
